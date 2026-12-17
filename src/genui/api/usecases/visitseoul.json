@@ -1,0 +1,176 @@
+[
+  {
+    "id": "visitseoul-1",
+    "app": "visitseoul",
+    "request": "이번 주말 서울에서 하는 무료 축제 알려줘",
+    "given": "주말은 2026-12-19, 12-20",
+    "plan": [
+      "r1 = visitseoul.list_events(start_date=\"2026-12-19\", end_date=\"2026-12-20\", free_only=True)"
+    ],
+    "expect": [
+      "청계천 겨울 등불 축제"
+    ],
+    "expect_not": [
+      "새해맞이",
+      "홍대 인디"
+    ],
+    "followups": [
+      {
+        "tap": "공연만 보기",
+        "plan": [
+          "r1 = visitseoul.list_events(start_date=\"2026-12-19\", end_date=\"2026-12-20\", category=\"공연\")",
+          "r2 = visitseoul.get_event(event_id=r1[0].id)"
+        ],
+        "expect": [
+          "예매"
+        ]
+      },
+      {
+        "tap": "겨울 마켓 저장",
+        "plan": [
+          "r1 = visitseoul.save_item(item_id=\"ev2\")",
+          "r2 = visitseoul.list_saved_items(type=\"event\")"
+        ],
+        "expect": [
+          "광화문 겨울 마켓"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visitseoul-2",
+    "app": "visitseoul",
+    "request": "비 오는 날 친구들이랑 하루 보낼 추천 코스 자세히 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = visitseoul.list_courses(theme=\"실내\")",
+      "r2 = visitseoul.get_course(course_id=r1[0].id)"
+    ],
+    "followups": [
+      {
+        "tap": "만 원 이하 코스",
+        "plan": [
+          "r1 = visitseoul.list_courses(max_price=10000)"
+        ],
+        "expect_not": [
+          "강남 실내"
+        ]
+      },
+      {
+        "tap": "코스 저장 해제",
+        "plan": [
+          "r2 = visitseoul.save_item(item_id=\"co1\", saved=False)",
+          "r3 = visitseoul.list_saved_items()"
+        ],
+        "expect_not": [
+          "co1"
+        ],
+        "setup": [
+          "r1 = visitseoul.save_item(item_id=\"co1\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visitseoul-3",
+    "app": "visitseoul",
+    "request": "일요일에 북촌 도보 해설 투어 3명 예약해줘",
+    "given": "일요일은 2026-12-20",
+    "plan": [
+      "r1 = visitseoul.list_tours(query=\"북촌\")",
+      "r2 = visitseoul.list_tour_slots(tour_id=r1[0].id, date=\"2026-12-20\", people=3)",
+      "r3 = visitseoul.reserve_tour(tour_id=r1[0].id, date=\"2026-12-20\", time=r2[0].time, people=3)",
+      "r4 = visitseoul.list_tour_reservations(status=\"confirmed\")"
+    ],
+    "expect": [
+      "2026-12-20"
+    ],
+    "followups": [
+      {
+        "tap": "12월 27일 예약 취소",
+        "plan": [
+          "r1 = visitseoul.cancel_tour_reservation(reservation_id=\"tr2\")",
+          "r2 = visitseoul.list_tour_reservations(status=\"canceled\")"
+        ],
+        "expect": [
+          "북촌 한옥 이야기"
+        ]
+      },
+      {
+        "tap": "영어 해설 투어",
+        "plan": [
+          "r1 = visitseoul.list_tours(language=\"English\")"
+        ],
+        "expect_not": [
+          "낙산"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visitseoul-4",
+    "app": "visitseoul",
+    "request": "토요일에 빛 전시관 갔다가 볼링 치고 영화 보는 일정 만들어줘",
+    "given": "토요일은 2026-12-19",
+    "plan": [
+      "r1 = visitseoul.search_activities(date=\"2026-12-19\", area=\"강남\")",
+      "r2 = visitseoul.create_itinerary(title=\"토요일 강남 나들이\", date=\"2026-12-19\", activity_ids=[\"vs6\", \"vs3\", \"vs1\"], start_time=\"13:00\")",
+      "r3 = visitseoul.list_itineraries()"
+    ],
+    "expect": [
+      "토요일 강남 나들이",
+      "강남 빛 전시관"
+    ],
+    "followups": [
+      {
+        "tap": "볼링 빼고 2시에 시작",
+        "plan": [
+          "r2 = visitseoul.update_itinerary(itinerary_id=\"itinerary-1\", activity_ids=[\"vs6\", \"vs1\"], start_time=\"14:00\")",
+          "r3 = visitseoul.list_itineraries()"
+        ],
+        "expect": [
+          "14:00"
+        ],
+        "expect_not": [
+          "볼링장"
+        ]
+      },
+      {
+        "tap": "일정 삭제",
+        "plan": [
+          "r2 = visitseoul.delete_itinerary(itinerary_id=\"itinerary-1\")",
+          "r3 = visitseoul.list_itineraries()"
+        ],
+        "expect_not": [
+          "토요일 강남 나들이"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visitseoul-5",
+    "app": "visitseoul",
+    "request": "홍대 방탈출 후기 보고 근처에 걸어서 갈 만한 곳도 찾아줘",
+    "given": "",
+    "plan": [
+      "r1 = visitseoul.search_activities(query=\"방탈출\")",
+      "r2 = visitseoul.list_reviews(activity_id=r1[0].id)",
+      "r3 = visitseoul.list_nearby_activities(activity_id=r1[0].id)"
+    ],
+    "expect": [
+      "CGV 홍대"
+    ],
+    "followups": [
+      {
+        "tap": "별점 5점 후기 남기기",
+        "plan": [
+          "r1 = visitseoul.post_review(activity_id=\"vs4\", rating=5, text=\"문제가 참신하고 재미있었어요\")",
+          "r2 = visitseoul.list_reviews(activity_id=\"vs4\", min_rating=5)"
+        ],
+        "expect": [
+          "문제가 참신하고"
+        ]
+      }
+    ]
+  }
+]

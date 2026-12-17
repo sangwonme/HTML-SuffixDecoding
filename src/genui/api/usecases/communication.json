@@ -1,0 +1,171 @@
+[
+  {
+    "id": 11,
+    "app": "kakaotalk",
+    "request": "Send Jaeseung a message that I'll be 10 minutes late",
+    "given": "Jaeseung is a KakaoTalk contact",
+    "plan": [
+      "r1 = kakaotalk.list_chats(query=\"Jaeseung\", type=\"direct\")",
+      "r2 = kakaotalk.send_message(chat_id=r1[0].id, text=\"I'll be 10 minutes late\")"
+    ],
+    "followups": [
+      {
+        "tap": "Edit the text, Send",
+        "plan": [
+          "r1 = kakaotalk.send_message(chat_id=\"k1\", text=\"Sorry, I'll be 15 minutes late\")"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Recent messages",
+        "plan": [
+          "r1 = kakaotalk.list_messages(chat_id=\"k1\", limit=3)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "app": "discord",
+    "request": "Post 'meeting at 7' in the robotics channel",
+    "given": "the user has joined the server Science Club",
+    "plan": [
+      "r1 = discord.list_channels(query=\"robotics\")",
+      "r2 = discord.list_channels(server_id=r1[0].server_id)",
+      "r3 = discord.send_message(channel_id=r1[0].id, text=\"meeting at 7\")"
+    ],
+    "followups": [
+      {
+        "tap": "channel general, edit the text, Post",
+        "plan": [
+          "r1 = discord.send_message(channel_id=\"d1\", text=\"robotics meeting at 7\")"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Recent messages",
+        "plan": [
+          "r1 = discord.list_messages(channel_id=\"d2\", limit=5)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "app": "band",
+    "request": "Post a notice that practice is moved to Friday",
+    "given": "the user is a member of the club band 한빛고 농구 동아리",
+    "plan": [
+      "r1 = band.list_bands(query=\"동아리\")",
+      "r2 = band.list_posts(band_id=r1[0].id, notices_only=True)",
+      "r3 = band.create_post(band_id=r1[0].id, text=\"Practice is moved to Friday.\", is_notice=True, event_date=\"2026-12-18\")"
+    ],
+    "followups": [
+      {
+        "tap": "date 2026-12-19, edit the text, Post",
+        "plan": [
+          "r1 = band.create_post(band_id=\"b1\", text=\"Practice is moved to Saturday.\", is_notice=True, event_date=\"2026-12-19\")"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "app": "instagram",
+    "request": "Send Jaeseung a DM saying 'see you at practice'",
+    "given": "the user is logged in",
+    "plan": [
+      "r1 = instagram.search_users(query=\"Jaeseung\")",
+      "r2 = instagram.send_message(username=r1[0].username, text=\"see you at practice\")"
+    ],
+    "followups": [
+      {
+        "tap": "Edit the text, Send",
+        "plan": [
+          "r1 = instagram.send_message(username=\"jaeseung.builds\", text=\"see you at practice at 6\")"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Recipient's profile",
+        "plan": [
+          "r1 = instagram.list_posts(username=\"jaeseung.builds\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "app": "tiktok",
+    "request": "Show me the newest videos from creators I follow",
+    "given": "the user follows 4 creators; Watch opens the url of the video",
+    "plan": [
+      "r1 = tiktok.list_videos(feed=\"following\", sort=\"newest\")"
+    ],
+    "followups": [
+      {
+        "tap": "one creator",
+        "plan": [
+          "r1 = tiktok.list_videos(creator=\"pocket.science\")"
+        ]
+      },
+      {
+        "tap": "Most viewed",
+        "plan": [
+          "r1 = tiktok.list_videos(feed=\"following\", sort=\"most_viewed\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "app": "threads",
+    "request": "Post 'Our team won KSEF!'",
+    "given": "the user is logged in",
+    "plan": [
+      "r1 = threads.get_profile()",
+      "r2 = threads.create_post(text=\"Our team won KSEF!\")"
+    ],
+    "followups": [
+      {
+        "tap": "Edit the text, Post",
+        "plan": [
+          "r1 = threads.create_post(text=\"Our team won KSEF! Thank you all\", who_can_reply=\"followers\")"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "My posts",
+        "plan": [
+          "r1 = threads.list_posts(username=\"minseo.makes\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "K1",
+    "app": "kakaotalk",
+    "request": "Make a poll in our Saturday dinner group chat so my friends can vote on a restaurant",
+    "given": "the group chat 토요일 저녁 모임 has Jaeseung, Caitlin and Geonwoo; the choices are 온기식당, 파스타공방 and 초록부엌",
+    "plan": [
+      "r1 = kakaotalk.list_chats(query=\"저녁\", type=\"group\")",
+      "r2 = kakaotalk.create_poll(chat_id=r1[0].id, question=\"토요일 저녁 식당 투표\", options=[\"온기식당\", \"파스타공방\", \"초록부엌\"])"
+    ],
+    "followups": [
+      {
+        "tap": "Results",
+        "plan": [
+          "r1 = kakaotalk.list_polls(chat_id=\"k5\")"
+        ]
+      },
+      {
+        "tap": "Share the result",
+        "plan": [
+          "r1 = kakaotalk.list_polls(chat_id=\"k5\")",
+          "r2 = kakaotalk.send_message(chat_id=\"k5\", text=r1[0].top_option + \"(으)로 정했어요!\", link=\"https://app.catchtable.co.kr/\")"
+        ]
+      }
+    ]
+  }
+]

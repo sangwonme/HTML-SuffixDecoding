@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative UI</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div id="desk">
+  <h1>하고 싶은 일을 입력하면<br>휴대폰 화면이 만들어져요</h1>
+  <form id="ask">
+    <label for="text" class="hidden">요청</label>
+    <textarea id="text" rows="3" maxlength="500" placeholder="예: 캐치테이블에서 온기식당 토요일 저녁 6시에 4명 예약해줘"></textarea>
+    <button type="submit">만들기</button>
+  </form>
+  <div id="examples">
+    <button type="button">이번 주말 날씨 어때?</button>
+    <button type="button">캐치테이블에서 온기식당 이번 토요일 저녁 6시에 4명 예약해줘</button>
+    <button type="button">무신사에서 5만원 이하 검은색 후드티 보여줘</button>
+    <button type="button">토스로 재승에게 저녁값 15,000원 보내줘</button>
+    <button type="button">올리브영 장바구니 오늘드림으로 시켜줘</button>
+  </div>
+  <ol id="steps" hidden>
+    <li data-step="apps"><b>앱 고르기</b><time></time><div></div></li>
+    <li data-step="plan"><b>API 호출</b><time></time><div></div></li>
+    <li data-step="ui"><b>화면 만들기</b><time></time><div></div></li>
+  </ol>
+</div>
+<div id="phone">
+  <header><span id="clock">10:00</span><span>데모 데이터</span></header>
+  <main id="screen" aria-live="polite">
+    <section class="empty"><p>여기에 화면이 나타나요</p></section>
+  </main>
+  <div id="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+    <small id="sheet-app"></small>
+    <p id="sheet-title" tabindex="-1"></p>
+    <p id="sheet-note" class="muted"></p>
+    <div><button type="button" id="no">취소</button><button type="button" id="yes">확인</button></div>
+  </div>
+</div>
+<p id="toast" role="status" hidden></p>
+</body>
+</html>

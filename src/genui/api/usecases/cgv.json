@@ -1,0 +1,152 @@
+[
+  {
+    "id": "cgv-1",
+    "app": "cgv",
+    "request": "요즘 제일 인기 있는 영화 뭐야? 후기도 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = cgv.list_movies(sort=\"booking_rate\")",
+      "r2 = cgv.get_movie(movie_id=r1[0].id)",
+      "r3 = cgv.list_movie_reviews(movie_id=r1[0].id)"
+    ],
+    "followups": [
+      {
+        "tap": "곧 개봉하는 영화",
+        "plan": [
+          "r1 = cgv.list_movies(status=\"upcoming\", sort=\"release_date\")"
+        ],
+        "expect": [
+          "눈 오는 간이역"
+        ],
+        "expect_not": [
+          "마지막 탐사선"
+        ]
+      },
+      {
+        "tap": "보고싶어",
+        "plan": [
+          "r1 = cgv.save_movie(movie_id=\"m2\")",
+          "r2 = cgv.list_saved_movies()"
+        ],
+        "expect": [
+          "마지막 탐사선"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cgv-2",
+    "app": "cgv",
+    "request": "일요일 오후에 홍대 CGV에서 고양이 탐정단 2명 예매해줘. 할인 쿠폰도 써줘",
+    "given": "청소년 2명, 일요일은 2026-12-20",
+    "plan": [
+      "r1 = cgv.search_theaters(query=\"홍대\")",
+      "r2 = cgv.list_movies(query=\"고양이\")",
+      "r3 = cgv.list_showtimes(theater_id=r1[0].id, date=\"2026-12-20\", movie_id=r2[0].id, start_after=\"13:00\", people=2)",
+      "r4 = cgv.list_seats(showtime_id=r3[0].id)",
+      "r5 = cgv.list_coupons(type=\"ticket\")",
+      "r6 = cgv.reserve_seats(showtime_id=r3[0].id, seats=[r4[4].available[0], r4[4].available[1]], ticket_type=\"teen\", coupon_id=r5[0].id, use_points=1000)",
+      "r7 = cgv.list_bookings(status=\"booked\")"
+    ],
+    "expect": [
+      "고양이 탐정단",
+      "20000"
+    ],
+    "followups": [
+      {
+        "tap": "포인트 확인",
+        "plan": [
+          "r1 = cgv.get_membership()"
+        ],
+        "expect": [
+          "4200"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "cgv-3",
+    "app": "cgv",
+    "request": "크리스마스이브 영화 예매 취소해줘",
+    "given": "12월 24일 별빛 우체국 예매가 있음",
+    "plan": [
+      "r1 = cgv.list_bookings(status=\"booked\")",
+      "r2 = cgv.cancel_booking(booking_id=r1[0].id)",
+      "r3 = cgv.list_bookings(status=\"canceled\")"
+    ],
+    "expect": [
+      "별빛 우체국"
+    ]
+  },
+  {
+    "id": "cgv-4",
+    "app": "cgv",
+    "request": "팝콘이랑 콜라 두 잔 미리 주문할게, CGV 강남으로",
+    "given": "",
+    "plan": [
+      "r1 = cgv.search_theaters(query=\"강남\")",
+      "r2 = cgv.list_snacks()",
+      "r3 = cgv.order_snacks(theater_id=r1[0].id, snack_ids=[\"s1\", \"s3\", \"s3\"], coupon_id=\"cp2\")",
+      "r4 = cgv.list_snack_orders()"
+    ],
+    "expect": [
+      "콜라 L x2",
+      "11000"
+    ],
+    "followups": [
+      {
+        "tap": "주문 취소",
+        "plan": [
+          "r2 = cgv.cancel_snack_order(order_id=\"snack-1\")",
+          "r3 = cgv.list_snack_orders()"
+        ],
+        "expect": [
+          "canceled"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cgv-5",
+    "app": "cgv",
+    "request": "쿠폰 코드 WINTER2026 등록해줘",
+    "given": "",
+    "plan": [
+      "r1 = cgv.register_coupon(code=\"WINTER2026\")",
+      "r2 = cgv.list_coupons()"
+    ],
+    "expect": [
+      "겨울방학 영화 4,000원 할인"
+    ],
+    "expect_not": [
+      "가입 축하"
+    ]
+  },
+  {
+    "id": "cgv-6",
+    "app": "cgv",
+    "request": "지난번에 본 고양이 탐정단 재미있었다고 후기 남겨줘",
+    "given": "12월 5일에 관람함",
+    "plan": [
+      "r1 = cgv.list_bookings(status=\"watched\")",
+      "r2 = cgv.post_movie_review(booking_id=r1[0].id, liked=True, text=\"고양이들이 귀엽고 추리도 재미있어요\")",
+      "r3 = cgv.list_movie_reviews(movie_id=r1[0].movie_id, liked=True)"
+    ],
+    "expect": [
+      "추리도 재미있어요"
+    ],
+    "followups": [
+      {
+        "tap": "용산 특별관 정보",
+        "plan": [
+          "r1 = cgv.search_theaters(query=\"용산\")",
+          "r2 = cgv.get_theater(theater_id=r1[0].id)"
+        ],
+        "expect": [
+          "IMAX"
+        ]
+      }
+    ]
+  }
+]

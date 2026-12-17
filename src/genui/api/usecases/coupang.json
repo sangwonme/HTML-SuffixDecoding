@@ -1,0 +1,230 @@
+[
+  {
+    "id": "coupang-1",
+    "app": "coupang",
+    "request": "평점 높은 텀블러 찾아서 후기 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.search_products(query=\"텀블러\", sort=\"rating\")",
+      "r2 = coupang.get_product(product_id=r1[0].product_id)",
+      "r3 = coupang.list_reviews(product_id=r1[0].product_id)"
+    ],
+    "followups": [
+      {
+        "tap": "낮은 평점순",
+        "plan": [
+          "r1 = coupang.list_reviews(product_id=\"cg17\", sort=\"lowest\", limit=3)"
+        ],
+        "expect": [
+          "반품"
+        ]
+      },
+      {
+        "tap": "찜하기",
+        "plan": [
+          "r1 = coupang.save_product(product_id=\"cg17\")",
+          "r2 = coupang.list_wishlist()"
+        ],
+        "expect": [
+          "텀블러"
+        ]
+      },
+      {
+        "tap": "가습기 찜 해제",
+        "plan": [
+          "r1 = coupang.save_product(product_id=\"cg19\", saved=False)",
+          "r2 = coupang.list_wishlist()"
+        ],
+        "expect_not": [
+          "가습기"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coupang-2",
+    "app": "coupang",
+    "request": "로켓배송 되는 보조배터리 장바구니에 담고 총액 알려줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.search_products(query=\"보조배터리\", rocket_only=True)",
+      "r2 = coupang.add_cart_item(product_id=r1[0].product_id)",
+      "r3 = coupang.get_cart()"
+    ],
+    "expect": [
+      "보조배터리",
+      "\"total\": 49000"
+    ],
+    "followups": [
+      {
+        "tap": "라면 빼기",
+        "plan": [
+          "r1 = coupang.update_cart_item(product_id=\"cg11\", quantity=0)",
+          "r2 = coupang.get_cart()"
+        ],
+        "expect": [
+          "\"delivery_fee\": 3000",
+          "\"total\": 21900"
+        ],
+        "expect_not": [
+          "라면"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "화장지 2개",
+        "plan": [
+          "r1 = coupang.update_cart_item(product_id=\"cg13\", quantity=2)",
+          "r2 = coupang.get_cart()"
+        ],
+        "expect": [
+          "\"total\": 46000"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "coupang-3",
+    "app": "coupang",
+    "request": "장바구니에 있는 거 쿠폰 써서 주문해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.get_cart()",
+      "r2 = coupang.list_coupons(order_amount=r1.subtotal)",
+      "r3 = coupang.order_cart(coupon_id=r2[0].coupon_id)",
+      "r4 = coupang.get_order(order_id=r3.id)"
+    ],
+    "expect": [
+      "\"total_price\": 24100",
+      "preparing",
+      "2026-12-17"
+    ],
+    "followups": [
+      {
+        "tap": "주문 후 장바구니",
+        "plan": [
+          "r1 = coupang.order_cart(product_ids=[\"cg11\"])",
+          "r2 = coupang.get_cart()"
+        ],
+        "expect": [
+          "화장지"
+        ],
+        "expect_not": [
+          "라면"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "주문 취소",
+        "plan": [
+          "r2 = coupang.cancel_order(order_id=\"order-1\")",
+          "r3 = coupang.list_coupons()"
+        ],
+        "expect": [
+          "cc1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coupang-4",
+    "app": "coupang",
+    "request": "핫팩 2개 바로 사고 싶은데 애플페이로 결제할게",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.search_products(query=\"핫팩\")",
+      "r2 = coupang.order_product(product_id=r1[0].product_id, quantity=2, payment=\"apple_pay\")",
+      "r3 = coupang.list_orders(status=\"payment_pending\")"
+    ],
+    "expect": [
+      "핫팩",
+      "29800"
+    ],
+    "followups": [
+      {
+        "tap": "쿠페이로 주문",
+        "plan": [
+          "r1 = coupang.order_product(product_id=\"cg18\", quantity=2)",
+          "r2 = coupang.list_orders(status=\"preparing\")"
+        ],
+        "expect": [
+          "핫팩"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "coupang-5",
+    "app": "coupang",
+    "request": "이불 주문한 거 취소해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.list_orders(query=\"이불\")",
+      "r2 = coupang.cancel_order(order_id=r1[0].order_id)",
+      "r3 = coupang.list_orders(query=\"이불\")"
+    ],
+    "expect": [
+      "canceled"
+    ]
+  },
+  {
+    "id": "coupang-6",
+    "app": "coupang",
+    "request": "지난번에 산 복사용지 불량이야, 교환해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.list_orders(query=\"복사용지\", status=\"delivered\")",
+      "r2 = coupang.get_order(order_id=r1[0].order_id)",
+      "r3 = coupang.request_return(order_id=r1[0].order_id, product_id=r2.items[0].product_id, reason=\"defective\", resolution=\"exchange\")",
+      "r4 = coupang.list_returns()"
+    ],
+    "expect": [
+      "복사용지",
+      "exchange",
+      "requested"
+    ],
+    "followups": [
+      {
+        "tap": "환불로 신청",
+        "plan": [
+          "r1 = coupang.request_return(order_id=\"cp6\", product_id=\"cg15\", reason=\"change_of_mind\")",
+          "r2 = coupang.list_returns()"
+        ],
+        "expect": [
+          "\"refund_amount\": 11700"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "coupang-7",
+    "app": "coupang",
+    "request": "생수 후기 별 5개로 남겨줘",
+    "given": "12월 11일에 생수를 받음",
+    "plan": [
+      "r1 = coupang.list_orders(query=\"생수\", status=\"delivered\")",
+      "r2 = coupang.post_review(order_id=r1[0].order_id, product_id=\"cg9\", rating=5, text=\"무겁지 않게 문 앞까지 와서 편해요\")",
+      "r3 = coupang.list_reviews(product_id=\"cg9\")"
+    ],
+    "expect": [
+      "무겁지 않게"
+    ]
+  },
+  {
+    "id": "coupang-8",
+    "app": "coupang",
+    "request": "키보드 배송 기사님께 경비실에 맡겨 달라고 해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = coupang.list_orders(query=\"키보드\", status=\"shipping\")",
+      "r2 = coupang.send_driver_message(order_id=r1[0].order_id, message=\"경비실에 맡겨 주세요\")",
+      "r3 = coupang.get_delivery(order_id=r1[0].order_id)"
+    ],
+    "expect": [
+      "경비실에 맡겨"
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "band-1",
+    "app": "band",
+    "request": "이번 주 밴드 일정 보여주고 토요일 달리기는 참석으로 해줘",
+    "given": "신촌 러닝 크루 멤버",
+    "plan": [
+      "r1 = band.list_schedules()",
+      "r2 = band.list_schedules(band_id=\"b3\")",
+      "r3 = band.reply_schedule(schedule_id=r2[0].id, going=True)",
+      "r4 = band.list_schedules(band_id=\"b3\")"
+    ],
+    "expect": [
+      "\"my_reply\": \"going\""
+    ],
+    "followups": [
+      {
+        "tap": "불참으로 변경",
+        "plan": [
+          "r1 = band.reply_schedule(schedule_id=\"sc1\", going=False)",
+          "r2 = band.list_schedules(band_id=\"b1\")"
+        ],
+        "expect": [
+          "\"my_reply\": \"not_going\""
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "band-2",
+    "app": "band",
+    "request": "농구 연습 일정을 금요일 저녁 7시로 옮겨줘",
+    "given": "농구 동아리 밴드의 리더",
+    "plan": [
+      "r1 = band.list_bands(query=\"농구\")",
+      "r2 = band.list_schedules(band_id=r1[0].id)",
+      "r3 = band.update_schedule(schedule_id=r2[0].id, date=\"2026-12-18\", time=\"19:00\")",
+      "r4 = band.list_schedules(band_id=r1[0].id)"
+    ],
+    "expect": [
+      "2026-12-18",
+      "19:00"
+    ],
+    "expect_not": [
+      "2026-12-17"
+    ],
+    "followups": [
+      {
+        "tap": "새 일정 등록",
+        "plan": [
+          "r1 = band.create_schedule(band_id=\"b1\", title=\"슈팅 연습\", date=\"2026-12-22\", time=\"18:00\", place=\"체육관\")",
+          "r2 = band.list_schedules(band_id=\"b1\")"
+        ],
+        "expect": [
+          "슈팅 연습"
+        ]
+      },
+      {
+        "tap": "일정 삭제",
+        "plan": [
+          "r1 = band.delete_schedule(schedule_id=\"sc2\")",
+          "r2 = band.list_schedules(band_id=\"b1\")"
+        ],
+        "expect": [
+          "농구 연습"
+        ],
+        "expect_not": [
+          "시민체육관"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "band-3",
+    "app": "band",
+    "request": "우리 반 밴드 새 글이랑 댓글 보여줘",
+    "given": "2학년 3반 밴드 멤버",
+    "plan": [
+      "r1 = band.list_bands(query=\"3반\")",
+      "r2 = band.list_posts(band_id=r1[0].id)",
+      "r3 = band.list_comments(post_id=r2[0].id)"
+    ],
+    "expect": [
+      "한 쪽 이상이면 됩니다"
+    ],
+    "followups": [
+      {
+        "tap": "댓글 달기",
+        "plan": [
+          "r1 = band.post_comment(post_id=\"p4\", text=\"네, 알겠습니다!\")",
+          "r2 = band.list_comments(post_id=\"p4\")"
+        ],
+        "expect": [
+          "네, 알겠습니다!"
+        ]
+      },
+      {
+        "tap": "댓글 삭제",
+        "plan": [
+          "r2 = band.delete_comment(comment_id=\"comment-1\")",
+          "r3 = band.list_comments(post_id=\"p4\")"
+        ],
+        "expect_not": [
+          "네, 알겠습니다!"
+        ],
+        "setup": [
+          "r1 = band.post_comment(post_id=\"p4\", text=\"네, 알겠습니다!\")"
+        ]
+      },
+      {
+        "tap": "좋아요",
+        "plan": [
+          "r1 = band.like_post(post_id=\"p4\")",
+          "r2 = band.list_posts(band_id=\"b2\", query=\"독서\")"
+        ],
+        "expect": [
+          "\"is_liked\": true",
+          "\"like_count\": 9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "band-4",
+    "app": "band",
+    "request": "가입할 만한 배드민턴 밴드 찾아서 가입해줘",
+    "given": "",
+    "plan": [
+      "r1 = band.search_bands(query=\"배드민턴\")",
+      "r2 = band.join_band(band_id=r1[0].id)",
+      "r3 = band.list_bands()"
+    ],
+    "expect": [
+      "마포 배드민턴",
+      "\"member_count\": 32"
+    ],
+    "followups": [
+      {
+        "tap": "멤버 보기",
+        "plan": [
+          "r2 = band.list_members(band_id=\"b5\")"
+        ],
+        "expect": [
+          "서연",
+          "Minseo"
+        ]
+      },
+      {
+        "tap": "탈퇴",
+        "plan": [
+          "r1 = band.leave_band(band_id=\"b4\")",
+          "r2 = band.list_bands()"
+        ],
+        "expect_not": [
+          "주말 봉사단"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "band-5",
+    "app": "band",
+    "request": "내가 올린 농구 연습 공지를 '이번 주 연습은 쉽니다'로 고쳐줘",
+    "given": "",
+    "plan": [
+      "r1 = band.list_posts(band_id=\"b1\", notices_only=True)",
+      "r2 = band.update_post(post_id=r1[0].id, text=\"이번 주 연습은 쉽니다\")",
+      "r3 = band.list_posts(band_id=\"b1\", notices_only=True)"
+    ],
+    "expect": [
+      "이번 주 연습은 쉽니다"
+    ],
+    "expect_not": [
+      "체육관입니다"
+    ],
+    "followups": [
+      {
+        "tap": "글 삭제",
+        "plan": [
+          "r1 = band.delete_post(post_id=\"p1\")",
+          "r2 = band.list_posts(band_id=\"b1\")"
+        ],
+        "expect_not": [
+          "체육관입니다"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "band-6",
+    "app": "band",
+    "request": "농구 동아리 연습 경기 사진 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = band.list_bands(query=\"농구\")",
+      "r2 = band.list_photos(band_id=r1[0].id, query=\"연습 경기\")"
+    ],
+    "expect": [
+      "단체 사진"
+    ],
+    "expect_not": [
+      "새 농구공"
+    ]
+  }
+]

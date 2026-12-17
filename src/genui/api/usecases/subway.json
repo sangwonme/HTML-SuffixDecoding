@@ -1,0 +1,134 @@
+[
+  {
+    "id": "subway-1",
+    "app": "subway",
+    "request": "신촌에서 잠실까지 덜 갈아타는 길 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = subway.list_routes(start=\"신촌\", end=\"잠실\", sort=\"fewest_transfers\")",
+      "r2 = subway.list_arrivals(station=\"신촌\", direction=\"잠실\")"
+    ],
+    "followups": [
+      {
+        "tap": "Least crowded car",
+        "plan": [
+          "r1 = subway.list_car_crowding(station=\"신촌\", direction=\"잠실\")"
+        ]
+      },
+      {
+        "tap": "Alert before 잠실",
+        "plan": [
+          "r1 = subway.create_alert(kind=\"get_off\", station=\"잠실\", line=\"2호선\", minutes_before=2)",
+          "r2 = subway.list_alerts()"
+        ],
+        "expect": [
+          "잠실역",
+          "get_off"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subway-2",
+    "app": "subway",
+    "request": "강남역 막차 놓치지 않게 20분 전에 알려줘",
+    "given": "신촌 방면으로 귀가",
+    "plan": [
+      "r1 = subway.list_service_hours(station=\"강남\", line=\"2호선\")",
+      "r2 = subway.create_alert(kind=\"last_train\", station=\"강남\", line=\"2호선\", direction=\"신촌\", minutes_before=20)",
+      "r3 = subway.list_alerts()"
+    ],
+    "expect": [
+      "강남역",
+      "last_train"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the alert",
+        "plan": [
+          "r3 = subway.delete_alert(alert_id=\"alert-1\")",
+          "r4 = subway.list_alerts()"
+        ],
+        "expect": [
+          "신촌역"
+        ],
+        "expect_not": [
+          "강남역"
+        ],
+        "setup": [
+          "r2 = subway.create_alert(kind=\"board\", station=\"신촌\", minutes_before=3)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subway-3",
+    "app": "subway",
+    "request": "서울역에 엘리베이터랑 물품보관함 있어? 몇 번 출구로 나가야 해?",
+    "given": "",
+    "plan": [
+      "r1 = subway.get_station(station=\"서울역\")",
+      "r2 = subway.list_exits(station=\"서울역\")"
+    ]
+  },
+  {
+    "id": "subway-4",
+    "app": "subway",
+    "request": "지금 지연되는 노선 있어?",
+    "given": "",
+    "plan": [
+      "r1 = subway.list_lines()"
+    ],
+    "expect": [
+      "지연"
+    ],
+    "followups": [
+      {
+        "tap": "1호선 stations",
+        "plan": [
+          "r1 = subway.get_line(line=\"1호선\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subway-5",
+    "app": "subway",
+    "request": "자주 가는 역 도착 정보 보여주고 혜화역도 추가해줘",
+    "given": "즐겨찾기가 있음",
+    "plan": [
+      "r1 = subway.search_stations(query=\"혜화\")",
+      "r2 = subway.add_favorite_station(station=r1[0].name, line=\"4호선\", direction=\"동대문\")",
+      "r3 = subway.list_favorite_stations()"
+    ],
+    "expect": [
+      "혜화역",
+      "신촌역"
+    ],
+    "followups": [
+      {
+        "tap": "Remove 신촌",
+        "plan": [
+          "r1 = subway.remove_favorite_station(favorite_id=\"sf1\")",
+          "r2 = subway.list_favorite_stations()"
+        ],
+        "expect_not": [
+          "신촌역"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subway-6",
+    "app": "subway",
+    "request": "내일 아침 8시 넘어서 신촌에서 시청 가는 열차 시간표 보여줘",
+    "given": "내일은 목요일",
+    "plan": [
+      "r1 = subway.list_timetable(station=\"신촌\", direction=\"시청\", after=\"08:00\")"
+    ],
+    "expect": [
+      "이대 방면",
+      "08:0"
+    ]
+  }
+]

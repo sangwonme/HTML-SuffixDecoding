@@ -1,0 +1,162 @@
+[
+  {
+    "id": "kakaopay-1",
+    "app": "kakaopay",
+    "request": "떡볶이 정산 누가 아직 안 냈어? 다시 알려줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.list_sent_requests(status=\"waiting\")",
+      "r2 = kakaopay.send_request_reminder(request_id=r1[0].id)",
+      "r3 = kakaopay.list_sent_requests(status=\"waiting\")"
+    ],
+    "expect": [
+      "\"reminders_sent\": 1"
+    ],
+    "followups": [
+      {
+        "tap": "요청 취소",
+        "plan": [
+          "r1 = kakaopay.cancel_sent_request(request_id=\"sr1\")",
+          "r2 = kakaopay.list_sent_requests(status=\"canceled\")"
+        ],
+        "expect": [
+          "떡볶이"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakaopay-2",
+    "app": "kakaopay",
+    "request": "받은 송금 요청 보여주고 Caitlin 거 보내줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.list_received_requests(status=\"waiting\")",
+      "r2 = kakaopay.pay_received_request(request_id=r1[1].id)",
+      "r3 = kakaopay.list_transactions(limit=3)"
+    ],
+    "expect": [
+      "전시회 티켓",
+      "-13000",
+      "71600"
+    ],
+    "followups": [
+      {
+        "tap": "Geonwoo 요청 거절",
+        "plan": [
+          "r1 = kakaopay.reject_received_request(request_id=\"rr1\")",
+          "r2 = kakaopay.list_received_requests(status=\"waiting\")"
+        ],
+        "expect": [
+          "Caitlin"
+        ],
+        "expect_not": [
+          "Geonwoo"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "kakaopay-3",
+    "app": "kakaopay",
+    "request": "이번 달 안 낸 청구서 있으면 전기요금부터 내줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.list_bills(status=\"unpaid\")",
+      "r2 = kakaopay.pay_bill(bill_id=r1[1].id)",
+      "r3 = kakaopay.list_bills(status=\"unpaid\")"
+    ],
+    "expect": [
+      "도시가스"
+    ],
+    "expect_not": [
+      "전기요금"
+    ],
+    "followups": [
+      {
+        "tap": "휴대폰, 전기, 가스 모두 납부 (잔액이 모자라면 자동 충전)",
+        "plan": [
+          "r1 = kakaopay.pay_bill(bill_id=\"kb1\")",
+          "r2 = kakaopay.pay_bill(bill_id=\"kb2\")",
+          "r3 = kakaopay.pay_bill(bill_id=\"kb3\")",
+          "r4 = kakaopay.list_transactions(limit=5)"
+        ],
+        "expect": [
+          "충전",
+          "휴대폰 요금"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "kakaopay-4",
+    "app": "kakaopay",
+    "request": "카카오페이머니 3만원 충전해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.get_wallet()",
+      "r2 = kakaopay.charge_wallet(amount=30000)",
+      "r3 = kakaopay.get_wallet()"
+    ],
+    "expect": [
+      "\"money_balance\": 114600"
+    ],
+    "followups": [
+      {
+        "tap": "50,000원 통장으로 빼기",
+        "plan": [
+          "r1 = kakaopay.transfer_to_account(amount=50000)",
+          "r2 = kakaopay.get_wallet()"
+        ],
+        "expect": [
+          "\"money_balance\": 34600"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "kakaopay-5",
+    "app": "kakaopay",
+    "request": "지호한테 커피값 5,500원 보내줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.send_money(friend=\"Jiho\", amount=5500, memo=\"커피값\")",
+      "r2 = kakaopay.list_transactions(query=\"Jiho\")"
+    ],
+    "expect": [
+      "커피값",
+      "79100"
+    ]
+  },
+  {
+    "id": "kakaopay-6",
+    "app": "kakaopay",
+    "request": "한강마트 포인트 바코드 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.list_memberships(name=\"한강마트\")"
+    ],
+    "expect": [
+      "4820",
+      "barcode_url"
+    ]
+  },
+  {
+    "id": "kakaopay-7",
+    "app": "kakaopay",
+    "request": "Jaeseung이랑 Geonwoo한테 볼링비 48,000원 나눠서 달라고 해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kakaopay.calculate_split(total_amount=48000, friends=[\"Jaeseung\", \"Geonwoo\"])",
+      "r2 = kakaopay.request_money(friends=r1.friends, amount_per_friend=r1.amount_per_friend, memo=\"볼링비\")",
+      "r3 = kakaopay.list_sent_requests()"
+    ],
+    "expect": [
+      "볼링비",
+      "32000"
+    ]
+  }
+]

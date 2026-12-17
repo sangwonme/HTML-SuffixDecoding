@@ -1,0 +1,238 @@
+[
+  {
+    "id": "instagram-1",
+    "app": "instagram",
+    "request": "Show me my feed and today's stories",
+    "given": "",
+    "plan": [
+      "r1 = instagram.list_posts()",
+      "r2 = instagram.list_stories()"
+    ],
+    "expect": [
+      "caitlin.draws"
+    ],
+    "expect_not": [
+      "tiny.kitchen.lab"
+    ],
+    "followups": [
+      {
+        "tap": "Like",
+        "plan": [
+          "r1 = instagram.like_post(post_id=\"ig1\")",
+          "r2 = instagram.list_posts(username=\"jaeseung.builds\")"
+        ],
+        "expect": [
+          "\"is_liked\": true",
+          "\"like_count\": 85"
+        ]
+      },
+      {
+        "tap": "Comments",
+        "plan": [
+          "r1 = instagram.post_comment(post_id=\"ig1\", text=\"Amazing work!\")",
+          "r2 = instagram.list_comments(post_id=\"ig1\")"
+        ],
+        "expect": [
+          "Amazing work!"
+        ]
+      },
+      {
+        "tap": "Delete my comment",
+        "plan": [
+          "r1 = instagram.delete_comment(comment_id=\"c5\")",
+          "r2 = instagram.list_comments(post_id=\"ig3\")"
+        ],
+        "expect": [
+          "Love the shading"
+        ],
+        "expect_not": [
+          "Page 41"
+        ]
+      },
+      {
+        "tap": "Send to Caitlin",
+        "plan": [
+          "r1 = instagram.share_post(post_id=\"ig1\", username=\"caitlin.draws\", text=\"Look at this\")",
+          "r2 = instagram.list_messages(username=\"caitlin.draws\")"
+        ],
+        "expect": [
+          "Look at this",
+          "instagram.com/p/ig1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "instagram-2",
+    "app": "instagram",
+    "request": "Find easy recipe accounts and follow one",
+    "given": "",
+    "plan": [
+      "r1 = instagram.search_users(query=\"recipes\")",
+      "r2 = instagram.follow_user(username=r1[0].username)",
+      "r3 = instagram.list_posts()"
+    ],
+    "expect": [
+      "tiny.kitchen.lab"
+    ],
+    "followups": [
+      {
+        "tap": "Unfollow",
+        "plan": [
+          "r1 = instagram.follow_user(username=\"daily.seoul.walks\", following=False)",
+          "r2 = instagram.search_users(following_only=True)"
+        ],
+        "expect_not": [
+          "daily.seoul.walks"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Explore",
+        "plan": [
+          "r1 = instagram.list_posts(feed=\"explore\")"
+        ],
+        "expect": [
+          "plant.corner"
+        ],
+        "expect_not": [
+          "caitlin.draws"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "instagram-3",
+    "app": "instagram",
+    "request": "Post my latest photo with the caption 'Finals are over!'",
+    "given": "",
+    "plan": [
+      "r1 = instagram.create_post(caption=\"Finals are over!\")",
+      "r2 = instagram.list_posts(username=\"me\")"
+    ],
+    "expect": [
+      "Finals are over!"
+    ],
+    "followups": [
+      {
+        "tap": "Change the caption",
+        "plan": [
+          "r2 = instagram.update_post(post_id=\"post-1\", caption=\"Finally free!\")",
+          "r3 = instagram.list_posts(username=\"me\")"
+        ],
+        "expect": [
+          "Finally free!"
+        ],
+        "expect_not": [
+          "Finals are over!"
+        ]
+      },
+      {
+        "tap": "Delete",
+        "plan": [
+          "r1 = instagram.delete_post(post_id=\"ig10\")",
+          "r2 = instagram.list_posts(username=\"me\")"
+        ],
+        "expect": [
+          "poster"
+        ],
+        "expect_not": [
+          "soldering"
+        ]
+      },
+      {
+        "tap": "Share as a story",
+        "plan": [
+          "r1 = instagram.create_story(text=\"Finals are over!\")",
+          "r2 = instagram.list_stories(username=\"me\")"
+        ],
+        "expect": [
+          "Finals are over!",
+          "2026-12-17T10:00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "instagram-4",
+    "app": "instagram",
+    "request": "Who liked or commented on my posts lately?",
+    "given": "",
+    "plan": [
+      "r1 = instagram.list_notifications()"
+    ],
+    "expect": [
+      "The colors came out great"
+    ],
+    "followups": [
+      {
+        "tap": "Comments only",
+        "plan": [
+          "r1 = instagram.list_notifications(type=\"comment\")"
+        ],
+        "expect": [
+          "We did it!"
+        ],
+        "expect_not": [
+          "started following"
+        ]
+      },
+      {
+        "tap": "Unanswered messages",
+        "plan": [
+          "r1 = instagram.list_messages()"
+        ],
+        "expect": [
+          "Can I draw your robot?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "instagram-5",
+    "app": "instagram",
+    "request": "Show the posts I saved",
+    "given": "",
+    "plan": [
+      "r1 = instagram.list_saved_posts()"
+    ],
+    "expect": [
+      "One-pan tofu rice"
+    ],
+    "followups": [
+      {
+        "tap": "Save another",
+        "plan": [
+          "r1 = instagram.save_post(post_id=\"ig6\")",
+          "r2 = instagram.list_saved_posts()"
+        ],
+        "expect": [
+          "A snowy alley in Mapo"
+        ]
+      },
+      {
+        "tap": "Remove",
+        "plan": [
+          "r1 = instagram.save_post(post_id=\"ig7\", saved=False)",
+          "r2 = instagram.list_saved_posts()"
+        ],
+        "expect_not": [
+          "One-pan tofu rice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "instagram-6",
+    "app": "instagram",
+    "request": "Change my bio to 'Robots, posters, coffee' and show my profile",
+    "given": "",
+    "plan": [
+      "r1 = instagram.update_profile(bio=\"Robots, posters, coffee\")",
+      "r2 = instagram.get_profile()"
+    ],
+    "expect": [
+      "Robots, posters, coffee"
+    ]
+  }
+]

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "hana_bank-1",
+    "app": "hana_bank",
+    "request": "이번 달 월급 들어왔어? 통장 내역 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = hana_bank.list_accounts()",
+      "r2 = hana_bank.list_account_history(account_id=r1[0].id, direction=\"in\", limit=5)"
+    ],
+    "expect": [
+      "급여",
+      "2026-11-25"
+    ],
+    "followups": [
+      {
+        "tap": "12월 내역 전체",
+        "plan": [
+          "r1 = hana_bank.list_account_history(account_id=\"ha1\", month=\"2026-12\")"
+        ],
+        "expect": [
+          "대금",
+          "1284300"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hana_bank-2",
+    "app": "hana_bank",
+    "request": "엄마한테 10만원 보내줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = hana_bank.list_recipients(name=\"엄마\")",
+      "r2 = hana_bank.transfer_money(recipient_id=r1[0].id, amount=100000, memo=\"용돈\")",
+      "r3 = hana_bank.list_account_history(limit=3)"
+    ],
+    "expect": [
+      "엄마",
+      "1184300"
+    ],
+    "followups": [
+      {
+        "tap": "적금에 200,000원 더 넣기",
+        "plan": [
+          "r1 = hana_bank.transfer_money(recipient_id=\"ha2\", amount=200000)",
+          "r2 = hana_bank.list_accounts()"
+        ],
+        "expect": [
+          "3800000",
+          "1084300"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "hana_bank-3",
+    "app": "hana_bank",
+    "request": "1년짜리 적금 중에 금리 제일 높은 거 매달 20만원 넣으면 얼마 받아?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = hana_bank.list_savings_products(type=\"적금\", months=12)",
+      "r2 = hana_bank.calculate_savings(product_id=r1[0].id, amount=200000, months=12)"
+    ],
+    "expect": [
+      "2400000",
+      "58500"
+    ],
+    "followups": [
+      {
+        "tap": "가입하기",
+        "plan": [
+          "r1 = hana_bank.create_savings_account(product_id=\"hs2\", amount=200000, months=12)",
+          "r2 = hana_bank.list_accounts()"
+        ],
+        "expect": [
+          "하나 청년 목돈 적금",
+          "2027-12-16"
+        ]
+      },
+      {
+        "tap": "가입 후 자동이체 확인",
+        "plan": [
+          "r1 = hana_bank.create_savings_account(product_id=\"hs2\", amount=200000, months=12)",
+          "r2 = hana_bank.list_auto_transfers()"
+        ],
+        "expect": [
+          "하나 청년 목돈 적금"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hana_bank-4",
+    "app": "hana_bank",
+    "request": "자동이체 목록 보여주고 엄마한테 매달 25일에 10만원씩 추가해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = hana_bank.list_auto_transfers()",
+      "r2 = hana_bank.list_recipients(name=\"엄마\")",
+      "r3 = hana_bank.create_auto_transfer(recipient_id=r2[0].id, amount=100000, day_of_month=25)",
+      "r4 = hana_bank.list_auto_transfers()"
+    ],
+    "expect": [
+      "엄마",
+      "2026-12-25"
+    ],
+    "followups": [
+      {
+        "tap": "토스뱅크 자동이체 해지",
+        "plan": [
+          "r1 = hana_bank.cancel_auto_transfer(auto_transfer_id=\"au2\")",
+          "r2 = hana_bank.list_auto_transfers()"
+        ],
+        "expect": [
+          "적금"
+        ],
+        "expect_not": [
+          "토스뱅크"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hana_bank-5",
+    "app": "hana_bank",
+    "request": "정기적금 해지하고 돈 빼줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = hana_bank.cancel_savings_account(account_id=\"ha2\")",
+      "r2 = hana_bank.list_accounts()"
+    ],
+    "expect": [
+      "4884300"
+    ],
+    "expect_not": [
+      "하나 정기적금"
+    ]
+  }
+]

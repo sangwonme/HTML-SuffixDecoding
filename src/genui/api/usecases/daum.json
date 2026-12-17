@@ -1,0 +1,158 @@
+[
+  {
+    "id": "daum-1",
+    "app": "daum",
+    "request": "지금 뜨는 검색어가 뭐야?",
+    "given": "",
+    "plan": [
+      "r1 = daum.list_trending_keywords()"
+    ],
+    "followups": [
+      {
+        "tap": "비밀번호",
+        "plan": [
+          "r1 = daum.search_news(query=\"비밀번호\")"
+        ],
+        "expect": [
+          "문장"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daum-2",
+    "app": "daum",
+    "request": "비밀번호 기사에 추천 누르고 댓글 남겨줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = daum.search_news(query=\"비밀번호\")",
+      "r2 = daum.like_news(news_id=r1[0].id)",
+      "r3 = daum.post_comment(item_id=r1[0].id, text=\"바로 바꿔야겠어요\")",
+      "r4 = daum.get_news(news_id=r1[0].id)"
+    ],
+    "expect": [
+      "\"my_reaction\": \"추천해요\"",
+      "\"comment_count\": 4"
+    ],
+    "followups": [
+      {
+        "tap": "Comments",
+        "plan": [
+          "r2 = daum.list_comments(item_id=\"dm13\")"
+        ],
+        "expect": [
+          "바로 바꿔야겠어요"
+        ]
+      },
+      {
+        "tap": "Delete my comment",
+        "plan": [
+          "r2 = daum.delete_comment(comment_id=\"comment-1\")",
+          "r3 = daum.list_comments(item_id=\"dm13\")"
+        ],
+        "expect_not": [
+          "바로 바꿔야겠어요"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daum-3",
+    "app": "daum",
+    "request": "디지털누리 구독하고 구독한 언론사 기사만 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = daum.list_presses()",
+      "r2 = daum.subscribe_press(press=\"디지털누리\")",
+      "r3 = daum.search_news(subscribed_only=True)"
+    ],
+    "expect": [
+      "디지털누리"
+    ],
+    "expect_not": [
+      "스포츠마당"
+    ]
+  },
+  {
+    "id": "daum-4",
+    "app": "daum",
+    "request": "'할인' 뉴스 나오면 알려줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = daum.set_keyword_alert(keyword=\"할인\")",
+      "r2 = daum.list_keyword_alerts()"
+    ],
+    "expect": [
+      "\"keyword\": \"할인\"",
+      "대형마트"
+    ],
+    "followups": [
+      {
+        "tap": "Delete alert 방학",
+        "plan": [
+          "r2 = daum.set_keyword_alert(keyword=\"방학\", enabled=False)",
+          "r3 = daum.list_keyword_alerts()"
+        ],
+        "expect_not": [
+          "방학"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daum-5",
+    "app": "daum",
+    "request": "난방비 기사 저장해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = daum.search_news(query=\"난방비\")",
+      "r2 = daum.save_news(news_id=r1[0].id)",
+      "r3 = daum.list_saved_news()"
+    ],
+    "expect": [
+      "난방비"
+    ]
+  },
+  {
+    "id": "daum-6",
+    "app": "daum",
+    "request": "집밥 카페에서 김치 요리 글 찾아줘",
+    "given": "집밥 연구소 카페 회원",
+    "plan": [
+      "r1 = daum.list_cafes(query=\"집밥\")",
+      "r2 = daum.search_cafe_posts(query=\"김치\", cafe_id=r1[0].id)",
+      "r3 = daum.get_cafe_post(post_id=r2[0].id)"
+    ],
+    "expect": [
+      "설탕을 반 숟가락"
+    ]
+  },
+  {
+    "id": "daum-7",
+    "app": "daum",
+    "request": "보드게임 카페 가입하고 가입 인사 올려줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = daum.list_cafes(query=\"보드게임\")",
+      "r2 = daum.join_cafe(cafe_id=r1[0].id)",
+      "r3 = daum.create_cafe_post(cafe_id=r1[0].id, title=\"가입 인사드려요\", text=\"보드게임을 막 시작했어요. 잘 부탁드려요!\")",
+      "r4 = daum.search_cafe_posts(cafe_id=r1[0].id)"
+    ],
+    "expect": [
+      "가입 인사드려요",
+      "\"comment_count\": 0"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the post",
+        "plan": [
+          "r3 = daum.delete_cafe_post(post_id=\"post-1\")",
+          "r4 = daum.search_cafe_posts(cafe_id=\"cf4\")"
+        ],
+        "expect_not": [
+          "가입 인사드려요"
+        ]
+      }
+    ]
+  }
+]

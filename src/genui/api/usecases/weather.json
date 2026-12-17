@@ -1,0 +1,27 @@
+[
+  {"id": 1, "app": "nalssi", "request": "What's the weather this weekend?", "given": "location is 서울 (the user's city)",
+   "plan": ["r1 = nalssi.search_locations()",
+            "r2 = nalssi.list_daily_forecast(location=\"서울\", start_date=\"2026-12-19\", days=2)"],
+   "followups": [
+     {"tap": "location 부산", "plan": ["r1 = nalssi.list_daily_forecast(location=\"busan\", start_date=\"2026-12-19\", days=2)"]},
+     {"tap": "Sunday", "plan": ["r1 = nalssi.list_daily_forecast(location=\"서울\", start_date=\"2026-12-20\", days=1)"]},
+     {"tap": "See hourly forecast", "plan": ["r1 = nalssi.list_hourly_forecast(location=\"서울\", date=\"2026-12-19\")"]}]},
+  {"id": 2, "app": "windy", "request": "Is it too windy to go cycling at the Han River this afternoon?", "given": "the place is a Han River park; the nearest one is used first",
+   "plan": ["r1 = windy.search_spots(query=\"Han River\")",
+            "r2 = windy.list_wind_forecast(spot_id=r1[0].id, date=\"2026-12-16\", start_time=\"12:00\", end_time=\"18:00\")"],
+   "followups": [
+     {"tap": "location 여의도한강공원", "plan": ["r1 = windy.list_wind_forecast(spot_id=\"wd2\", date=\"2026-12-16\", start_time=\"12:00\", end_time=\"18:00\")"]},
+     {"tap": "time 17:00, Check again", "plan": ["r1 = windy.list_wind_forecast(spot_id=\"wd1\", date=\"2026-12-16\", start_time=\"17:00\", end_time=\"20:00\")"]}]},
+  {"id": 3, "app": "misemise", "request": "Is fine dust bad today?", "given": "location is 서울 마포구 (the user's home)",
+   "plan": ["r1 = misemise.search_locations()",
+            "r2 = misemise.get_air_quality(location=\"마포구\", date=\"2026-12-16\")"],
+   "followups": [
+     {"tap": "location 부산", "plan": ["r1 = misemise.get_air_quality(location=\"busan\", date=\"2026-12-16\")"]}]},
+  {"id": 4, "app": "multtae", "request": "When is high tide at 을왕리 tomorrow?", "given": "을왕리 is a known fishing spot",
+   "plan": ["r1 = multtae.search_spots(query=\"을왕리\")",
+            "r2 = multtae.get_tide_forecast(spot_id=r1[0].id, date=\"2026-12-17\")",
+            "r3 = multtae.search_spots()"],
+   "followups": [
+     {"tap": "spot 부산 다대포", "plan": ["r1 = multtae.get_tide_forecast(spot_id=\"mt7\", date=\"2026-12-17\")"]},
+     {"tap": "date 2026-12-20", "plan": ["r1 = multtae.get_tide_forecast(spot_id=\"mt1\", date=\"2026-12-20\")"]}]}
+]

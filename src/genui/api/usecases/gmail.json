@@ -1,0 +1,200 @@
+[
+  {
+    "id": "gmail-1",
+    "app": "gmail",
+    "request": "Write a draft to Caitlin saying I'll check the chart titles tonight, but don't send it yet",
+    "given": "signed in",
+    "plan": [
+      "r1 = gmail.search_emails(sender=\"Caitlin\")",
+      "r2 = gmail.create_draft(to=\"Caitlin\", subject=\"Chart titles\", body=\"I will check the chart titles tonight.\")",
+      "r3 = gmail.list_drafts()"
+    ],
+    "expect": [
+      "Chart titles",
+      "Essay: new version"
+    ],
+    "followups": [
+      {
+        "tap": "Change the text and send",
+        "plan": [
+          "r2 = gmail.update_draft(draft_id=\"draft-1\", body=\"I will check the titles by 8 p.m.\")",
+          "r3 = gmail.send_draft(draft_id=\"draft-1\")",
+          "r4 = gmail.search_emails(mailbox=\"sent\")"
+        ],
+        "expect": [
+          "by 8 p.m."
+        ]
+      },
+      {
+        "tap": "Delete the old draft",
+        "plan": [
+          "r2 = gmail.delete_draft(draft_id=\"d1\")",
+          "r3 = gmail.list_drafts()"
+        ],
+        "expect_not": [
+          "Essay: new version"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gmail-2",
+    "app": "gmail, google_drive",
+    "request": "Send my essay to Professor Han on Friday at 8 a.m.",
+    "given": "signed in to Gmail and Google Drive",
+    "plan": [
+      "r1 = google_drive.search_files(query=\"essay final\")",
+      "r2 = gmail.send_email(to=\"Professor Han\", subject=\"Essay: new version\", body=\"Hello Professor Han, here is the new version of my essay.\", drive_file_ids=[r1[0].id], send_date=\"2026-12-18\", send_time=\"08:00\")",
+      "r3 = gmail.get_email(email_id=r2.id)"
+    ],
+    "expect": [
+      "2026-12-18T08:00",
+      "City Parks (final draft)",
+      "scheduled"
+    ],
+    "followups": [
+      {
+        "tap": "Cancel the scheduled email",
+        "plan": [
+          "r2 = gmail.cancel_scheduled_email(email_id=\"email-1\")",
+          "r3 = gmail.list_drafts()"
+        ],
+        "expect": [
+          "here is the new version of my essay"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gmail-3",
+    "app": "gmail",
+    "request": "Show the whole conversation with Caitlin about the slides",
+    "given": "signed in",
+    "plan": [
+      "r1 = gmail.search_emails(query=\"slides\", sender=\"Caitlin\")",
+      "r2 = gmail.list_thread_emails(thread_id=r1[0].thread_id)"
+    ],
+    "expect": [
+      "result charts",
+      "two charts"
+    ],
+    "followups": [
+      {
+        "tap": "Reply to everyone",
+        "plan": [
+          "r1 = gmail.reply_email(email_id=\"m1\", body=\"The charts look great!\", reply_all=True)",
+          "r2 = gmail.list_thread_emails(thread_id=\"th1\")"
+        ],
+        "expect": [
+          "The charts look great!",
+          "Geonwoo"
+        ]
+      },
+      {
+        "tap": "Forward to Jiho",
+        "plan": [
+          "r1 = gmail.forward_email(email_id=\"m1\", to=\"Jiho\", note=\"What do you think?\")",
+          "r2 = gmail.search_emails(query=\"Fwd\", mailbox=\"sent\")"
+        ],
+        "expect": [
+          "Fwd: Slides"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gmail-4",
+    "app": "gmail",
+    "request": "Clean up my inbox: archive the old basketball and bookstore emails",
+    "given": "signed in",
+    "plan": [
+      "r1 = gmail.search_emails(date_to=\"2026-12-13\")",
+      "r2 = gmail.move_emails(email_ids=[\"m5\", \"m8\"], mailbox=\"archive\")",
+      "r3 = gmail.search_emails(date_to=\"2026-12-13\")"
+    ],
+    "expect_not": [
+      "shipped",
+      "practice"
+    ],
+    "followups": [
+      {
+        "tap": "Mark unread newsletters as read",
+        "plan": [
+          "r1 = gmail.mark_emails(email_ids=[\"m9\", \"m10\"], mark=\"read\")",
+          "r2 = gmail.search_emails(unread_only=True)"
+        ],
+        "expect_not": [
+          "Movie Club",
+          "Study Tips"
+        ]
+      },
+      {
+        "tap": "Delete the spam",
+        "plan": [
+          "r1 = gmail.search_emails(mailbox=\"spam\")",
+          "r2 = gmail.move_emails(email_ids=[r1[0].id], mailbox=\"trash\")",
+          "r3 = gmail.search_emails(mailbox=\"trash\")"
+        ],
+        "expect": [
+          "You won a gift"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Remind me about the shipping email on Friday",
+        "plan": [
+          "r1 = gmail.set_email_snooze(email_id=\"m5\", date=\"2026-12-18\")",
+          "r2 = gmail.search_emails(mailbox=\"snoozed\")"
+        ],
+        "expect": [
+          "shipped"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "gmail-5",
+    "app": "gmail",
+    "request": "Which newsletters do I get the most? I want to unsubscribe",
+    "given": "signed in",
+    "plan": [
+      "r1 = gmail.list_subscriptions()"
+    ],
+    "followups": [
+      {
+        "tap": "Unsubscribe from Bookstore Deals",
+        "plan": [
+          "r1 = gmail.unsubscribe_sender(sender_email=\"deals@bookstore.example\")",
+          "r2 = gmail.list_subscriptions()"
+        ],
+        "expect_not": [
+          "Bookstore Deals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gmail-6",
+    "app": "gmail",
+    "request": "Make a label called Presentation and put Caitlin's slide email in it",
+    "given": "signed in",
+    "plan": [
+      "r1 = gmail.search_emails(query=\"slides\", sender=\"Caitlin\")",
+      "r2 = gmail.create_label(name=\"Presentation\")",
+      "r3 = gmail.update_email_labels(email_ids=[r1[0].id], add=\"Presentation\")",
+      "r4 = gmail.search_emails(label=\"Presentation\")"
+    ],
+    "expect": [
+      "m1"
+    ],
+    "followups": [
+      {
+        "tap": "All labels",
+        "plan": [
+          "r1 = gmail.list_labels()"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "tmap-1",
+    "app": "tmap",
+    "request": "학교 들렀다가 할머니 댁 가는 길 알려줘",
+    "given": "즐겨찾기에 학교와 할머니 댁이 있음",
+    "plan": [
+      "r1 = tmap.list_favorites()",
+      "r2 = tmap.list_driving_routes(destination=\"할머니 댁\", via=\"학교\")"
+    ],
+    "expect": [
+      "할머니 댁",
+      "학교"
+    ],
+    "followups": [
+      {
+        "tap": "No tolls",
+        "plan": [
+          "r1 = tmap.list_driving_routes(destination=\"할머니 댁\", via=\"학교\", avoid_tolls=True)"
+        ],
+        "expect_not": [
+          "최소 시간"
+        ]
+      },
+      {
+        "tap": "Start and share with Jiho",
+        "plan": [
+          "r1 = tmap.start_navigation(destination=\"할머니 댁\")",
+          "r2 = tmap.share_arrival(contact=\"Jiho\")",
+          "r3 = tmap.get_navigation_status()"
+        ],
+        "expect": [
+          "할머니 댁",
+          "Jiho"
+        ]
+      },
+      {
+        "tap": "Stop navigation",
+        "plan": [
+          "r2 = tmap.stop_navigation()",
+          "r3 = tmap.get_navigation_status()"
+        ],
+        "expect": [
+          "\"active\": false"
+        ],
+        "setup": [
+          "r1 = tmap.start_navigation(destination=\"할머니 댁\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tmap-2",
+    "app": "tmap",
+    "request": "오늘 오후 몇 시에 출발해야 강남역까지 안 막혀?",
+    "given": "",
+    "plan": [
+      "r1 = tmap.compare_departure_times(destination=\"강남역\", start_time=\"14:00\", hours=8)"
+    ],
+    "expect": [
+      "정체",
+      "서행"
+    ],
+    "followups": [
+      {
+        "tap": "올림픽대로 now",
+        "plan": [
+          "r1 = tmap.list_road_traffic(road=\"올림픽대로\")",
+          "r2 = tmap.list_traffic_events(road=\"올림픽대로\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tmap-3",
+    "app": "tmap",
+    "request": "근처에서 제일 싼 주유소 찾아줘",
+    "given": "휘발유 차",
+    "plan": [
+      "r1 = tmap.search_gas_stations(sort=\"price\")"
+    ],
+    "followups": [
+      {
+        "tap": "Diesel, self service",
+        "plan": [
+          "r1 = tmap.search_gas_stations(fuel_type=\"경유\", sort=\"price\", self_service_only=True)"
+        ],
+        "expect_not": [
+          "\"self_service\": false"
+        ]
+      },
+      {
+        "tap": "My car is electric now",
+        "plan": [
+          "r1 = tmap.update_vehicle(model=\"소형 전기차\", fuel_type=\"전기\")",
+          "r2 = tmap.search_ev_chargers(speed=\"급속\")",
+          "r3 = tmap.get_vehicle()"
+        ],
+        "expect": [
+          "전기",
+          "소형 전기차"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tmap-4",
+    "app": "tmap",
+    "request": "내 운전 점수랑 최근 한 달 주행 기록 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmap.get_driving_score()",
+      "r2 = tmap.list_drives(days=30)"
+    ],
+    "expect_not": [
+      "강릉"
+    ]
+  },
+  {
+    "id": "tmap-5",
+    "app": "tmap",
+    "request": "강변북로에 사고 났다고 제보해줘",
+    "given": "",
+    "plan": [
+      "r1 = tmap.report_traffic_event(type=\"사고\", road=\"강변북로\", description=\"구리 방향 1차로 추돌 사고\")",
+      "r2 = tmap.list_traffic_events(road=\"강변북로\")"
+    ],
+    "expect": [
+      "추돌 사고",
+      "사용자 제보"
+    ]
+  },
+  {
+    "id": "tmap-6",
+    "app": "tmap",
+    "request": "학원을 즐겨찾기에 추가해줘, 목동역 앞이야",
+    "given": "",
+    "plan": [
+      "r1 = tmap.save_favorite(label=\"학원\", address=\"목동역\")",
+      "r2 = tmap.list_favorites()"
+    ],
+    "expect": [
+      "학원"
+    ],
+    "followups": [
+      {
+        "tap": "Delete 할머니 댁",
+        "plan": [
+          "r1 = tmap.remove_favorite(favorite_id=\"tf3\")",
+          "r2 = tmap.list_favorites()"
+        ],
+        "expect_not": [
+          "할머니"
+        ]
+      }
+    ]
+  }
+]

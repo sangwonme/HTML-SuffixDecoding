@@ -1,0 +1,168 @@
+[
+  {
+    "id": "notion-1",
+    "app": "notion",
+    "request": "How far along is my science presentation project?",
+    "given": "workspace connected",
+    "plan": [
+      "r1 = notion.list_projects()",
+      "r2 = notion.list_tasks(project=\"Science presentation\")"
+    ],
+    "followups": [
+      {
+        "tap": "Open Design slides",
+        "plan": [
+          "r1 = notion.get_task(task_id=\"t8\")"
+        ]
+      },
+      {
+        "tap": "Design slides is half done",
+        "plan": [
+          "r1 = notion.update_task(task_id=\"t8\", progress_percent=50)",
+          "r2 = notion.get_task(task_id=\"t8\")"
+        ],
+        "expect": [
+          "In progress",
+          "\"remaining_minutes\": 90"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notion-2",
+    "app": "notion",
+    "request": "Move buying gifts to December 20 and delete the basketball shoes task",
+    "given": "workspace connected",
+    "plan": [
+      "r1 = notion.update_task(task_id=\"t11\", due_date=\"2026-12-20\")",
+      "r2 = notion.delete_task(task_id=\"t4\")",
+      "r3 = notion.list_tasks(project=\"Personal\")"
+    ],
+    "expect": [
+      "2026-12-20"
+    ],
+    "expect_not": [
+      "basketball shoes"
+    ]
+  },
+  {
+    "id": "notion-3",
+    "app": "notion",
+    "request": "Open the plan page for our presentation and show what is left to do",
+    "given": "workspace connected",
+    "plan": [
+      "r1 = notion.search_pages(query=\"presentation plan\")",
+      "r2 = notion.get_page(page_id=r1[0].id)",
+      "r3 = notion.list_comments(page_id=r1[0].id)"
+    ],
+    "expect": [
+      "I can make the chart"
+    ],
+    "followups": [
+      {
+        "tap": "Check off Find three papers",
+        "plan": [
+          "r1 = notion.update_block(block_id=\"p1-b5\", checked=True)",
+          "r2 = notion.get_page(page_id=\"p1\")"
+        ],
+        "expect_not": [
+          "\"checked\": false}, {\"id\": \"p1-b6\""
+        ]
+      },
+      {
+        "tap": "Add a question",
+        "plan": [
+          "r1 = notion.add_blocks(page_id=\"p1\", text=\"- Which ages were studied?\\n[ ] Ask the teacher\")",
+          "r2 = notion.get_page(page_id=\"p1\")"
+        ],
+        "expect": [
+          "Which ages",
+          "Ask the teacher"
+        ]
+      },
+      {
+        "tap": "Delete the question line",
+        "plan": [
+          "r1 = notion.delete_block(block_id=\"p1-b8\")",
+          "r2 = notion.get_page(page_id=\"p1\")"
+        ],
+        "expect_not": [
+          "How many students"
+        ]
+      },
+      {
+        "tap": "Comment",
+        "plan": [
+          "r1 = notion.add_comment(page_id=\"p1\", text=\"I will send the data today.\")",
+          "r2 = notion.list_comments(page_id=\"p1\")"
+        ],
+        "expect": [
+          "send the data today"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notion-4",
+    "app": "notion",
+    "request": "Make a meeting notes page for tomorrow's check-in with an agenda",
+    "given": "workspace connected",
+    "plan": [
+      "r1 = notion.create_page(title=\"Check-in notes, December 17\", parent_id=\"p1\", text=\"# Agenda\\n- Result charts\\n- Conclusion slide\\n# Decisions\\n[ ] Choose the final chart\")",
+      "r2 = notion.get_page(page_id=r1.id)"
+    ],
+    "expect": [
+      "Result charts",
+      "todo"
+    ],
+    "followups": [
+      {
+        "tap": "Add it to favorites",
+        "plan": [
+          "r2 = notion.update_page(page_id=\"page-1\", favorite=True)",
+          "r3 = notion.search_pages(favorites_only=True)"
+        ],
+        "expect": [
+          "Check-in notes"
+        ]
+      },
+      {
+        "tap": "Delete the trip page",
+        "plan": [
+          "r1 = notion.delete_page(page_id=\"p4\")",
+          "r2 = notion.search_pages()"
+        ],
+        "expect_not": [
+          "Winter trip plan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notion-5",
+    "app": "notion",
+    "request": "Add 'resilient' to my vocabulary list and show the words I need to review",
+    "given": "workspace connected",
+    "plan": [
+      "r1 = notion.list_databases()",
+      "r2 = notion.create_database_row(database_id=\"db2\", title=\"resilient\", properties=[\"Meaning: 회복력 있는\", \"Level: Review\"])",
+      "r3 = notion.list_database_rows(database_id=\"db2\", query=\"Review\", sort_by=\"title\")"
+    ],
+    "expect": [
+      "resilient",
+      "evidence"
+    ],
+    "followups": [
+      {
+        "tap": "I know 'retain' now",
+        "plan": [
+          "r1 = notion.update_database_row(row_id=\"db2-r5\", properties=[\"Level: Known\"])",
+          "r2 = notion.list_database_rows(database_id=\"db2\", query=\"Known\")"
+        ],
+        "expect": [
+          "retain"
+        ]
+      }
+    ]
+  }
+]

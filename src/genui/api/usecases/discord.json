@@ -1,0 +1,210 @@
+[
+  {
+    "id": "discord-1",
+    "app": "discord",
+    "request": "Did anyone mention me on Discord?",
+    "given": "",
+    "plan": [
+      "r1 = discord.list_messages(mentions_only=True)",
+      "r2 = discord.list_messages(channel_id=r1[0].channel_id)"
+    ],
+    "expect": [
+      "wiring diagram"
+    ],
+    "followups": [
+      {
+        "tap": "Reply",
+        "plan": [
+          "r1 = discord.send_message(channel_id=\"d4\", text=\"Sure, send me a photo\", reply_to_id=\"dm9\")",
+          "r2 = discord.list_messages(channel_id=\"d4\")"
+        ],
+        "expect": [
+          "Sure, send me a photo",
+          "\"reply_to\": \"@Minseo"
+        ]
+      },
+      {
+        "tap": "Thumbs up",
+        "plan": [
+          "r1 = discord.add_reaction(message_id=\"dm9\", emoji=\"👍\")",
+          "r2 = discord.list_messages(channel_id=\"d4\")"
+        ],
+        "expect": [
+          "👍"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "discord-2",
+    "app": "discord",
+    "request": "Which of my servers are active, and who is online in Science Club?",
+    "given": "",
+    "plan": [
+      "r1 = discord.list_servers()",
+      "r2 = discord.list_servers(query=\"Science Club\")",
+      "r3 = discord.list_members(server_id=r2[0].id, online_only=True)"
+    ],
+    "expect": [
+      "Jaeseung",
+      "Hana"
+    ],
+    "expect_not": [
+      "Geonwoo"
+    ],
+    "followups": [
+      {
+        "tap": "Message Hana",
+        "plan": [
+          "r1 = discord.send_direct_message(friend=\"Hana\", text=\"I just saw your invite!\")",
+          "r2 = discord.list_direct_messages(friend=\"Hana\")"
+        ],
+        "expect": [
+          "I just saw your invite!"
+        ]
+      },
+      {
+        "tap": "Set my status",
+        "plan": [
+          "r1 = discord.set_status(status=\"do_not_disturb\", text=\"Studying for finals\")",
+          "r2 = discord.list_members(server_id=\"s1\")"
+        ],
+        "expect": [
+          "Studying for finals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "discord-3",
+    "app": "discord",
+    "request": "Join the chess server with discord.gg/chess-corner and show me its channels",
+    "given": "Hana sent the invite link",
+    "plan": [
+      "r1 = discord.join_server(invite_link=\"discord.gg/chess-corner\")",
+      "r2 = discord.list_channels(server_id=r1.id)"
+    ],
+    "expect": [
+      "puzzles"
+    ],
+    "followups": [
+      {
+        "tap": "Mute a channel",
+        "plan": [
+          "r2 = discord.mute_channel(channel_id=\"d9\")",
+          "r3 = discord.list_channels(server_id=\"s4\")"
+        ],
+        "expect": [
+          "\"is_muted\": true"
+        ]
+      },
+      {
+        "tap": "Leave",
+        "plan": [
+          "r2 = discord.leave_server(server_id=\"s4\")",
+          "r3 = discord.list_servers()"
+        ],
+        "expect": [
+          "Science Club"
+        ],
+        "expect_not": [
+          "Chess Corner"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "discord-4",
+    "app": "discord",
+    "request": "What events are coming up? I want to go to the robot build night",
+    "given": "",
+    "plan": [
+      "r1 = discord.list_events()",
+      "r2 = discord.join_event(event_id=r1[0].id)",
+      "r3 = discord.list_events(server_id=\"s1\")"
+    ],
+    "expect": [
+      "Minseo",
+      "Robot build night"
+    ],
+    "followups": [
+      {
+        "tap": "Not going any more",
+        "plan": [
+          "r1 = discord.join_event(event_id=\"de3\", going=False)",
+          "r2 = discord.list_events(server_id=\"s3\")"
+        ],
+        "expect": [
+          "Practice test"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Create an event",
+        "plan": [
+          "r1 = discord.create_event(server_id=\"s3\", name=\"Physics review\", date=\"2026-12-20\", time=\"15:00\", location=\"Library room 2\")",
+          "r2 = discord.list_events(server_id=\"s3\")"
+        ],
+        "expect": [
+          "Physics review"
+        ]
+      },
+      {
+        "tap": "Cancel an event",
+        "plan": [
+          "r1 = discord.cancel_event(event_id=\"de3\")",
+          "r2 = discord.list_events()"
+        ],
+        "expect_not": [
+          "Practice test"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "discord-5",
+    "app": "discord",
+    "request": "Make a poster-design channel in Science Club and pin a message with the deadline, Friday 5 p.m.",
+    "given": "the user is an admin of Science Club",
+    "plan": [
+      "r1 = discord.list_servers(query=\"Science Club\")",
+      "r2 = discord.create_channel(server_id=r1[0].id, name=\"poster design\", topic=\"Layout and printing\")",
+      "r3 = discord.send_message(channel_id=r2.id, text=\"Poster deadline: Friday 5 p.m.\")",
+      "r4 = discord.pin_message(message_id=r3.id)",
+      "r5 = discord.list_messages(channel_id=r2.id, pinned_only=True)"
+    ],
+    "expect": [
+      "Poster deadline: Friday 5 p.m.",
+      "poster-design"
+    ],
+    "followups": [
+      {
+        "tap": "Edit the message",
+        "plan": [
+          "r1 = discord.update_message(message_id=\"dm14\", text=\"I can explain problem 4 tomorrow\")",
+          "r2 = discord.list_messages(channel_id=\"d7\")"
+        ],
+        "expect": [
+          "problem 4 tomorrow",
+          "\"is_edited\": true"
+        ],
+        "expect_not": [
+          "after class"
+        ]
+      },
+      {
+        "tap": "Delete the message",
+        "plan": [
+          "r1 = discord.delete_message(message_id=\"dm14\")",
+          "r2 = discord.list_messages(channel_id=\"d7\")"
+        ],
+        "expect": [
+          "problem 6"
+        ],
+        "expect_not": [
+          "problem 4"
+        ]
+      }
+    ]
+  }
+]

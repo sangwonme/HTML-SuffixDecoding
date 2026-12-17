@@ -1,0 +1,62 @@
+[
+  {"id": "S1-1", "app": "visitseoul", "request": "What can I do in Seoul with my friends this Saturday?", "given": "4 people (Minseo, Jaeseung, Caitlin, Geonwoo); Saturday is 2026-12-19",
+   "plan": ["r1 = visitseoul.search_activities(date=\"2026-12-19\")"],
+   "followups": [
+     {"tap": "Hongdae, cheapest first", "plan": ["r1 = visitseoul.search_activities(date=\"2026-12-19\", area=\"홍대\", sort=\"price\")"]},
+     {"tap": "Details of CGV 강남", "plan": ["r1 = visitseoul.get_activity(activity_id=\"vs1\")"]}]},
+  {"id": "S1-2", "app": "nalssi, visitseoul", "request": "It may rain. Compare indoor places that cost 30,000 won or less.", "given": "S1-1 is on screen",
+   "plan": ["r1 = nalssi.list_daily_forecast(location=\"서울\", start_date=\"2026-12-19\", days=1)",
+            "r2 = visitseoul.search_activities(date=\"2026-12-19\", place_type=\"indoor\", max_price=30000)"],
+   "followups": [
+     {"tap": "Outdoor", "plan": ["r1 = visitseoul.search_activities(date=\"2026-12-19\", place_type=\"outdoor\", max_price=30000)"]},
+     {"tap": "Choose CGV 강남", "plan": ["r1 = cgv.search_theaters(query=\"CGV 강남\")", "r2 = cgv.list_movies()"]}]},
+  {"id": "S1-3", "app": "cgv, catchtable, naver_map", "request": "Let's see a movie at CGV Gangnam. Find showtimes and a nearby restaurant for 6 p.m. that fits the rest of our budget.", "given": "CGV 강남 is chosen; 4 teens; 30,000 won per person in total",
+   "plan": ["r1 = cgv.search_theaters(query=\"CGV 강남\")",
+            "r2 = cgv.list_showtimes(theater_id=r1[0].id, date=\"2026-12-19\", start_after=\"15:00\", end_before=\"17:45\", people=4)",
+            "r3 = catchtable.search_restaurants(area=r1[0].area, max_price=30000 - r2[0].teen_price)",
+            "r4 = catchtable.list_time_slots(restaurant_id=r3[0].id, people=4, date=\"2026-12-19\")",
+            "r5 = naver_map.list_routes(origin=r1[0].name, destination=r3[0].name, mode=\"walk\", departure_time=r2[0].end_time, lat=r3[0].lat, lng=r3[0].lng)"],
+   "followups": [
+     {"tap": "Only animation", "plan": ["r1 = cgv.list_movies(genre=\"애니메이션\")", "r2 = cgv.list_showtimes(theater_id=\"gangnam\", date=\"2026-12-19\", movie_id=r1[0].id, people=4)"]}]},
+  {"id": "S1-4", "app": "cgv, catchtable, kakaotalk", "request": "Make the plan for Saturday and let my friends vote on the restaurant.", "given": "The first showtime in S1-3 is chosen; the group chat 토요일 저녁 모임 has all three friends",
+   "plan": ["r1 = cgv.list_showtimes(theater_id=\"gangnam\", date=\"2026-12-19\", start_after=\"15:00\", end_before=\"17:45\", people=4)",
+            "r2 = catchtable.search_restaurants(area=\"강남\", max_price=30000 - r1[0].teen_price)",
+            "r3 = kakaotalk.list_chats(query=\"토요일\", type=\"group\")",
+            "r4 = kakaotalk.create_poll(chat_id=r3[0].id, question=\"토요일 저녁 식당 투표\", options=[r2[0].name, r2[1].name, r2[2].name])"],
+   "followups": [
+     {"tap": "See votes", "plan": ["r1 = kakaotalk.list_polls(chat_id=\"k5\")", "r2 = catchtable.search_restaurants(query=r1[0].top_option)", "r3 = catchtable.list_time_slots(restaurant_id=r2[0].id, people=4, date=\"2026-12-19\")"]},
+     {"tap": "Choose seats", "plan": ["r1 = cgv.list_seats(showtime_id=\"gangnam_m2_2026-12-19_15:35\")"]},
+     {"tap": "Book seats D1, D2, D3, D4", "plan": ["r1 = cgv.reserve_seats(showtime_id=\"gangnam_m2_2026-12-19_15:35\", seats=[\"D1\", \"D2\", \"D3\", \"D4\"], ticket_type=\"teen\")"]},
+     {"tap": "Reserve 온기식당", "plan": ["r1 = catchtable.reserve_table(restaurant_id=\"ct1\", date=\"2026-12-19\", time=\"18:00\", people=4)"]},
+     {"tap": "Add to calendar and share", "plan": ["r1 = google_calendar.create_event(title=\"Movie and dinner with friends\", date=\"2026-12-19\", start_time=\"15:35\", end_time=\"19:30\", location=\"CGV 강남\")", "r2 = kakaotalk.send_message(chat_id=\"k5\", text=\"토요일 15:35 CGV 강남, 18:00 저녁 식사로 정했어!\")"]}]},
+  {"id": "S2-1", "app": "google_classroom, google_drive, notion", "request": "Organize my science presentation assignment.", "given": "Signed in to Google Classroom",
+   "plan": ["r1 = google_classroom.list_assignments(query=\"science presentation\", status=\"assigned\")",
+            "r2 = google_classroom.get_assignment(assignment_id=r1[0].id)",
+            "r3 = google_drive.search_files(query=\"sleep\")",
+            "r4 = notion.list_tasks(project=\"Science presentation\")"],
+   "followups": [
+     {"tap": "Everything due by 2026-12-25", "plan": ["r1 = google_classroom.list_assignments(status=\"assigned\", due_before=\"2026-12-25\")"]}]},
+  {"id": "S2-2", "app": "google_calendar, notion", "request": "I have basketball practice on Monday and Wednesday, and I only want to work one hour a day. Plan my week.", "given": "S2-1 is on screen",
+   "plan": ["r1 = notion.list_tasks(project=\"Science presentation\")",
+            "r2 = google_calendar.list_events(date=\"2026-12-16\", days=9)",
+            "r3 = google_calendar.list_free_slots(date=\"2026-12-16\", days=9, min_minutes=60, day_start=\"16:00\", day_end=\"21:00\")"],
+   "followups": [
+     {"tap": "Add tomorrow's work session", "plan": ["r1 = google_calendar.create_event(title=\"Research for presentation\", date=\"2026-12-17\", start_time=\"20:00\", end_time=\"21:00\")"]}]},
+  {"id": "S2-3", "app": "google_classroom, semantic_scholar", "request": "Compare three papers and show the evidence that supports my hypothesis.", "given": "S2-1 is on screen; the hypothesis is in the topic proposal",
+   "plan": ["r1 = google_classroom.get_assignment(assignment_id=\"a1\")",
+            "r2 = semantic_scholar.search_papers(query=\"sleep memory teenagers\", limit=3)",
+            "r3 = semantic_scholar.get_paper(paper_id=r2[0].id)",
+            "r4 = semantic_scholar.get_paper(paper_id=r2[1].id)",
+            "r5 = semantic_scholar.get_paper(paper_id=r2[2].id)"],
+   "followups": [
+     {"tap": "Since 2022, free to read, most cited", "plan": ["r1 = semantic_scholar.search_papers(query=\"sleep\", year_from=2022, open_access_only=True, sort=\"citations\")"]}]},
+  {"id": "S2-4", "app": "google_classroom, semantic_scholar, notion", "request": "Make an outline for the presentation and show what is left to do.", "given": "Papers p1, p2 and p3 are chosen",
+   "plan": ["r1 = google_classroom.get_assignment(assignment_id=\"a1\")",
+            "r2 = semantic_scholar.get_paper(paper_id=\"p1\")",
+            "r3 = semantic_scholar.get_paper(paper_id=\"p2\")",
+            "r4 = semantic_scholar.get_paper(paper_id=\"p3\")",
+            "r5 = notion.list_tasks(project=\"Science presentation\")"],
+   "followups": [
+     {"tap": "Mark research as done", "plan": ["r1 = notion.update_task(task_id=\"t5\", status=\"Done\", progress_percent=100)"]},
+     {"tap": "Turn in", "plan": ["r1 = google_classroom.complete_assignment(assignment_id=\"a1\")"]}]}
+]

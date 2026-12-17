@@ -1,0 +1,205 @@
+[
+  {
+    "id": "threads-1",
+    "app": "threads",
+    "request": "What are my friends saying on Threads?",
+    "given": "",
+    "plan": [
+      "r1 = threads.list_posts(following_only=True)"
+    ],
+    "expect": [
+      "The robot finally turns left."
+    ],
+    "expect_not": [
+      "yellow raincoat"
+    ],
+    "followups": [
+      {
+        "tap": "Reply",
+        "plan": [
+          "r1 = threads.reply_post(post_id=\"th5\", text=\"You are unstoppable\")",
+          "r2 = threads.list_replies(post_id=\"th5\")"
+        ],
+        "expect": [
+          "You are unstoppable"
+        ]
+      },
+      {
+        "tap": "Delete my reply",
+        "plan": [
+          "r1 = threads.delete_reply(reply_id=\"c5\")",
+          "r2 = threads.list_replies(post_id=\"th3\")"
+        ],
+        "expect": [
+          "Progress!"
+        ],
+        "expect_not": [
+          "Right turns"
+        ]
+      },
+      {
+        "tap": "Like",
+        "plan": [
+          "r1 = threads.like_post(post_id=\"th5\")",
+          "r2 = threads.list_posts(username=\"geonwoo_run\")"
+        ],
+        "expect": [
+          "\"is_liked\": true",
+          "\"like_count\": 30"
+        ]
+      },
+      {
+        "tap": "Mute",
+        "plan": [
+          "r1 = threads.mute_user(username=\"geonwoo_run\")",
+          "r2 = threads.list_posts()"
+        ],
+        "expect_not": [
+          "Cold morning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "threads-2",
+    "app": "threads",
+    "request": "How did my posts do this week?",
+    "given": "",
+    "plan": [
+      "r1 = threads.get_insights(days=7)"
+    ],
+    "expect": [
+      "Debugging is just asking better questions."
+    ],
+    "followups": [
+      {
+        "tap": "Last 30 days",
+        "plan": [
+          "r1 = threads.get_insights(days=30)"
+        ],
+        "expect": [
+          "everything is on fire"
+        ]
+      },
+      {
+        "tap": "Notifications",
+        "plan": [
+          "r1 = threads.list_notifications(type=\"reply\")"
+        ],
+        "expect": [
+          "Rehearsal at lunch?"
+        ],
+        "expect_not": [
+          "started following"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "threads-3",
+    "app": "threads",
+    "request": "Quote the raincoat dog post and say 'This made my day'",
+    "given": "",
+    "plan": [
+      "r1 = threads.list_posts(query=\"raincoat\")",
+      "r2 = threads.share_post(post_id=r1[0].id, text=\"This made my day\")",
+      "r3 = threads.list_posts(username=\"me\")"
+    ],
+    "expect": [
+      "This made my day",
+      "@bus.window: A dog in a yellow raincoat"
+    ],
+    "followups": [
+      {
+        "tap": "Save it instead",
+        "plan": [
+          "r1 = threads.save_post(post_id=\"th8\")",
+          "r2 = threads.list_saved_posts()"
+        ],
+        "expect": [
+          "yellow raincoat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "threads-4",
+    "app": "threads",
+    "request": "Pin my rehearsal post to my profile",
+    "given": "",
+    "plan": [
+      "r1 = threads.list_posts(username=\"me\", query=\"rehearsal\")",
+      "r2 = threads.pin_post(post_id=r1[0].id)",
+      "r3 = threads.list_posts(username=\"me\", limit=1)"
+    ],
+    "expect": [
+      "One more rehearsal",
+      "\"is_pinned\": true"
+    ],
+    "followups": [
+      {
+        "tap": "Edit it",
+        "plan": [
+          "r1 = threads.update_post(post_id=\"th1\", text=\"Poster printed. Rehearsal done!\")",
+          "r2 = threads.list_posts(username=\"me\")"
+        ],
+        "expect": [
+          "Rehearsal done!"
+        ],
+        "expect_not": [
+          "One more rehearsal"
+        ]
+      },
+      {
+        "tap": "Delete it",
+        "plan": [
+          "r1 = threads.delete_post(post_id=\"th1\")",
+          "r2 = threads.list_posts(username=\"me\")"
+        ],
+        "expect_not": [
+          "Poster printed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "threads-5",
+    "app": "threads",
+    "request": "Find people who write about books and follow them",
+    "given": "",
+    "plan": [
+      "r1 = threads.search_profiles(query=\"book\")",
+      "r2 = threads.follow_user(username=\"slow.reader\")",
+      "r3 = threads.search_profiles(following_only=True)"
+    ],
+    "expect": [
+      "slow.reader"
+    ],
+    "followups": [
+      {
+        "tap": "Unfollow",
+        "plan": [
+          "r1 = threads.follow_user(username=\"jiho.photo\", following=False)",
+          "r2 = threads.search_profiles(following_only=True)"
+        ],
+        "expect_not": [
+          "jiho.photo"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "threads-6",
+    "app": "threads",
+    "request": "Update my Threads bio to 'KSEF finalist'",
+    "given": "",
+    "plan": [
+      "r1 = threads.update_profile(bio=\"KSEF finalist\")",
+      "r2 = threads.get_profile()"
+    ],
+    "expect": [
+      "KSEF finalist"
+    ]
+  }
+]

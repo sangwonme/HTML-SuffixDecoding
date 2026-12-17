@@ -1,0 +1,173 @@
+[
+  {
+    "id": "planfit-1",
+    "app": "planfit",
+    "request": "오늘 운동 내일로 미뤄줘",
+    "given": "오늘은 하체, 내일은 어깨 운동",
+    "plan": [
+      "r1 = planfit.list_workouts(days=2)",
+      "r2 = planfit.move_workout(date=\"2026-12-16\", to_date=\"2026-12-17\")",
+      "r3 = planfit.get_workout(date=\"2026-12-17\")"
+    ],
+    "expect": [
+      "하체",
+      "바벨 스쿼트"
+    ],
+    "expect_not": [
+      "어깨"
+    ],
+    "followups": [
+      {
+        "tap": "Week view",
+        "plan": [
+          "r1 = planfit.list_workouts()"
+        ]
+      },
+      {
+        "tap": "Check squat, see today",
+        "plan": [
+          "r1 = planfit.complete_exercise(exercise_id=\"2026-12-16_하체_1\")",
+          "r2 = planfit.list_workouts(days=1)"
+        ],
+        "expect": [
+          "\"completed_count\": 1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "planfit-2",
+    "app": "planfit",
+    "request": "오늘 스쿼트 60kg로 5세트 하고 런지는 빼줘",
+    "given": "오늘은 하체 운동",
+    "plan": [
+      "r1 = planfit.get_workout()",
+      "r2 = planfit.update_exercise(exercise_id=r1.exercises[0].id, weight_kg=60.0, sets=5)",
+      "r3 = planfit.remove_exercise(exercise_id=r1.exercises[4].id)",
+      "r4 = planfit.get_workout()"
+    ],
+    "expect": [
+      "\"weight_kg\": 60.0",
+      "\"sets\": 5"
+    ],
+    "expect_not": [
+      "워킹 런지"
+    ]
+  },
+  {
+    "id": "planfit-3",
+    "app": "planfit",
+    "request": "덤벨로 하는 어깨 운동 알려주고 오늘 운동에 하나 추가해줘",
+    "given": "",
+    "plan": [
+      "r1 = planfit.search_exercises(body_part=\"어깨\", equipment=\"덤벨\")",
+      "r2 = planfit.get_exercise_guide(guide_id=r1[0].id)",
+      "r3 = planfit.add_exercise(guide_id=r1[0].id)",
+      "r4 = planfit.get_workout()"
+    ],
+    "expect": [
+      "덤벨 숄더프레스"
+    ]
+  },
+  {
+    "id": "planfit-4",
+    "app": "planfit",
+    "request": "벤치프레스 요즘 얼마나 늘었어? 이번 달 운동 통계도 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = planfit.search_exercises(query=\"벤치프레스\")",
+      "r2 = planfit.list_exercise_records(guide_id=r1[0].id)",
+      "r3 = planfit.get_workout_stats(days=30)"
+    ],
+    "followups": [
+      {
+        "tap": "Last 7 days",
+        "plan": [
+          "r1 = planfit.get_workout_stats(days=7)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "planfit-5",
+    "app": "planfit",
+    "request": "오늘 몸무게 61.2kg, 체지방 23% 기록해줘",
+    "given": "",
+    "plan": [
+      "r1 = planfit.log_body_record(weight_kg=61.2, body_fat_percent=23.0)",
+      "r2 = planfit.list_body_records()"
+    ],
+    "expect": [
+      "2026-12-16",
+      "61.2"
+    ]
+  },
+  {
+    "id": "planfit-6",
+    "app": "planfit",
+    "request": "벤치프레스랑 랫풀다운으로 상체 루틴 만들어서 금요일에 할래",
+    "given": "",
+    "plan": [
+      "r1 = planfit.search_exercises(query=\"벤치프레스\")",
+      "r2 = planfit.search_exercises(query=\"랫풀다운\")",
+      "r3 = planfit.create_routine(name=\"상체 루틴\", guide_ids=[r1[0].id, r2[0].id])",
+      "r4 = planfit.apply_routine(routine_id=r3.id, date=\"2026-12-18\")",
+      "r5 = planfit.get_workout(date=\"2026-12-18\")"
+    ],
+    "expect": [
+      "상체 루틴",
+      "벤치프레스",
+      "랫풀다운"
+    ],
+    "expect_not": [
+      "바벨컬"
+    ],
+    "followups": [
+      {
+        "tap": "My routines",
+        "plan": [
+          "r1 = planfit.list_routines()"
+        ]
+      },
+      {
+        "tap": "Delete a routine",
+        "plan": [
+          "r1 = planfit.delete_routine(routine_id=\"rt1\")",
+          "r2 = planfit.list_routines()"
+        ],
+        "expect_not": [
+          "30분 전신 루틴"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "planfit-7",
+    "app": "planfit",
+    "request": "목표를 다이어트로 바꾸고 운동 알림은 저녁 7시로 해줘",
+    "given": "현재 목표는 근비대",
+    "plan": [
+      "r1 = planfit.get_profile()",
+      "r2 = planfit.update_profile(goal=\"다이어트\", reminder_time=\"19:00\")",
+      "r3 = planfit.get_profile()"
+    ],
+    "expect": [
+      "다이어트",
+      "19:00"
+    ],
+    "followups": [
+      {
+        "tap": "See today's workout",
+        "plan": [
+          "r1 = planfit.update_profile(goal=\"다이어트\")",
+          "r2 = planfit.get_workout()"
+        ],
+        "expect": [
+          "다이어트",
+          "\"reps\": 15"
+        ],
+        "after_writes": 0
+      }
+    ]
+  }
+]

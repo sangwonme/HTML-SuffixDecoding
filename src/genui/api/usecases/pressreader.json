@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pressreader-1",
+    "app": "pressreader",
+    "request": "Find articles about bread in today's magazines",
+    "given": "",
+    "plan": [
+      "r1 = pressreader.search_articles(query=\"bread\", kind=\"magazine\")",
+      "r2 = pressreader.get_article(article_id=r1[0].id)"
+    ],
+    "expect": [
+      "listen_url",
+      "overnight"
+    ]
+  },
+  {
+    "id": "pressreader-2",
+    "app": "pressreader",
+    "request": "Download today's Harbour Times so I can read it on the plane",
+    "given": "signed in",
+    "plan": [
+      "r1 = pressreader.search_issues(query=\"Harbour\")",
+      "r2 = pressreader.add_download(issue_id=r1[0].id)",
+      "r3 = pressreader.list_downloads()"
+    ],
+    "expect": [
+      "Harbour Times"
+    ],
+    "followups": [
+      {
+        "tap": "Delete old download",
+        "plan": [
+          "r1 = pressreader.remove_download(issue_id=\"trail-2026-12-06\")",
+          "r3 = pressreader.list_downloads()"
+        ],
+        "expect_not": [
+          "trail-"
+        ]
+      },
+      {
+        "tap": "Always download new issues",
+        "plan": [
+          "r1 = pressreader.set_auto_download(publication_id=\"harbour\")",
+          "r2 = pressreader.search_publications(query=\"Harbour\")"
+        ],
+        "expect": [
+          "\"auto_download\": true"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pressreader-3",
+    "app": "pressreader",
+    "request": "What cooking magazines are there? Follow one and show me past issues",
+    "given": "signed in",
+    "plan": [
+      "r1 = pressreader.search_publications(query=\"cooking\", kind=\"magazine\")",
+      "r2 = pressreader.follow_publication(publication_id=r1[0].id)",
+      "r3 = pressreader.list_past_issues(publication_id=r1[0].id)"
+    ],
+    "expect": [
+      "2026-12-06"
+    ],
+    "followups": [
+      {
+        "tap": "Titles I follow",
+        "plan": [
+          "r2 = pressreader.search_publications(followed_only=True)"
+        ],
+        "expect": [
+          "Simple Kitchen"
+        ]
+      },
+      {
+        "tap": "Today's issues of titles I follow",
+        "plan": [
+          "r1 = pressreader.search_issues(followed_only=True)"
+        ],
+        "expect": [
+          "hanbit"
+        ],
+        "expect_not": [
+          "courier"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pressreader-4",
+    "app": "pressreader",
+    "request": "Make a collection called Science homework and save the article about ice in it",
+    "given": "signed in",
+    "plan": [
+      "r1 = pressreader.create_collection(name=\"Science homework\")",
+      "r2 = pressreader.search_articles(query=\"얼음\")",
+      "r3 = pressreader.save_article(article_id=r2[0].id, collection=\"Science homework\")",
+      "r4 = pressreader.list_saved_articles(collection=\"Science homework\")"
+    ],
+    "expect": [
+      "얼음"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the collection",
+        "plan": [
+          "r2 = pressreader.delete_collection(name=\"Science homework\")",
+          "r3 = pressreader.list_collections()"
+        ],
+        "expect_not": [
+          "Science homework"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pressreader-5",
+    "app": "pressreader",
+    "request": "Remove the recipe I saved",
+    "given": "signed in, one saved recipe",
+    "plan": [
+      "r1 = pressreader.list_saved_articles(collection=\"Recipes\")",
+      "r2 = pressreader.unsave_article(article_id=r1[0].id)",
+      "r3 = pressreader.list_collections()"
+    ],
+    "expect": [
+      "\"name\": \"Recipes\", \"article_count\": 0"
+    ]
+  }
+]

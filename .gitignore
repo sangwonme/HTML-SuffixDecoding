@@ -31,3 +31,9 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.synctex.gz
+
+# User-test logs (participant data)
+runs/usertest/
+
+# Editor caches
+.vscode/

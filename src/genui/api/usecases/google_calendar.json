@@ -1,0 +1,174 @@
+[
+  {
+    "id": "google_calendar-1",
+    "app": "google_calendar",
+    "request": "Set up a one-hour meeting with Jaeseung and Caitlin this week when we are all free",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_calendar.search_meeting_times(people=[\"Jaeseung\", \"Caitlin\"], date=\"2026-12-17\", days=4, min_minutes=60)",
+      "r2 = google_calendar.create_event(title=\"Slide review\", date=r1[0].date, start_time=r1[0].start_time, guests=[\"Jaeseung\", \"Caitlin\"], video_call=True, description=\"Finish the conclusion slide\")",
+      "r3 = google_calendar.get_event(event_id=r2.id)"
+    ],
+    "expect": [
+      "Slide review",
+      "no_reply",
+      "meet.google.com"
+    ],
+    "followups": [
+      {
+        "tap": "Add Geonwoo",
+        "plan": [
+          "r1 = google_calendar.invite_guests(event_id=\"e2_2026-12-17\", guests=[\"Geonwoo\"])",
+          "r2 = google_calendar.get_event(event_id=\"e2_2026-12-17\")"
+        ],
+        "expect": [
+          "geonwoo@mail.example"
+        ]
+      },
+      {
+        "tap": "Remove Jiho from the dinner",
+        "plan": [
+          "r2 = google_calendar.remove_guest(event_id=\"e2_2026-12-17\", guest=\"Jiho\")",
+          "r3 = google_calendar.get_event(event_id=\"e2_2026-12-17\")"
+        ],
+        "expect": [
+          "Geonwoo"
+        ],
+        "expect_not": [
+          "jiho@mail.example"
+        ],
+        "setup": [
+          "r1 = google_calendar.invite_guests(event_id=\"e2_2026-12-17\", guests=[\"Geonwoo\"])"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_calendar-2",
+    "app": "google_calendar",
+    "request": "Do I have any invitations I haven't answered?",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_calendar.list_invitations()"
+    ],
+    "expect": [
+      "Ice skating",
+      "Science club planning"
+    ],
+    "followups": [
+      {
+        "tap": "Decline ice skating",
+        "plan": [
+          "r1 = google_calendar.reply_invitation(event_id=\"e9_2026-12-26\", response=\"declined\")",
+          "r2 = google_calendar.list_events(date=\"2026-12-26\")"
+        ],
+        "expect_not": [
+          "Ice skating"
+        ]
+      },
+      {
+        "tap": "Accept the club meeting",
+        "plan": [
+          "r1 = google_calendar.reply_invitation(event_id=\"e10_2026-12-28\", response=\"accepted\")",
+          "r2 = google_calendar.list_invitations()"
+        ],
+        "expect_not": [
+          "Science club planning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_calendar-3",
+    "app": "google_calendar",
+    "request": "No basketball practice next Monday. Take it off my calendar.",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_calendar.list_events(date=\"2026-12-21\", query=\"basketball\")",
+      "r2 = google_calendar.delete_event(event_id=r1[0].id)",
+      "r3 = google_calendar.list_events(date=\"2026-12-21\", days=3)"
+    ],
+    "expect": [
+      "ball_2026-12-23"
+    ],
+    "expect_not": [
+      "ball_2026-12-21"
+    ],
+    "followups": [
+      {
+        "tap": "Move Wednesday's practice to 18:00",
+        "plan": [
+          "r1 = google_calendar.update_event(event_id=\"ball_2026-12-23\", start_time=\"18:00\")",
+          "r2 = google_calendar.list_events(date=\"2026-12-23\", query=\"basketball\")"
+        ],
+        "expect": [
+          "20:00"
+        ]
+      },
+      {
+        "tap": "Delete every practice",
+        "plan": [
+          "r1 = google_calendar.delete_event(event_id=\"ball_2026-12-21\", scope=\"all\")",
+          "r2 = google_calendar.list_events(date=\"2026-12-17\", days=14)"
+        ],
+        "expect_not": [
+          "Basketball"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "google_calendar-4",
+    "app": "google_calendar",
+    "request": "Add guitar lessons every Tuesday and Thursday at 8 p.m. until the end of January",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_calendar.create_event(title=\"Guitar lesson\", date=\"2026-12-17\", start_time=\"20:00\", end_time=\"21:00\", repeat=\"weekly\", weekdays=[\"Tue\", \"Thu\"], repeat_until=\"2027-01-31\")",
+      "r2 = google_calendar.list_events(date=\"2026-12-17\", days=14, query=\"guitar\")"
+    ],
+    "expect": [
+      "2026-12-17",
+      "2026-12-22",
+      "2026-12-24",
+      "2026-12-29"
+    ]
+  },
+  {
+    "id": "google_calendar-5",
+    "app": "google_calendar",
+    "request": "How busy is my week, and which calendar takes the most time?",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_calendar.get_time_insights(date=\"2026-12-14\", days=7)",
+      "r2 = google_calendar.list_calendars()"
+    ],
+    "followups": [
+      {
+        "tap": "Hide the School calendar",
+        "plan": [
+          "r1 = google_calendar.update_calendar(calendar_id=\"school\", visible=False)",
+          "r2 = google_calendar.list_events(date=\"2026-12-17\")"
+        ],
+        "expect": [
+          "Dinner with Jiho"
+        ],
+        "expect_not": [
+          "School classes"
+        ]
+      },
+      {
+        "tap": "New calendar for the trip, shared with Jaeseung",
+        "plan": [
+          "r1 = google_calendar.create_calendar(name=\"Winter trip\", color=\"teal\")",
+          "r2 = google_calendar.share_calendar(calendar_id=r1.id, person=\"Jaeseung\", permission=\"edit\")",
+          "r3 = google_calendar.list_calendars()"
+        ],
+        "expect": [
+          "Winter trip",
+          "Jaeseung"
+        ]
+      }
+    ]
+  }
+]

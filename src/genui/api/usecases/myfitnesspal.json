@@ -1,0 +1,156 @@
+[
+  {
+    "id": "myfitnesspal-1",
+    "app": "myfitnesspal",
+    "request": "I had oatmeal and a banana for breakfast, not the yogurt",
+    "given": "Greek yogurt is logged for breakfast",
+    "plan": [
+      "r1 = myfitnesspal.get_diary()",
+      "r2 = myfitnesspal.delete_diary_entry(entry_id=r1.entries[0].id)",
+      "r3 = myfitnesspal.search_foods(query=\"oatmeal\")",
+      "r4 = myfitnesspal.search_foods(query=\"banana\")",
+      "r5 = myfitnesspal.log_food(food_id=r3[0].id, meal=\"breakfast\")",
+      "r6 = myfitnesspal.log_food(food_id=r4[0].id, meal=\"breakfast\")",
+      "r7 = myfitnesspal.get_diary()"
+    ],
+    "expect": [
+      "Oatmeal",
+      "Banana",
+      "\"calories_eaten\": 261"
+    ],
+    "expect_not": [
+      "2026-12-16-breakfast"
+    ],
+    "followups": [
+      {
+        "tap": "Change oatmeal to 2 servings, snack",
+        "plan": [
+          "r2 = myfitnesspal.update_diary_entry(entry_id=\"entry-1\", servings=2.0, meal=\"snack\")",
+          "r3 = myfitnesspal.get_diary()"
+        ],
+        "expect": [
+          "\"servings\": 2.0",
+          "\"calories\": 308"
+        ]
+      },
+      {
+        "tap": "Nutrition facts",
+        "plan": [
+          "r1 = myfitnesspal.get_food(food_id=\"mf20\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "myfitnesspal-2",
+    "app": "myfitnesspal",
+    "request": "I ran for 30 minutes and drank 500 ml of water",
+    "given": "",
+    "plan": [
+      "r1 = myfitnesspal.log_exercise(activity=\"running\", minutes=30)",
+      "r2 = myfitnesspal.log_water(amount_ml=500)",
+      "r3 = myfitnesspal.get_diary()"
+    ],
+    "expect": [
+      "running",
+      "\"water_ml\": 750"
+    ]
+  },
+  {
+    "id": "myfitnesspal-3",
+    "app": "myfitnesspal",
+    "request": "Log my usual post-workout meal for dinner",
+    "given": "A meal called Post-workout meal is saved",
+    "plan": [
+      "r1 = myfitnesspal.list_saved_meals()",
+      "r2 = myfitnesspal.log_saved_meal(saved_meal_id=r1[1].id, meal=\"dinner\")",
+      "r3 = myfitnesspal.get_diary()"
+    ],
+    "expect": [
+      "Grilled chicken breast",
+      "Steamed white rice"
+    ],
+    "followups": [
+      {
+        "tap": "Save yesterday's lunch as a meal",
+        "plan": [
+          "r1 = myfitnesspal.create_saved_meal(name=\"Usual lunch\", meal=\"lunch\", date=\"2026-12-15\")",
+          "r2 = myfitnesspal.list_saved_meals()"
+        ],
+        "expect": [
+          "Usual lunch"
+        ]
+      },
+      {
+        "tap": "Delete a saved meal",
+        "plan": [
+          "r1 = myfitnesspal.delete_saved_meal(saved_meal_id=\"sm1\")",
+          "r2 = myfitnesspal.list_saved_meals()"
+        ],
+        "expect_not": [
+          "Quick breakfast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "myfitnesspal-4",
+    "app": "myfitnesspal",
+    "request": "Set my goal to 1700 calories with 30% protein",
+    "given": "",
+    "plan": [
+      "r1 = myfitnesspal.get_goals()",
+      "r2 = myfitnesspal.update_goals(calorie_goal=1700, carbs_percent=45, protein_percent=30, fat_percent=25)",
+      "r3 = myfitnesspal.get_diary()"
+    ],
+    "expect": [
+      "\"calorie_goal\": 1700",
+      "\"protein_goal_g\": 128"
+    ]
+  },
+  {
+    "id": "myfitnesspal-5",
+    "app": "myfitnesspal",
+    "request": "How did I eat this week? And am I losing weight?",
+    "given": "",
+    "plan": [
+      "r1 = myfitnesspal.get_nutrition_summary(days=7)",
+      "r2 = myfitnesspal.list_weights()"
+    ],
+    "followups": [
+      {
+        "tap": "Log 61.0 kg",
+        "plan": [
+          "r1 = myfitnesspal.log_weight(weight_kg=61.0)",
+          "r2 = myfitnesspal.list_weights()"
+        ],
+        "expect": [
+          "61.0",
+          "2026-12-16"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "myfitnesspal-6",
+    "app": "myfitnesspal",
+    "request": "Add my homemade granola, 220 calories a bowl, 30 carbs, 6 protein, 9 fat, and log it as a snack",
+    "given": "",
+    "plan": [
+      "r1 = myfitnesspal.create_food(name=\"Homemade granola\", serving=\"1 bowl\", calories=220, carbs_g=30.0, protein_g=6.0, fat_g=9.0)",
+      "r2 = myfitnesspal.log_food(food_id=r1.id, meal=\"snack\")",
+      "r3 = myfitnesspal.get_diary()"
+    ],
+    "expect": [
+      "Homemade granola"
+    ],
+    "followups": [
+      {
+        "tap": "Recent snacks",
+        "plan": [
+          "r1 = myfitnesspal.list_recent_foods(meal=\"snack\")"
+        ]
+      }
+    ]
+  }
+]

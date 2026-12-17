@@ -1,0 +1,116 @@
+[
+  {
+    "id": "modu_parking-1",
+    "app": "modu_parking",
+    "request": "토요일 저녁 6시에 강남역에서 3시간 주차할 곳 싼 순서로 보여주고 예약해줘",
+    "given": "토요일은 2026-12-19",
+    "plan": [
+      "r1 = modu_parking.search_parking_lots(near=\"강남역\", date=\"2026-12-19\", start_time=\"18:00\", hours=3, sort=\"price\")",
+      "r2 = modu_parking.get_parking_lot(parking_lot_id=r1[0].id)",
+      "r3 = modu_parking.reserve_parking(parking_lot_id=r1[0].id, date=\"2026-12-19\", start_time=\"18:00\", hours=3)",
+      "r4 = modu_parking.list_reservations(status=\"upcoming\")"
+    ],
+    "expect": [
+      "2026-12-19",
+      "21:00",
+      "강남역"
+    ],
+    "followups": [
+      {
+        "tap": "Cancel 코엑스",
+        "plan": [
+          "r1 = modu_parking.cancel_reservation(reservation_id=\"mr2\")",
+          "r2 = modu_parking.list_reservations(status=\"canceled\")"
+        ],
+        "expect": [
+          "코엑스"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modu_parking-2",
+    "app": "modu_parking",
+    "request": "지금 주차한 거 1시간 연장해줘",
+    "given": "신촌역 공영주차장 이용 중",
+    "plan": [
+      "r1 = modu_parking.list_reservations(status=\"in_use\")",
+      "r2 = modu_parking.extend_parking(reservation_id=r1[0].id, extra_hours=1)",
+      "r3 = modu_parking.list_reservations(status=\"in_use\")"
+    ],
+    "expect": [
+      "13:00"
+    ]
+  },
+  {
+    "id": "modu_parking-3",
+    "app": "modu_parking",
+    "request": "지난번 홍대 주차장 후기 4점으로 남겨줘",
+    "given": "12월 5일에 이용함",
+    "plan": [
+      "r1 = modu_parking.list_reservations(status=\"completed\")",
+      "r2 = modu_parking.post_review(reservation_id=r1[0].id, rating=4, text=\"역이랑 가까워서 편했어요\")",
+      "r3 = modu_parking.list_reviews(parking_lot_id=r1[0].parking_lot_id)"
+    ],
+    "expect": [
+      "역이랑 가까워서"
+    ]
+  },
+  {
+    "id": "modu_parking-4",
+    "app": "modu_parking",
+    "request": "새 차 34나 5678 등록하고 기본 차로 해줘",
+    "given": "",
+    "plan": [
+      "r1 = modu_parking.register_vehicle(plate=\"34나 5678\", model=\"소형 전기차\", is_default=True)",
+      "r2 = modu_parking.list_vehicles()"
+    ],
+    "expect": [
+      "34나 56**"
+    ],
+    "followups": [
+      {
+        "tap": "Remove the old car",
+        "plan": [
+          "r2 = modu_parking.remove_vehicle(vehicle_id=\"mv1\")",
+          "r3 = modu_parking.list_vehicles()"
+        ],
+        "expect": [
+          "34나"
+        ],
+        "expect_not": [
+          "12가"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modu_parking-5",
+    "app": "modu_parking",
+    "request": "저장한 주차장 자리 있는지 보고 서울역 타워주차장도 저장해줘",
+    "given": "",
+    "plan": [
+      "r1 = modu_parking.save_parking_lot(parking_lot_id=\"pk1-서울역\")",
+      "r2 = modu_parking.list_saved_lots()"
+    ],
+    "expect": [
+      "서울역 타워주차장",
+      "코엑스"
+    ]
+  },
+  {
+    "id": "modu_parking-6",
+    "app": "modu_parking",
+    "request": "학교 근처 월주차 찾아서 1월부터 끊어줘",
+    "given": "",
+    "plan": [
+      "r1 = modu_parking.search_monthly_passes(near=\"학교\")",
+      "r2 = modu_parking.order_monthly_pass(pass_id=r1[0].id, start_date=\"2027-01-01\")",
+      "r3 = modu_parking.list_monthly_passes()"
+    ],
+    "expect": [
+      "2027-01-01",
+      "2027-01-30"
+    ]
+  }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "tiktok-1",
+    "app": "tiktok",
+    "request": "What's trending on TikTok right now?",
+    "given": "",
+    "plan": [
+      "r1 = tiktok.list_trending_hashtags()",
+      "r2 = tiktok.list_videos(feed=\"all\", query=r1[0].hashtag, sort=\"most_viewed\")"
+    ],
+    "expect": [
+      "Tteokbokki market tour"
+    ],
+    "followups": [
+      {
+        "tap": "Not interested",
+        "plan": [
+          "r1 = tiktok.mark_not_interested(video_id=\"tt09\")",
+          "r2 = tiktok.list_videos(feed=\"all\")"
+        ],
+        "expect_not": [
+          "Tteokbokki market tour"
+        ]
+      },
+      {
+        "tap": "Follow the creator",
+        "plan": [
+          "r1 = tiktok.follow_creator(username=\"seoul.bites\")",
+          "r2 = tiktok.list_videos(feed=\"following\")"
+        ],
+        "expect": [
+          "Seoul Bites"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiktok-2",
+    "app": "tiktok",
+    "request": "Find cooking creators I follow and save their newest video",
+    "given": "",
+    "plan": [
+      "r1 = tiktok.search_creators(query=\"cook\", following_only=True)",
+      "r2 = tiktok.list_videos(creator=r1[0].username)",
+      "r3 = tiktok.save_video(video_id=r2[0].id)",
+      "r4 = tiktok.list_saved_videos()"
+    ],
+    "expect": [
+      "10-minute kimchi fried rice"
+    ],
+    "followups": [
+      {
+        "tap": "Remove from favorites",
+        "plan": [
+          "r1 = tiktok.save_video(video_id=\"tt10\", saved=False)",
+          "r2 = tiktok.list_saved_videos()"
+        ],
+        "expect_not": [
+          "Cheap desk setup"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Like",
+        "plan": [
+          "r1 = tiktok.like_video(video_id=\"tt02\")",
+          "r2 = tiktok.list_videos(creator=\"cook.with.hana\", query=\"kimchi\")"
+        ],
+        "expect": [
+          "\"is_liked\": true"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiktok-3",
+    "app": "tiktok",
+    "request": "How much time did I spend on TikTok this week? Limit me to 45 minutes a day",
+    "given": "",
+    "plan": [
+      "r1 = tiktok.get_screen_time()",
+      "r2 = tiktok.set_screen_time_limit(minutes=45)",
+      "r3 = tiktok.get_screen_time()"
+    ],
+    "expect": [
+      "\"daily_limit_minutes\": 45"
+    ],
+    "followups": [
+      {
+        "tap": "Turn the limit off",
+        "plan": [
+          "r1 = tiktok.set_screen_time_limit(minutes=None)",
+          "r2 = tiktok.get_screen_time()"
+        ],
+        "expect": [
+          "\"daily_limit_minutes\": null"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "tiktok-4",
+    "app": "tiktok",
+    "request": "Upload my latest video as 'Robot arm, take two' for friends only",
+    "given": "",
+    "plan": [
+      "r1 = tiktok.upload_video(title=\"Robot arm, take two\", hashtag=\"robotics\", visibility=\"friends\")",
+      "r2 = tiktok.list_videos(creator=\"me\")"
+    ],
+    "expect": [
+      "Robot arm, take two",
+      "\"visibility\": \"friends\""
+    ],
+    "followups": [
+      {
+        "tap": "Make it public",
+        "plan": [
+          "r1 = tiktok.update_video(video_id=\"tt13\", visibility=\"everyone\")",
+          "r2 = tiktok.list_videos(creator=\"me\")"
+        ],
+        "expect_not": [
+          "\"friends\""
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Delete a video",
+        "plan": [
+          "r1 = tiktok.delete_video(video_id=\"tt13\")",
+          "r2 = tiktok.list_videos(creator=\"me\")"
+        ],
+        "expect": [
+          "Our poster"
+        ],
+        "expect_not": [
+          "First robot arm test"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiktok-5",
+    "app": "tiktok",
+    "request": "What was that ice video I watched yesterday? Show me the comments too",
+    "given": "",
+    "plan": [
+      "r1 = tiktok.list_watch_history()",
+      "r2 = tiktok.list_comments(video_id=r1[0].id)"
+    ],
+    "expect": [
+      "tt03"
+    ],
+    "followups": [
+      {
+        "tap": "Comment",
+        "plan": [
+          "r1 = tiktok.post_comment(video_id=\"tt03\", text=\"Great explanation!\")",
+          "r2 = tiktok.list_comments(video_id=\"tt03\")"
+        ],
+        "expect": [
+          "Great explanation!"
+        ]
+      },
+      {
+        "tap": "Delete my comment",
+        "plan": [
+          "r2 = tiktok.delete_comment(comment_id=\"comment-1\")",
+          "r3 = tiktok.list_comments(video_id=\"tt03\")"
+        ],
+        "expect_not": [
+          "Great explanation!"
+        ],
+        "setup": [
+          "r1 = tiktok.post_comment(video_id=\"tt03\", text=\"Great explanation!\")"
+        ]
+      },
+      {
+        "tap": "Remove from history",
+        "plan": [
+          "r1 = tiktok.delete_watch_history(video_id=\"tt03\")",
+          "r2 = tiktok.list_watch_history()"
+        ],
+        "expect": [
+          "Cheap desk setup"
+        ],
+        "expect_not": [
+          "Why ice floats"
+        ]
+      }
+    ]
+  }
+]

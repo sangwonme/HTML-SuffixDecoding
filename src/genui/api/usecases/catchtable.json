@@ -1,0 +1,102 @@
+[
+  {
+    "id": "catchtable-1",
+    "app": "catchtable",
+    "request": "온기식당 이번 토요일 저녁 6시에 4명 예약해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = catchtable.search_restaurants(query=\"온기식당\")",
+      "r2 = catchtable.list_time_slots(restaurant_id=r1[0].id, people=4, date=\"2026-12-19\")",
+      "r3 = catchtable.reserve_table(restaurant_id=r1[0].id, date=\"2026-12-19\", time=\"18:00\", people=4)",
+      "r4 = catchtable.list_reservations(status=\"confirmed\")"
+    ],
+    "expect": [
+      "온기식당",
+      "2026-12-19"
+    ],
+    "followups": [
+      {
+        "tap": "Change to 2 people at 19:00",
+        "plan": [
+          "r2 = catchtable.update_reservation(reservation_id=\"reservation-1\", time=\"19:00\", people=2)",
+          "r3 = catchtable.list_reservations(status=\"confirmed\")"
+        ],
+        "expect": [
+          "19:00"
+        ]
+      },
+      {
+        "tap": "Cancel it",
+        "plan": [
+          "r2 = catchtable.cancel_reservation(reservation_id=\"reservation-1\")",
+          "r3 = catchtable.list_reservations(status=\"confirmed\")"
+        ],
+        "expect_not": [
+          "온기식당"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catchtable-2",
+    "app": "catchtable",
+    "request": "홍대에서 평점 높은 식당 메뉴랑 후기 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = catchtable.search_restaurants(area=\"홍대\", sort=\"rating\")",
+      "r2 = catchtable.get_restaurant(restaurant_id=r1[0].id)",
+      "r3 = catchtable.list_menu_items(restaurant_id=r1[0].id)",
+      "r4 = catchtable.list_reviews(restaurant_id=r1[0].id)"
+    ]
+  },
+  {
+    "id": "catchtable-3",
+    "app": "catchtable",
+    "request": "타코정류장 지금 줄 서줘, 3명이야",
+    "given": "",
+    "plan": [
+      "r1 = catchtable.search_restaurants(query=\"타코\")",
+      "r2 = catchtable.join_waiting(restaurant_id=r1[0].id, people=3)",
+      "r3 = catchtable.list_waiting()"
+    ],
+    "expect": [
+      "타코정류장"
+    ],
+    "followups": [
+      {
+        "tap": "Leave the line",
+        "plan": [
+          "r2 = catchtable.leave_waiting(waiting_id=\"waiting-1\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catchtable-4",
+    "app": "catchtable",
+    "request": "우동한그릇 저장해줘",
+    "given": "",
+    "plan": [
+      "r1 = catchtable.search_restaurants(query=\"우동\")",
+      "r2 = catchtable.save_restaurant(restaurant_id=r1[0].id)",
+      "r3 = catchtable.list_saved_restaurants()"
+    ],
+    "expect": [
+      "우동한그릇"
+    ]
+  },
+  {
+    "id": "catchtable-5",
+    "app": "catchtable",
+    "request": "지난번에 간 초록부엌에 별점 5점 후기 남겨줘",
+    "given": "12월 6일에 방문함",
+    "plan": [
+      "r1 = catchtable.list_reservations(status=\"visited\")",
+      "r2 = catchtable.post_review(reservation_id=r1[0].id, rating=5, text=\"채소가 신선하고 맛있어요\")",
+      "r3 = catchtable.list_reviews(restaurant_id=r1[0].restaurant_id)"
+    ],
+    "expect": [
+      "채소가 신선하고"
+    ]
+  }
+]

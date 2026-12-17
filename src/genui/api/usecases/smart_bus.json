@@ -1,0 +1,139 @@
+[
+  {
+    "id": "smart_bus-1",
+    "app": "smart_bus",
+    "request": "서울역에서 신촌 가는 버스 있어?",
+    "given": "",
+    "plan": [
+      "r1 = smart_bus.search_direct_buses(start=\"서울역\", end=\"신촌\")"
+    ],
+    "expect": [
+      "02005-2"
+    ],
+    "followups": [
+      {
+        "tap": "Alert when it is 3 minutes away",
+        "plan": [
+          "r1 = smart_bus.search_direct_buses(start=\"서울역\", end=\"신촌\")",
+          "r2 = smart_bus.create_alert(kind=\"board\", stop_id=r1[0].board_stop_id, bus_number=r1[0].bus_number, minutes_before=3)",
+          "r3 = smart_bus.list_alerts()"
+        ],
+        "expect": [
+          "서울역버스환승센터"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart_bus-2",
+    "app": "smart_bus",
+    "request": "273번 지금 어디쯤 왔어?",
+    "given": "",
+    "plan": [
+      "r1 = smart_bus.list_bus_positions(bus_number=\"273\")",
+      "r2 = smart_bus.list_route_stops(bus_number=\"273\")"
+    ],
+    "followups": [
+      {
+        "tap": "Way back",
+        "plan": [
+          "r1 = smart_bus.list_route_stops(bus_number=\"273\", return_trip=True)"
+        ],
+        "expect": [
+          "14015-2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart_bus-3",
+    "app": "smart_bus",
+    "request": "신촌역 정류장 막차 시간 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = smart_bus.search_bus_stops(query=\"신촌\")",
+      "r2 = smart_bus.list_last_buses(stop_id=r1[0].id)"
+    ]
+  },
+  {
+    "id": "smart_bus-4",
+    "app": "smart_bus",
+    "request": "부산에서 해운대 가는 버스 찾아줘",
+    "given": "",
+    "plan": [
+      "r1 = smart_bus.search_buses(query=\"해운대\", city=\"부산\")",
+      "r2 = smart_bus.get_bus_route(bus_number=r1[0].bus_number)"
+    ],
+    "expect": [
+      "1001",
+      "해운대해수욕장"
+    ],
+    "followups": [
+      {
+        "tap": "Change city",
+        "plan": [
+          "r1 = smart_bus.list_cities()"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart_bus-5",
+    "app": "smart_bus",
+    "request": "홍대입구역 602번 즐겨찾기에 넣어줘",
+    "given": "",
+    "plan": [
+      "r1 = smart_bus.search_bus_stops(query=\"홍대입구\", bus_number=\"602\")",
+      "r2 = smart_bus.add_favorite(stop_id=r1[0].id, bus_number=\"602\")",
+      "r3 = smart_bus.list_favorites()"
+    ],
+    "expect": [
+      "홍대입구역",
+      "602"
+    ],
+    "followups": [
+      {
+        "tap": "Remove 7016",
+        "plan": [
+          "r1 = smart_bus.remove_favorite(favorite_id=\"bf1\")",
+          "r2 = smart_bus.list_favorites()"
+        ],
+        "expect_not": [
+          "\"bf1\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart_bus-6",
+    "app": "smart_bus",
+    "request": "7016번 토요일에 우회 운행해?",
+    "given": "토요일은 2026-12-19",
+    "plan": [
+      "r1 = smart_bus.list_notices(bus_number=\"7016\")"
+    ],
+    "expect": [
+      "우회",
+      "2026-12-19"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the boarding alert",
+        "plan": [
+          "r3 = smart_bus.delete_alert(alert_id=\"alert-1\")",
+          "r4 = smart_bus.list_alerts()"
+        ],
+        "expect": [
+          "광화문"
+        ],
+        "expect_not": [
+          "신촌역"
+        ],
+        "setup": [
+          "r1 = smart_bus.create_alert(kind=\"board\", stop_id=\"14015\", bus_number=\"7016\")",
+          "r2 = smart_bus.create_alert(kind=\"get_off\", stop_id=\"01012\", bus_number=\"7016\")"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {"id": 42, "app": "baemin", "request": "Find chicken places that deliver in under 40 minutes", "given": "the delivery address is the user's home",
+   "plan": ["r1 = baemin.search_stores(category=\"치킨\", max_delivery_minutes=39)"],
+   "followups": [
+     {"tap": "sort by delivery fee, up to 60 minutes", "plan": ["r1 = baemin.search_stores(category=\"치킨\", max_delivery_minutes=60, sort=\"delivery_fee\")"]},
+     {"tap": "store 바삭한닭집", "plan": ["r1 = baemin.list_menu_items(store_id=\"bm1\")"]},
+     {"tap": "Order", "plan": ["r1 = baemin.order_delivery(store_id=\"bm1\", menu_item_id=\"bm1-1\", quantity=1)"]}]},
+  {"id": 43, "app": "starbucks", "request": "One iced Americano, tall, through Siren Order", "given": "스타벅스 신촌점 is chosen",
+   "plan": ["r1 = starbucks.search_stores(query=\"신촌점\")",
+            "r2 = starbucks.search_drinks(query=\"Americano\")"],
+   "followups": [
+     {"tap": "Order", "plan": ["r1 = starbucks.order_drink(store_id=\"sb1\", drink_id=\"d1\", temperature=\"iced\", size=\"tall\", quantity=1)"]},
+     {"tap": "Hot, grande, 2, then Order", "plan": ["r1 = starbucks.order_drink(store_id=\"sb1\", drink_id=\"d1\", temperature=\"hot\", size=\"grande\", quantity=2)"]}]},
+  {"id": 44, "app": "mcdonalds", "request": "What coupons can I use today?", "given": "the user is signed in",
+   "plan": ["r1 = mcdonalds.list_coupons(date=\"2026-12-16\")"],
+   "followups": [
+     {"tap": "Use coupon", "plan": ["r1 = mcdonalds.use_coupon(coupon_id=\"mc1\")"]}]},
+  {"id": 45, "app": "catchtable", "request": "Is there a table for 2 this Saturday at 7 p.m.?", "given": "온기식당 is chosen",
+   "plan": ["r1 = catchtable.search_restaurants(query=\"온기식당\")",
+            "r2 = catchtable.list_time_slots(restaurant_id=r1[0].id, people=2, date=\"2026-12-19\")"],
+   "followups": [
+     {"tap": "date 2026-12-20, 4 people", "plan": ["r1 = catchtable.list_time_slots(restaurant_id=\"ct1\", people=4, date=\"2026-12-20\")"]},
+     {"tap": "Reserve", "plan": ["r1 = catchtable.reserve_table(restaurant_id=\"ct1\", date=\"2026-12-19\", time=\"19:00\", people=2)"]}]},
+  {"id": 46, "app": "recipes10k", "request": "What can I make with eggs, kimchi and rice?", "given": "the ingredients at home: eggs, kimchi, rice",
+   "plan": ["r1 = recipes10k.search_recipes(ingredients=[\"계란\", \"김치\", \"밥\"])"],
+   "followups": [
+     {"tap": "uncheck kimchi, difficulty 아무나", "plan": ["r1 = recipes10k.search_recipes(ingredients=[\"계란\", \"밥\"], difficulty=\"아무나\")"]},
+     {"tap": "recipe 김치볶음밥", "plan": ["r1 = recipes10k.get_recipe(recipe_id=\"rc1\")"]}]}
+]

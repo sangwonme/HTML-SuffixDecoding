@@ -1,0 +1,127 @@
+[
+  {
+    "id": "proton_vpn-1",
+    "app": "proton_vpn",
+    "request": "Am I protected right now? Connect me to the fastest US server for streaming.",
+    "given": "signed in",
+    "plan": [
+      "r1 = proton_vpn.get_connection()",
+      "r2 = proton_vpn.list_servers(country=\"United States\", feature=\"streaming\", sort_by=\"latency\")",
+      "r3 = proton_vpn.connect_server(server_id=r2[0].id)",
+      "r4 = proton_vpn.get_connection()"
+    ],
+    "expect": [
+      "\"status\": \"Protected\"",
+      "United States"
+    ],
+    "followups": [
+      {
+        "tap": "Disconnect",
+        "plan": [
+          "r2 = proton_vpn.disconnect_server()",
+          "r3 = proton_vpn.get_connection()"
+        ],
+        "expect": [
+          "Unprotected",
+          "192.0.2.24"
+        ]
+      },
+      {
+        "tap": "Recent connections",
+        "plan": [
+          "r2 = proton_vpn.list_connection_history()"
+        ],
+        "expect": [
+          "2026-12-16T10:00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "proton_vpn-2",
+    "app": "proton_vpn",
+    "request": "Which countries can I use for torrents?",
+    "given": "signed in",
+    "plan": [
+      "r1 = proton_vpn.list_countries(feature=\"p2p\")"
+    ]
+  },
+  {
+    "id": "proton_vpn-3",
+    "app": "proton_vpn",
+    "request": "Turn on the kill switch and block ads and trackers",
+    "given": "signed in",
+    "plan": [
+      "r1 = proton_vpn.get_settings()",
+      "r2 = proton_vpn.update_settings(kill_switch=True, netshield=\"malware_ads_trackers\")",
+      "r3 = proton_vpn.get_settings()"
+    ],
+    "expect": [
+      "\"kill_switch\": true",
+      "malware_ads_trackers"
+    ],
+    "followups": [
+      {
+        "tap": "How much was blocked this month?",
+        "plan": [
+          "r1 = proton_vpn.get_netshield_stats(days=30)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "proton_vpn-4",
+    "app": "proton_vpn",
+    "request": "Make a profile for watching Japanese videos and connect with it",
+    "given": "signed in",
+    "plan": [
+      "r1 = proton_vpn.create_profile(name=\"Japan TV\", country=\"Japan\", feature=\"streaming\")",
+      "r2 = proton_vpn.connect_profile(profile_id=r1.id)",
+      "r3 = proton_vpn.get_connection()"
+    ],
+    "expect": [
+      "Japan",
+      "Protected"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the School Wi-Fi profile",
+        "plan": [
+          "r1 = proton_vpn.delete_profile(profile_id=\"pf2\")",
+          "r2 = proton_vpn.list_profiles()"
+        ],
+        "expect_not": [
+          "School Wi-Fi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "proton_vpn-5",
+    "app": "proton_vpn",
+    "request": "Netflix should not go through the VPN",
+    "given": "signed in",
+    "plan": [
+      "r1 = proton_vpn.set_split_tunnel_app(app=\"Netflix\", uses_vpn=False)",
+      "r2 = proton_vpn.list_split_tunnel_apps()"
+    ],
+    "expect": [
+      "\"app\": \"Netflix\", \"uses_vpn\": false"
+    ]
+  },
+  {
+    "id": "proton_vpn-6",
+    "app": "proton_vpn",
+    "request": "How many devices use my account? Sign out the old tablet.",
+    "given": "signed in",
+    "plan": [
+      "r1 = proton_vpn.get_account()",
+      "r2 = proton_vpn.list_devices()",
+      "r3 = proton_vpn.disconnect_device(device_id=\"dv3\")",
+      "r4 = proton_vpn.get_account()"
+    ],
+    "expect": [
+      "\"devices_in_use\": 2"
+    ]
+  }
+]

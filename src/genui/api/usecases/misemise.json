@@ -1,0 +1,182 @@
+[
+  {
+    "id": "misemise-1",
+    "app": "misemise",
+    "request": "이번 주말에 환기해도 될까? 공기 예보 보여줘",
+    "given": "대표 지역은 서울",
+    "plan": [
+      "r1 = misemise.list_air_quality_forecast(start_date=\"2026-12-19\", days=2)",
+      "r2 = misemise.list_hourly_air_quality(date=\"2026-12-19\")"
+    ],
+    "expect": [
+      "21:00"
+    ],
+    "followups": [
+      {
+        "tap": "일요일 시간별",
+        "plan": [
+          "r1 = misemise.list_hourly_air_quality(date=\"2026-12-20\")"
+        ],
+        "expect": [
+          "pm25"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "misemise-2",
+    "app": "misemise",
+    "request": "지금 전국에서 초미세먼지 제일 심한 도시 어디야?",
+    "given": "",
+    "plan": [
+      "r1 = misemise.list_city_rankings(pollutant=\"pm25\", order=\"worst\", limit=5)",
+      "r2 = misemise.get_air_quality(location=r1[0].location_id)"
+    ],
+    "expect": [
+      "매우나쁨"
+    ],
+    "followups": [
+      {
+        "tap": "깨끗한 순",
+        "plan": [
+          "r1 = misemise.list_city_rankings(order=\"best\", limit=5)"
+        ],
+        "expect": [
+          "서울"
+        ]
+      },
+      {
+        "tap": "최근 주의보",
+        "plan": [
+          "r1 = misemise.list_dust_alerts(days=7)"
+        ],
+        "expect": [
+          "초미세먼지 주의보"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "misemise-3",
+    "app": "misemise",
+    "request": "강남 공기질 자세히 알려줘, 오존도",
+    "given": "",
+    "plan": [
+      "r1 = misemise.list_stations(location=\"강남\")",
+      "r2 = misemise.list_pollutants(location=\"강남\")"
+    ],
+    "expect": [
+      "오존",
+      "초미세먼지"
+    ],
+    "followups": [
+      {
+        "tap": "도로변 측정소만",
+        "plan": [
+          "r1 = misemise.list_stations(location=\"강남\", network=\"도로변대기\")"
+        ],
+        "expect": [
+          "도로변대기"
+        ],
+        "expect_not": [
+          "도시대기"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "misemise-4",
+    "app": "misemise",
+    "request": "등급을 WHO 기준으로 바꿔줘",
+    "given": "한국 기준 사용 중",
+    "plan": [
+      "r1 = misemise.set_standard(standard=\"who\")",
+      "r2 = misemise.get_air_quality(location=\"광주\")"
+    ],
+    "expect": [
+      "who",
+      "매우나쁨"
+    ],
+    "followups": [
+      {
+        "tap": "한국 기준으로",
+        "plan": [
+          "r1 = misemise.set_standard(standard=\"korea\")",
+          "r2 = misemise.get_air_quality(location=\"광주\")"
+        ],
+        "expect": [
+          "korea"
+        ],
+        "expect_not": [
+          "매우나쁨"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "misemise-5",
+    "app": "misemise",
+    "request": "부산 공기 나쁜 날 아침 8시에 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = misemise.create_notification(type=\"bad_air\", location=\"부산\", time=\"08:00\")",
+      "r2 = misemise.list_notifications()"
+    ],
+    "expect": [
+      "부산",
+      "08:00"
+    ],
+    "followups": [
+      {
+        "tap": "주말만",
+        "plan": [
+          "r2 = misemise.update_notification(notification_id=\"notification-1\", repeat=\"weekends\")",
+          "r3 = misemise.list_notifications()"
+        ],
+        "expect": [
+          "weekends"
+        ],
+        "expect_not": [
+          "everyday"
+        ]
+      },
+      {
+        "tap": "삭제",
+        "plan": [
+          "r2 = misemise.delete_notification(notification_id=\"notification-1\")",
+          "r3 = misemise.list_notifications()"
+        ],
+        "expect_not": [
+          "부산"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "misemise-6",
+    "app": "misemise",
+    "request": "우리 동네 마포구를 대표 지역으로 해줘",
+    "given": "대표 지역은 서울",
+    "plan": [
+      "r1 = misemise.search_locations(query=\"마포\")",
+      "r2 = misemise.set_main_location(location=r1[0].id)",
+      "r3 = misemise.get_air_quality()"
+    ],
+    "expect": [
+      "마포구"
+    ],
+    "followups": [
+      {
+        "tap": "청주도 추가",
+        "plan": [
+          "r1 = misemise.save_location(location=\"청주\")",
+          "r2 = misemise.list_saved_locations()"
+        ],
+        "expect": [
+          "청주"
+        ]
+      }
+    ]
+  }
+]

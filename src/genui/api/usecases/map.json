@@ -1,0 +1,35 @@
+[
+  {"id": 17, "app": "naver_map", "request": "How do I get to Seoul Station by subway?", "given": "current location is known",
+   "plan": ["r1 = naver_map.list_routes(destination=\"Seoul Station\", mode=\"subway\")"],
+   "followups": [
+     {"tap": "Start directions (second route)", "plan": ["r1 = naver_map.list_routes(destination=\"Seoul Station\", mode=\"subway\")", "r2 = naver_map.start_directions(destination=\"Seoul Station\", route_id=r1[1].id)"]}]},
+  {"id": 18, "app": "tmap", "request": "Drive me to Incheon Airport", "given": "current location is known",
+   "plan": ["r1 = tmap.list_driving_routes(destination=\"Incheon Airport\")"],
+   "followups": [
+     {"tap": "Start navigation (toll-free route)", "plan": ["r1 = tmap.start_navigation(destination=\"Incheon Airport\", route_id=\"toll_free\")"]}]},
+  {"id": 19, "app": "subway", "request": "When's the next train at 신촌 station?", "given": "the station is named",
+   "plan": ["r1 = subway.list_arrivals(station=\"신촌\")"],
+   "followups": [
+     {"tap": "direction 이대", "plan": ["r1 = subway.list_arrivals(station=\"신촌\", direction=\"이대 방면\")"]},
+     {"tap": "First and last trains", "plan": ["r1 = subway.list_service_hours(station=\"신촌\")"]}]},
+  {"id": 20, "app": "smart_bus", "request": "When does bus 7016 arrive?", "given": "the nearest stop that bus 7016 serves",
+   "plan": ["r1 = smart_bus.search_bus_stops(bus_number=\"7016\")",
+            "r2 = smart_bus.list_bus_arrivals(stop_id=r1[0].id, bus_number=\"7016\")"],
+   "followups": [
+     {"tap": "bus 273, stop 홍대입구역", "plan": ["r1 = smart_bus.search_bus_stops(query=\"홍대입구\", bus_number=\"273\")", "r2 = smart_bus.list_bus_arrivals(stop_id=r1[0].id, bus_number=\"273\")"]},
+     {"tap": "Route info", "plan": ["r1 = smart_bus.get_bus_route(bus_number=\"7016\")"]}]},
+  {"id": 21, "app": "modu_parking", "request": "Find parking near COEX", "given": "the destination is named",
+   "plan": ["r1 = modu_parking.search_parking_lots(near=\"COEX\")"],
+   "followups": [
+     {"tap": "2026-12-19 14:00, 3 hours, sort by price", "plan": ["r1 = modu_parking.search_parking_lots(near=\"COEX\", date=\"2026-12-19\", start_time=\"14:00\", hours=3, sort=\"price\")"]},
+     {"tap": "Reserve", "plan": ["r1 = modu_parking.search_parking_lots(near=\"COEX\")", "r2 = modu_parking.reserve_parking(parking_lot_id=r1[0].id, date=\"2026-12-16\", start_time=\"10:00\", hours=2)"]}]},
+  {"id": 22, "app": "kakao_t", "request": "Call a taxi to Seoul Station", "given": "current location is known",
+   "plan": ["r1 = kakao_t.estimate_taxis(destination=\"Seoul Station\")"],
+   "followups": [
+     {"tap": "Call taxi (블루)", "plan": ["r1 = kakao_t.call_taxi(destination=\"Seoul Station\", taxi_type=\"블루\")"]}]},
+  {"id": 23, "app": "google_maps", "request": "How do I walk to the nearest subway station?", "given": "current location is known",
+   "plan": ["r1 = google_maps.search_places(query=\"subway station\")",
+            "r2 = google_maps.get_directions(destination=r1[0].name, mode=\"walking\", lat=r1[0].lat, lng=r1[0].lng)"],
+   "followups": [
+     {"tap": "Start directions", "plan": ["r1 = google_maps.search_places(query=\"subway station\")", "r2 = google_maps.start_navigation(destination=r1[0].name, mode=\"walking\")"]}]}
+]

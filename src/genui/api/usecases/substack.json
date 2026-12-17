@@ -1,0 +1,152 @@
+[
+  {
+    "id": "substack-1",
+    "app": "substack",
+    "request": "Find someone who writes about city nature and follow them",
+    "given": "signed in",
+    "plan": [
+      "r1 = substack.search_writers(query=\"city\")",
+      "r2 = substack.get_writer(writer_id=r1[0].id)",
+      "r3 = substack.subscribe_writer(writer_id=r1[0].id)",
+      "r4 = substack.search_posts(unread_only=True)"
+    ],
+    "expect": [
+      "Ten trees on my street"
+    ],
+    "followups": [
+      {
+        "tap": "Unsubscribe",
+        "plan": [
+          "r2 = substack.unsubscribe_writer(writer_id=\"w5\")",
+          "r3 = substack.list_followed_writers()"
+        ],
+        "expect_not": [
+          "Street Nature"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "substack-2",
+    "app": "substack",
+    "request": "I want to read the paid post from Plain Code",
+    "given": "signed in, free plan",
+    "plan": [
+      "r1 = substack.search_posts(query=\"Plain Code\")",
+      "r2 = substack.get_post(post_id=\"sp8\")",
+      "r3 = substack.subscribe_writer(writer_id=\"w3\", plan=\"paid\")",
+      "r4 = substack.get_post(post_id=\"sp8\")"
+    ],
+    "expect": [
+      "\"is_preview\": false",
+      "letting go of one list"
+    ]
+  },
+  {
+    "id": "substack-3",
+    "app": "substack",
+    "request": "Like and save the post about studying in halves, then mark it as read",
+    "given": "signed in",
+    "plan": [
+      "r1 = substack.search_posts(query=\"halves\")",
+      "r2 = substack.like_post(post_id=r1[0].id)",
+      "r3 = substack.save_post(post_id=r1[0].id)",
+      "r4 = substack.mark_post_read(post_id=r1[0].id)",
+      "r5 = substack.get_post(post_id=r1[0].id)"
+    ],
+    "expect": [
+      "\"is_liked\": true",
+      "\"is_saved\": true",
+      "\"is_read\": true"
+    ],
+    "followups": [
+      {
+        "tap": "New posts",
+        "plan": [
+          "r2 = substack.search_posts(unread_only=True)"
+        ],
+        "expect_not": [
+          "Study in halves"
+        ]
+      },
+      {
+        "tap": "Saved",
+        "plan": [
+          "r2 = substack.list_saved_posts()"
+        ],
+        "expect": [
+          "Study in halves"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "substack-4",
+    "app": "substack",
+    "request": "What are people saying about the paper towel post? Add my comment too",
+    "given": "signed in",
+    "plan": [
+      "r1 = substack.search_posts(query=\"paper towel\")",
+      "r2 = substack.list_comments(post_id=r1[0].id)",
+      "r3 = substack.post_comment(post_id=r1[0].id, text=\"My guess was wrong too!\")",
+      "r4 = substack.list_comments(post_id=r1[0].id)"
+    ],
+    "expect": [
+      "My guess was wrong too!"
+    ],
+    "followups": [
+      {
+        "tap": "Delete my comment",
+        "plan": [
+          "r2 = substack.delete_comment(comment_id=\"comment-1\")",
+          "r3 = substack.list_comments(post_id=\"sp1\")"
+        ],
+        "expect_not": [
+          "My guess was wrong"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "substack-5",
+    "app": "substack",
+    "request": "Show me the latest notes and share the cache post with a note",
+    "given": "signed in",
+    "plan": [
+      "r1 = substack.list_notes()",
+      "r2 = substack.search_posts(query=\"cache\")",
+      "r3 = substack.post_note(text=\"Best explanation of caching I have read\", shared_post_id=r2[0].id)",
+      "r4 = substack.list_notes(mine_only=True)"
+    ],
+    "expect": [
+      "Best explanation",
+      "What is a cache"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the note",
+        "plan": [
+          "r2 = substack.delete_note(note_id=\"note-1\")",
+          "r3 = substack.list_notes()"
+        ],
+        "expect_not": [
+          "Best explanation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "substack-6",
+    "app": "substack",
+    "request": "Stop emails from The Quiet Desk but keep following",
+    "given": "signed in",
+    "plan": [
+      "r1 = substack.list_followed_writers()",
+      "r2 = substack.set_email_delivery(writer_id=\"w2\", enabled=False)",
+      "r3 = substack.list_followed_writers()"
+    ],
+    "expect": [
+      "\"since\": \"2026-05-18\", \"email_on\": false"
+    ]
+  }
+]

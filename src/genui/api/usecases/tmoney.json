@@ -1,0 +1,145 @@
+[
+  {
+    "id": "tmoney-1",
+    "app": "tmoney",
+    "request": "이번 달 교통비 얼마 썼어?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmoney.get_trip_summary(month=\"2026-12\")"
+    ],
+    "expect": [
+      "total_fare"
+    ],
+    "followups": [
+      {
+        "tap": "버스만 보기",
+        "plan": [
+          "r1 = tmoney.list_trips(month=\"2026-12\", mode=\"bus\")"
+        ],
+        "expect": [
+          "273"
+        ],
+        "expect_not": [
+          "2호선"
+        ]
+      },
+      {
+        "tap": "지난달",
+        "plan": [
+          "r1 = tmoney.get_trip_summary(month=\"2026-11\")"
+        ],
+        "expect": [
+          "2026-11-30"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tmoney-2",
+    "app": "tmoney",
+    "request": "어제 어디서 타고 내렸는지 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmoney.list_trips(date=\"2026-12-15\")"
+    ],
+    "expect": [
+      "신촌역",
+      "을지로입구역"
+    ],
+    "expect_not": [
+      "2026-12-14"
+    ]
+  },
+  {
+    "id": "tmoney-3",
+    "app": "tmoney",
+    "request": "기후동행카드 30일권 내일부터 쓰게 사줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmoney.list_pass_products()",
+      "r2 = tmoney.order_pass(product_id=r1[5].id, start_date=\"2026-12-17\")",
+      "r3 = tmoney.list_passes()"
+    ],
+    "expect": [
+      "30일권",
+      "2027-01-15",
+      "upcoming"
+    ],
+    "followups": [
+      {
+        "tap": "구매 취소",
+        "plan": [
+          "r2 = tmoney.cancel_pass(pass_id=\"pass-1\")",
+          "r3 = tmoney.list_passes(status=\"canceled\")"
+        ],
+        "expect": [
+          "30일권"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tmoney-4",
+    "app": "tmoney",
+    "request": "잔액 5천원 밑으로 떨어지면 만원씩 자동으로 충전되게 해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmoney.update_auto_charge(enabled=True, amount=10000, threshold=5000)",
+      "r2 = tmoney.get_transit_card()"
+    ],
+    "expect": [
+      "\"enabled\": true, \"threshold\": 5000, \"amount\": 10000"
+    ]
+  },
+  {
+    "id": "tmoney-5",
+    "app": "tmoney",
+    "request": "2만원 충전하고 충전 내역 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmoney.charge_transit_card(amount=20000)",
+      "r2 = tmoney.list_top_ups(limit=5)"
+    ],
+    "expect": [
+      "2026-12-16",
+      "신한카드"
+    ],
+    "followups": [
+      {
+        "tap": "충전 후 잔액",
+        "plan": [
+          "r2 = tmoney.get_transit_card()"
+        ],
+        "expect": [
+          "\"balance\": 28450"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tmoney-6",
+    "app": "tmoney",
+    "request": "마일리지로 교통카드 충전해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = tmoney.get_mileage()",
+      "r2 = tmoney.use_mileage(points=r1.balance)",
+      "r3 = tmoney.get_transit_card()"
+    ],
+    "expect": [
+      "\"balance\": 11170"
+    ],
+    "followups": [
+      {
+        "tap": "잔액 전부 환불",
+        "plan": [
+          "r1 = tmoney.request_refund()",
+          "r2 = tmoney.get_transit_card()"
+        ],
+        "expect": [
+          "\"balance\": 0"
+        ]
+      }
+    ]
+  }
+]

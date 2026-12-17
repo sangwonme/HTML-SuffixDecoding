@@ -1,0 +1,162 @@
+[
+  {
+    "id": "pinkdiary-1",
+    "app": "pinkdiary",
+    "request": "나 지금 주기 며칠째야? 이번 달 달력도 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = pinkdiary.get_cycle_status()",
+      "r2 = pinkdiary.list_calendar_events()"
+    ],
+    "followups": [
+      {
+        "tap": "January",
+        "plan": [
+          "r1 = pinkdiary.list_calendar_events(month=\"2027-01\")"
+        ]
+      },
+      {
+        "tap": "Status on 2026-12-20",
+        "plan": [
+          "r1 = pinkdiary.get_cycle_status(date=\"2026-12-20\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pinkdiary-2",
+    "app": "pinkdiary",
+    "request": "오늘 두통 있고 좀 예민해, 기록해줘",
+    "given": "",
+    "plan": [
+      "r1 = pinkdiary.log_daily_record(symptoms=[\"두통\"], mood=\"예민\")",
+      "r2 = pinkdiary.list_daily_records()"
+    ],
+    "expect": [
+      "2026-12-16",
+      "두통"
+    ],
+    "followups": [
+      {
+        "tap": "Delete today's record",
+        "plan": [
+          "r2 = pinkdiary.delete_daily_record(date=\"2026-12-16\")",
+          "r3 = pinkdiary.list_daily_records()"
+        ],
+        "expect_not": [
+          "2026-12-16"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pinkdiary-3",
+    "app": "pinkdiary",
+    "request": "내 주기 규칙적인 편이야? 자주 있는 증상도 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = pinkdiary.get_cycle_stats()",
+      "r2 = pinkdiary.list_periods()"
+    ]
+  },
+  {
+    "id": "pinkdiary-4",
+    "app": "pinkdiary",
+    "request": "지난달 생리 11월 15일에 끝났어, 고쳐줘",
+    "given": "11월 10~14일로 기록됨",
+    "plan": [
+      "r1 = pinkdiary.list_periods()",
+      "r2 = pinkdiary.update_period(period_id=r1[1].id, end_date=\"2026-11-15\")",
+      "r3 = pinkdiary.list_periods()"
+    ],
+    "expect": [
+      "2026-11-15"
+    ],
+    "expect_not": [
+      "2026-11-14"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the record",
+        "plan": [
+          "r1 = pinkdiary.delete_period(period_id=\"pp2\")",
+          "r2 = pinkdiary.list_periods()"
+        ],
+        "expect_not": [
+          "2026-11-10"
+        ]
+      },
+      {
+        "tap": "Period started today",
+        "plan": [
+          "r1 = pinkdiary.log_period(start_date=\"2026-12-16\")",
+          "r2 = pinkdiary.get_cycle_status()"
+        ],
+        "expect": [
+          "생리 중",
+          "\"cycle_day\": 1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pinkdiary-5",
+    "app": "pinkdiary",
+    "request": "매일 밤 10시에 유산균 먹으라고 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = pinkdiary.add_medication(name=\"유산균\", time=\"22:00\", dose=\"1포\")",
+      "r2 = pinkdiary.list_medications()"
+    ],
+    "expect": [
+      "유산균",
+      "22:00"
+    ],
+    "followups": [
+      {
+        "tap": "Mark iron as taken",
+        "plan": [
+          "r1 = pinkdiary.log_medication(medication_id=\"pm1\")",
+          "r2 = pinkdiary.list_medications()"
+        ],
+        "expect": [
+          "\"taken\": true"
+        ]
+      },
+      {
+        "tap": "Delete",
+        "plan": [
+          "r1 = pinkdiary.delete_medication(medication_id=\"pm2\")",
+          "r2 = pinkdiary.list_medications()"
+        ],
+        "expect_not": [
+          "비타민 D"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pinkdiary-6",
+    "app": "pinkdiary",
+    "request": "생리 예정일 3일 전 아침 8시에 알림 줘",
+    "given": "",
+    "plan": [
+      "r1 = pinkdiary.list_reminders()",
+      "r2 = pinkdiary.set_reminder(kind=\"생리 예정일\", days_before=3, time=\"08:00\")",
+      "r3 = pinkdiary.list_reminders()"
+    ],
+    "expect": [
+      "\"days_before\": 3",
+      "08:00",
+      "2027-01-02"
+    ],
+    "followups": [
+      {
+        "tap": "Next 3 periods",
+        "plan": [
+          "r1 = pinkdiary.estimate_next_periods(count=3)"
+        ]
+      }
+    ]
+  }
+]

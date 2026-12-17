@@ -1,0 +1,135 @@
+[
+  {
+    "id": 31,
+    "app": "toss",
+    "request": "Send Jaeseung 15,000 won for dinner",
+    "given": "Logged in",
+    "plan": [
+      "r1 = toss.search_recipients(name=\"Jaeseung\")",
+      "r2 = toss.list_accounts()",
+      "r3 = toss.transfer_money(recipient_id=r1[0].id, amount=15000, from_account_id=r2[0].id, memo=\"dinner\")"
+    ],
+    "followups": [
+      {
+        "tap": "amount 20,000, account 하나 주거래통장, Send",
+        "plan": [
+          "r1 = toss.transfer_money(recipient_id=\"tr1\", amount=20000, from_account_id=\"ta2\", memo=\"dinner\")"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "app": "kakaopay",
+    "request": "Split 60,000 won with my 3 friends in the group chat",
+    "given": "Logged in; the group chat members are Jaeseung, Caitlin and Geonwoo, plus the user",
+    "plan": [
+      "r1 = kakaopay.calculate_split(total_amount=60000, friends=[\"Jaeseung\", \"Caitlin\", \"Geonwoo\"])",
+      "r2 = kakaopay.request_money(friends=r1.friends, amount_per_friend=r1.amount_per_friend)"
+    ],
+    "followups": [
+      {
+        "tap": "amount 45,000, uncheck Geonwoo",
+        "plan": [
+          "r1 = kakaopay.calculate_split(total_amount=45000, friends=[\"Jaeseung\", \"Caitlin\"])"
+        ]
+      },
+      {
+        "tap": "Request money",
+        "plan": [
+          "r1 = kakaopay.request_money(friends=[\"Jaeseung\", \"Caitlin\"], amount_per_friend=15000)"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "app": "apple_pay",
+    "request": "Pay for my 쿠팡 order with Apple Pay",
+    "given": "Cards are registered; a 쿠팡 order is waiting for payment",
+    "plan": [
+      "r1 = apple_pay.list_checkouts(merchant=\"쿠팡\")",
+      "r2 = apple_pay.list_cards()",
+      "r3 = apple_pay.pay_checkout(checkout_id=r1[0].id, card_id=r2[0].id)"
+    ],
+    "followups": [
+      {
+        "tap": "card 신한카드 Deep Dream, Pay",
+        "plan": [
+          "r1 = apple_pay.pay_checkout(checkout_id=\"ap-cp2\", card_id=\"ac2\")"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "app": "hana_bank",
+    "request": "How much did I spend this month?",
+    "given": "Logged in",
+    "plan": [
+      "r1 = hana_bank.get_spending_summary(month=\"2026-12\")",
+      "r2 = hana_bank.list_accounts()"
+    ],
+    "followups": [
+      {
+        "tap": "month 2026-11",
+        "plan": [
+          "r1 = hana_bank.get_spending_summary(month=\"2026-11\")",
+          "r2 = hana_bank.list_accounts()"
+        ]
+      },
+      {
+        "tap": "category 식비",
+        "plan": [
+          "r1 = hana_bank.list_transactions(month=\"2026-12\", category=\"식비\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "app": "kb_bank",
+    "request": "Exchange 300,000 won to US dollars for my trip",
+    "given": "Logged in; the amount is corrupted in the source table (\"e300,00\"), so 300,000 won is assumed",
+    "plan": [
+      "r1 = kb_bank.list_exchange_rates()",
+      "r2 = kb_bank.estimate_exchange(amount_krw=300000, currency=\"USD\")",
+      "r3 = kb_bank.exchange_money(amount_krw=300000, currency=\"USD\")"
+    ],
+    "followups": [
+      {
+        "tap": "amount 500,000, currency JPY",
+        "plan": [
+          "r1 = kb_bank.estimate_exchange(amount_krw=500000, currency=\"JPY\")"
+        ]
+      },
+      {
+        "tap": "Exchange",
+        "plan": [
+          "r1 = kb_bank.exchange_money(amount_krw=500000, currency=\"JPY\")"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "app": "tmoney",
+    "request": "How much is left on my transit card?",
+    "given": "Card is registered",
+    "plan": [
+      "r1 = tmoney.get_transit_card()"
+    ],
+    "followups": [
+      {
+        "tap": "20,000, Top up",
+        "plan": [
+          "r1 = tmoney.charge_transit_card(amount=20000)"
+        ]
+      }
+    ]
+  }
+]

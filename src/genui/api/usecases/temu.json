@@ -1,0 +1,186 @@
+[
+  {
+    "id": "temu-1",
+    "app": "temu",
+    "request": "What lightning deals are on right now under 15,000 won?",
+    "given": "Logged in",
+    "plan": [
+      "r1 = temu.list_lightning_deals(max_price=15000)"
+    ],
+    "expect": [
+      "Socks"
+    ],
+    "expect_not": [
+      "Earbuds"
+    ],
+    "followups": [
+      {
+        "tap": "View item",
+        "plan": [
+          "r1 = temu.get_product(product_id=\"tm18\")",
+          "r2 = temu.list_reviews(product_id=\"tm18\", sort=\"highest\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temu-2",
+    "app": "temu",
+    "request": "Add a blue water bottle to my cart and show the total",
+    "given": "Logged in",
+    "plan": [
+      "r1 = temu.search_products(query=\"water bottle\")",
+      "r2 = temu.get_product(product_id=\"tm14\")",
+      "r3 = temu.add_cart_item(product_id=\"tm14\", option=\"Blue\")",
+      "r4 = temu.get_cart()"
+    ],
+    "expect": [
+      "Blue",
+      "\"total\": 27200"
+    ],
+    "followups": [
+      {
+        "tap": "quantity 2",
+        "plan": [
+          "r2 = temu.update_cart_item(product_id=\"tm14\", quantity=2, option=\"Blue\")",
+          "r3 = temu.get_cart()"
+        ],
+        "expect": [
+          "\"total\": 38100"
+        ]
+      },
+      {
+        "tap": "remove sports bottle",
+        "plan": [
+          "r1 = temu.update_cart_item(product_id=\"tm15\", quantity=0)",
+          "r2 = temu.get_cart()"
+        ],
+        "expect": [
+          "\"total\": 7900"
+        ],
+        "expect_not": [
+          "Sports"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "temu-3",
+    "app": "temu",
+    "request": "Buy two packs of the socks in my cart and use a coupon",
+    "given": "Logged in; socks are in the cart",
+    "plan": [
+      "r1 = temu.list_coupons()",
+      "r2 = temu.update_cart_item(product_id=\"tm18\", quantity=2)",
+      "r3 = temu.get_cart(product_ids=[\"tm18\"], coupon_id=\"tc3\")",
+      "r4 = temu.order_cart(product_ids=[\"tm18\"], coupon_id=\"tc3\")",
+      "r5 = temu.get_order(order_id=r4.id)"
+    ],
+    "expect": [
+      "\"total_price\": 14800",
+      "2026-12-25"
+    ],
+    "expect_not": [
+      "Sports"
+    ],
+    "followups": [
+      {
+        "tap": "Back to cart",
+        "plan": [
+          "r1 = temu.order_cart(product_ids=[\"tm18\"])",
+          "r2 = temu.get_cart()"
+        ],
+        "expect": [
+          "Sports"
+        ],
+        "expect_not": [
+          "Socks"
+        ],
+        "after_writes": 1
+      }
+    ]
+  },
+  {
+    "id": "temu-4",
+    "app": "temu",
+    "request": "Where is my desk lamp package?",
+    "given": "Logged in",
+    "plan": [
+      "r1 = temu.list_orders(query=\"lamp\", status=\"shipping\")",
+      "r2 = temu.get_order(order_id=r1[0].order_id)"
+    ],
+    "expect": [
+      "customs",
+      "2026-12-20"
+    ]
+  },
+  {
+    "id": "temu-5",
+    "app": "temu",
+    "request": "Cancel the order that hasn't shipped yet",
+    "given": "Logged in",
+    "plan": [
+      "r1 = temu.list_orders(status=\"preparing\")",
+      "r2 = temu.cancel_order(order_id=r1[0].order_id)",
+      "r3 = temu.list_orders(status=\"canceled\")"
+    ],
+    "expect": [
+      "to2"
+    ]
+  },
+  {
+    "id": "temu-6",
+    "app": "temu",
+    "request": "The wired earbuds I got are broken, I want my money back",
+    "given": "Logged in; the earbuds arrived on December 1",
+    "plan": [
+      "r1 = temu.list_orders(query=\"earbuds\", status=\"delivered\")",
+      "r2 = temu.request_return(order_id=r1[0].order_id, product_id=\"tm10\", reason=\"damaged\")",
+      "r3 = temu.list_returns()"
+    ],
+    "expect": [
+      "\"refund_amount\": 4500",
+      "requested"
+    ],
+    "followups": [
+      {
+        "tap": "Write a review",
+        "plan": [
+          "r1 = temu.post_review(order_id=\"to3\", product_id=\"tm5\", rating=4, text=\"Soft and fits well\")",
+          "r2 = temu.list_reviews(product_id=\"tm5\")"
+        ],
+        "expect": [
+          "Soft and fits well"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temu-7",
+    "app": "temu",
+    "request": "Save the LED string lights for later",
+    "given": "Logged in",
+    "plan": [
+      "r1 = temu.search_products(query=\"string lights\")",
+      "r2 = temu.save_product(product_id=r1[0].product_id)",
+      "r3 = temu.list_wishlist()"
+    ],
+    "expect": [
+      "LED String"
+    ],
+    "followups": [
+      {
+        "tap": "Remove wallet case",
+        "plan": [
+          "r1 = temu.save_product(product_id=\"tm6\", saved=False)",
+          "r2 = temu.list_wishlist()"
+        ],
+        "expect_not": [
+          "Wallet"
+        ],
+        "after_writes": 0
+      }
+    ]
+  }
+]

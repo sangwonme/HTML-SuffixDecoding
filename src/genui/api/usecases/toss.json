@@ -1,0 +1,184 @@
+[
+  {
+    "id": "toss-1",
+    "app": "toss",
+    "request": "Caitlin한테 공연 티켓값 33,000원 보내고 통장 내역 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = toss.search_recipients(name=\"Caitlin\")",
+      "r2 = toss.transfer_money(recipient_id=r1[0].id, amount=33000, memo=\"공연 티켓\")",
+      "r3 = toss.list_transactions(account_id=\"ta1\", limit=5)"
+    ],
+    "expect": [
+      "공연 티켓",
+      "-33000",
+      "309500"
+    ],
+    "followups": [
+      {
+        "tap": "내 하나 통장으로 50,000원",
+        "plan": [
+          "r1 = toss.transfer_money(recipient_id=\"tr8\", amount=50000)",
+          "r2 = toss.list_accounts()"
+        ],
+        "expect": [
+          "292500",
+          "1334300"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "11월에 들어온 돈",
+        "plan": [
+          "r1 = toss.list_transactions(account_id=\"ta1\", month=\"2026-11\", direction=\"in\")"
+        ],
+        "expect": [
+          "통장 이자"
+        ],
+        "expect_not": [
+          "생일 선물"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toss-2",
+    "app": "toss",
+    "request": "지호한테 매주 금요일마다 10,000원씩 자동으로 보내줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = toss.search_recipients(name=\"Jiho\")",
+      "r2 = toss.create_scheduled_transfer(recipient_id=r1[0].id, amount=10000, date=\"2026-12-18\", repeat=\"weekly\", memo=\"모임비\")",
+      "r3 = toss.list_scheduled_transfers()"
+    ],
+    "expect": [
+      "Jiho",
+      "weekly",
+      "모임비"
+    ],
+    "followups": [
+      {
+        "tap": "엄마 용돈 150,000원으로 변경",
+        "plan": [
+          "r1 = toss.update_scheduled_transfer(scheduled_id=\"ts2\", amount=150000)",
+          "r2 = toss.list_scheduled_transfers()"
+        ],
+        "expect": [
+          "150000"
+        ]
+      },
+      {
+        "tap": "월세 자동 송금 취소",
+        "plan": [
+          "r1 = toss.cancel_scheduled_transfer(scheduled_id=\"ts1\")",
+          "r2 = toss.list_scheduled_transfers()"
+        ],
+        "expect_not": [
+          "월세"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toss-3",
+    "app": "toss",
+    "request": "집주인 새 계좌 추가하고 즐겨찾기 해줘. 신한은행 110-123-456789, 이름은 김하늘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = toss.add_recipient(name=\"김하늘\", bank=\"신한은행\", account_number=\"110-123-456789\")",
+      "r2 = toss.pin_recipient(recipient_id=r1.id)",
+      "r3 = toss.search_recipients(name=\"김하늘\")"
+    ],
+    "expect": [
+      "김하늘",
+      "1101-****-789",
+      "\"pinned\": true"
+    ],
+    "followups": [
+      {
+        "tap": "엄마 즐겨찾기 해제",
+        "plan": [
+          "r1 = toss.pin_recipient(recipient_id=\"tr5\", pinned=False)",
+          "r2 = toss.search_recipients(name=\"엄마\")"
+        ],
+        "expect": [
+          "\"pinned\": false"
+        ],
+        "after_writes": 1
+      }
+    ]
+  },
+  {
+    "id": "toss-4",
+    "app": "toss",
+    "request": "이번 달 카드값 얼마 나와?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = toss.list_cards()",
+      "r2 = toss.get_card_statement(card_id=r1[1].id, month=\"2026-12\")"
+    ],
+    "expect": [
+      "신한카드",
+      "2027-01-14"
+    ],
+    "followups": [
+      {
+        "tap": "지난달 명세서",
+        "plan": [
+          "r1 = toss.get_card_statement(card_id=\"tc2\", month=\"2026-11\")"
+        ],
+        "expect": [
+          "\"is_paid\": true"
+        ]
+      },
+      {
+        "tap": "전체 소비 분석",
+        "plan": [
+          "r1 = toss.get_spending_summary(month=\"2026-12\")"
+        ],
+        "expect": [
+          "쇼핑"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toss-5",
+    "app": "toss",
+    "request": "내 신용점수 올랐어?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = toss.get_credit_score()"
+    ],
+    "expect": [
+      "886"
+    ]
+  },
+  {
+    "id": "toss-6",
+    "app": "toss",
+    "request": "토스포인트 다 현금으로 바꿔줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = toss.get_points()",
+      "r2 = toss.transfer_points(points=r1.balance)",
+      "r3 = toss.get_points()"
+    ],
+    "expect": [
+      "\"balance\": 0"
+    ],
+    "followups": [
+      {
+        "tap": "500P만 하나 통장으로",
+        "plan": [
+          "r1 = toss.transfer_points(points=500, to_account_id=\"ta2\")",
+          "r2 = toss.list_accounts()"
+        ],
+        "expect": [
+          "1284800"
+        ],
+        "after_writes": 0
+      }
+    ]
+  }
+]

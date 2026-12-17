@@ -1,0 +1,160 @@
+[
+  {
+    "id": "calm-1",
+    "app": "calm",
+    "request": "Play the Daily Calm",
+    "given": "",
+    "plan": [
+      "r1 = calm.get_daily_calm()",
+      "r2 = calm.play_session(session_id=r1.id)",
+      "r3 = calm.get_now_playing()"
+    ],
+    "expect": [
+      "Daily Calm"
+    ],
+    "followups": [
+      {
+        "tap": "Pause",
+        "plan": [
+          "r2 = calm.pause_session()",
+          "r3 = calm.get_now_playing()"
+        ],
+        "expect": [
+          "\"is_paused\": true"
+        ]
+      },
+      {
+        "tap": "Resume",
+        "plan": [
+          "r2 = calm.pause_session()",
+          "r3 = calm.resume_session()",
+          "r4 = calm.get_now_playing()"
+        ],
+        "expect": [
+          "\"is_paused\": false"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calm-2",
+    "app": "calm",
+    "request": "Play some piano and stop it after 20 minutes",
+    "given": "",
+    "plan": [
+      "r1 = calm.search_sessions(query=\"piano\", category=\"music\")",
+      "r2 = calm.play_session(session_id=r1[0].id)",
+      "r3 = calm.set_sleep_timer(minutes=20)",
+      "r4 = calm.get_now_playing()"
+    ],
+    "expect": [
+      "Soft Piano",
+      "\"sleep_timer_minutes\": 20"
+    ]
+  },
+  {
+    "id": "calm-3",
+    "app": "calm",
+    "request": "I'm anxious about my exam, find something short and save it",
+    "given": "",
+    "plan": [
+      "r1 = calm.log_mood(mood=\"anxious\", note=\"Exam\")",
+      "r2 = calm.search_sessions(query=\"anxiety\", max_minutes=15)",
+      "r3 = calm.save_session(session_id=r2[0].id)",
+      "r4 = calm.list_favorites()"
+    ],
+    "expect": [
+      "Easing Anxiety"
+    ],
+    "followups": [
+      {
+        "tap": "Mood history",
+        "plan": [
+          "r2 = calm.list_mood_check_ins()"
+        ],
+        "expect": [
+          "Exam"
+        ]
+      },
+      {
+        "tap": "Remove a favorite",
+        "plan": [
+          "r1 = calm.save_session(session_id=\"cm2\", saved=False)",
+          "r2 = calm.list_favorites()"
+        ],
+        "expect_not": [
+          "Rain on the Cabin Roof"
+        ],
+        "after_writes": 1
+      }
+    ]
+  },
+  {
+    "id": "calm-4",
+    "app": "calm",
+    "request": "How many minutes did I meditate this week, and what did I play?",
+    "given": "",
+    "plan": [
+      "r1 = calm.get_stats(days=7)",
+      "r2 = calm.list_history()"
+    ],
+    "followups": [
+      {
+        "tap": "Only sleep stories",
+        "plan": [
+          "r1 = calm.list_history(category=\"sleep_story\")"
+        ]
+      },
+      {
+        "tap": "Play, then see stats",
+        "plan": [
+          "r1 = calm.play_session(session_id=\"cm7\")",
+          "r2 = calm.get_stats(days=7)"
+        ],
+        "expect": [
+          "\"streak_days\": 5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calm-5",
+    "app": "calm",
+    "request": "I want to start a program to sleep better",
+    "given": "",
+    "plan": [
+      "r1 = calm.list_programs()",
+      "r2 = calm.start_program(program_id=\"pg2\")",
+      "r3 = calm.get_program(program_id=\"pg2\")"
+    ],
+    "expect": [
+      "\"started\": true",
+      "Winding Down"
+    ],
+    "followups": [
+      {
+        "tap": "Play night 1",
+        "plan": [
+          "r2 = calm.play_session(session_id=\"pg2-1\")",
+          "r3 = calm.get_program(program_id=\"pg2\")"
+        ],
+        "expect": [
+          "\"days_completed\": 1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calm-6",
+    "app": "calm",
+    "request": "Remind me to wind down at 10:30 every night",
+    "given": "",
+    "plan": [
+      "r1 = calm.set_reminder(kind=\"bedtime\", time=\"22:30\")",
+      "r2 = calm.list_reminders()"
+    ],
+    "expect": [
+      "\"time\": \"22:30\", \"enabled\": true"
+    ]
+  }
+]

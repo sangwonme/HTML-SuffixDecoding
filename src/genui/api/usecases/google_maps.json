@@ -1,0 +1,128 @@
+[
+  {
+    "id": "google_maps-1",
+    "app": "google_maps",
+    "request": "Find a highly rated cafe near Gangnam Station that is open now",
+    "given": "",
+    "plan": [
+      "r1 = google_maps.search_places(query=\"cafe\", near=\"Gangnam Station\", sort=\"rating\", open_now=True)",
+      "r2 = google_maps.get_place(place_id=r1[0].id)",
+      "r3 = google_maps.list_reviews(place_id=r1[0].id, sort=\"highest\")"
+    ],
+    "followups": [
+      {
+        "tap": "Save to Want to go",
+        "plan": [
+          "r1 = google_maps.search_places(query=\"cafe\", near=\"Gangnam Station\", sort=\"rating\", open_now=True)",
+          "r2 = google_maps.save_place(place_id=r1[0].id, list_name=\"Want to go\", note=\"Good for studying\")",
+          "r3 = google_maps.list_saved_places(list_name=\"Want to go\")"
+        ],
+        "expect": [
+          "Good for studying"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_maps-2",
+    "app": "google_maps",
+    "request": "How busy is Gyeongbokgung on Saturday?",
+    "given": "",
+    "plan": [
+      "r1 = google_maps.search_places(query=\"Gyeongbokgung Palace\")",
+      "r2 = google_maps.get_popular_times(place_id=r1[0].id, day=\"Saturday\")"
+    ],
+    "expect": [
+      "Gyeongbokgung Palace",
+      "Saturday"
+    ]
+  },
+  {
+    "id": "google_maps-3",
+    "app": "google_maps",
+    "request": "What's the fastest way to get to COEX from here?",
+    "given": "current location is known",
+    "plan": [
+      "r1 = google_maps.get_current_location()",
+      "r2 = google_maps.compare_travel_modes(destination=\"COEX\")"
+    ]
+  },
+  {
+    "id": "google_maps-4",
+    "app": "google_maps",
+    "request": "Share my location with Jaeseung for 30 minutes",
+    "given": "",
+    "plan": [
+      "r1 = google_maps.share_location(contact=\"Jaeseung\", minutes=30)",
+      "r2 = google_maps.list_location_shares()"
+    ],
+    "expect": [
+      "Jaeseung",
+      "10:30"
+    ],
+    "followups": [
+      {
+        "tap": "Stop sharing with Jaeseung",
+        "plan": [
+          "r3 = google_maps.stop_location_share(share_id=\"share-1\")",
+          "r4 = google_maps.list_location_shares()"
+        ],
+        "expect": [
+          "Jiho"
+        ],
+        "expect_not": [
+          "Jaeseung"
+        ],
+        "setup": [
+          "r2 = google_maps.share_location(contact=\"Jiho\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_maps-5",
+    "app": "google_maps",
+    "request": "Where did I go on December 6? Write a 5-star review for the restaurant",
+    "given": "timeline is on",
+    "plan": [
+      "r1 = google_maps.list_timeline(date=\"2026-12-06\")",
+      "r2 = google_maps.search_places(query=r1[1].place)",
+      "r3 = google_maps.post_review(place_id=r2[0].id, rating=5, text=\"Fresh vegetables and a warm room.\")",
+      "r4 = google_maps.list_reviews(place_id=r2[0].id)"
+    ],
+    "expect": [
+      "Chorok Kitchen",
+      "Fresh vegetables"
+    ],
+    "followups": [
+      {
+        "tap": "Delete my review",
+        "plan": [
+          "r1 = google_maps.search_places(query=\"Chorok Kitchen\")",
+          "r3 = google_maps.delete_review(review_id=\"review-1\")",
+          "r4 = google_maps.list_reviews(place_id=r1[0].id)"
+        ],
+        "expect_not": [
+          "Fresh vegetables"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_maps-6",
+    "app": "google_maps",
+    "request": "Show my saved places and remove N Seoul Tower",
+    "given": "",
+    "plan": [
+      "r1 = google_maps.search_places(query=\"N Seoul Tower\")",
+      "r2 = google_maps.unsave_place(place_id=r1[0].id)",
+      "r3 = google_maps.list_saved_places()"
+    ],
+    "expect": [
+      "Chorok Kitchen"
+    ],
+    "expect_not": [
+      "N Seoul Tower"
+    ]
+  }
+]

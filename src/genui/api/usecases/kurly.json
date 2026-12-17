@@ -1,0 +1,130 @@
+[
+  {
+    "id": "kurly-1",
+    "app": "kurly",
+    "request": "김치찌개 재료 담아줘: 김치, 돼지고기, 두부",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kurly.search_products(query=\"김치\")",
+      "r2 = kurly.search_products(query=\"돼지고기\")",
+      "r3 = kurly.search_products(query=\"두부\")",
+      "r4 = kurly.add_cart_item(product_id=r1[0].product_id)",
+      "r5 = kurly.add_cart_item(product_id=r2[0].product_id)",
+      "r6 = kurly.add_cart_item(product_id=r3[0].product_id)",
+      "r7 = kurly.get_cart()"
+    ],
+    "expect": [
+      "포기김치",
+      "앞다리살",
+      "두부",
+      "\"delivery_fee\": 0",
+      "\"total\": 54900"
+    ]
+  },
+  {
+    "id": "kurly-2",
+    "app": "kurly",
+    "request": "자주 사는 거 보여주고 달걀 하나 더 담아줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kurly.list_frequent_products()",
+      "r2 = kurly.add_cart_item(product_id=\"kl3\")",
+      "r3 = kurly.get_cart()"
+    ],
+    "expect": [
+      "\"subtotal\": 38400",
+      "\"total\": 41400"
+    ],
+    "followups": [
+      {
+        "tap": "5,000원 이하만 검색",
+        "plan": [
+          "r1 = kurly.search_products(max_price=5000, sort=\"price_low\")"
+        ],
+        "expect": [
+          "두부"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kurly-3",
+    "app": "kurly",
+    "request": "딸기 맛있어? 원산지랑 후기 알려줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kurly.search_products(query=\"딸기\")",
+      "r2 = kurly.get_product(product_id=r1[0].product_id)",
+      "r3 = kurly.list_reviews(product_id=r1[0].product_id)"
+    ],
+    "followups": [
+      {
+        "tap": "만두 찜하기",
+        "plan": [
+          "r1 = kurly.save_product(product_id=\"kl24\")",
+          "r2 = kurly.list_wishlist()"
+        ],
+        "expect": [
+          "만두"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kurly-4",
+    "app": "kurly",
+    "request": "삼겹살 추가하고 쿠폰 써서 주문해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kurly.add_cart_item(product_id=\"kl8\")",
+      "r2 = kurly.get_cart()",
+      "r3 = kurly.list_coupons(order_amount=r2.subtotal)",
+      "r4 = kurly.order_cart(coupon_id=r3[0].coupon_id)",
+      "r5 = kurly.get_order(order_id=r4.id)"
+    ],
+    "expect": [
+      "\"total_price\": 44500",
+      "2026-12-17",
+      "07:00"
+    ],
+    "followups": [
+      {
+        "tap": "주문 취소",
+        "plan": [
+          "r2 = kurly.cancel_order(order_id=\"order-1\")",
+          "r3 = kurly.list_orders(status=\"canceled\")"
+        ],
+        "expect": [
+          "우유"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kurly-5",
+    "app": "kurly",
+    "request": "오늘 새벽에 온 딸기가 물렀어, 환불해줘",
+    "given": "12월 16일 새벽에 배송 완료",
+    "plan": [
+      "r1 = kurly.list_orders(query=\"딸기\", status=\"delivered\")",
+      "r2 = kurly.request_return(order_id=r1[0].order_id, product_id=\"kl20\", reason=\"spoiled\")",
+      "r3 = kurly.list_returns()"
+    ],
+    "expect": [
+      "딸기",
+      "\"refund_amount\": 12900"
+    ],
+    "followups": [
+      {
+        "tap": "두부 후기 쓰기",
+        "plan": [
+          "r1 = kurly.post_review(order_id=\"ko1\", product_id=\"kl6\", rating=5, text=\"부침으로 딱이에요\")",
+          "r2 = kurly.list_reviews(product_id=\"kl6\")"
+        ],
+        "expect": [
+          "부침으로"
+        ]
+      }
+    ]
+  }
+]

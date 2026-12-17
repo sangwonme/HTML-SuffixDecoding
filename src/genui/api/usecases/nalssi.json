@@ -1,0 +1,184 @@
+[
+  {
+    "id": "nalssi-1",
+    "app": "nalssi",
+    "request": "지금 밖에 많이 추워? 뭐 입고 나가야 해?",
+    "given": "대표 지역은 서울",
+    "plan": [
+      "r1 = nalssi.get_current_weather()",
+      "r2 = nalssi.list_living_indices()"
+    ],
+    "expect": [
+      "옷차림",
+      "패딩"
+    ],
+    "followups": [
+      {
+        "tap": "지역 강릉",
+        "plan": [
+          "r1 = nalssi.get_current_weather(location=\"강릉\")"
+        ],
+        "expect": [
+          "강릉"
+        ]
+      },
+      {
+        "tap": "토요일 생활지수",
+        "plan": [
+          "r1 = nalssi.list_living_indices(date=\"2026-12-19\")"
+        ],
+        "expect": [
+          "우산을 꼭 챙기세요"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nalssi-2",
+    "app": "nalssi",
+    "request": "지금 전국에 기상특보 내려진 곳 있어?",
+    "given": "",
+    "plan": [
+      "r1 = nalssi.list_weather_alerts()"
+    ],
+    "expect": [
+      "주의보"
+    ],
+    "followups": [
+      {
+        "tap": "속초만 보기",
+        "plan": [
+          "r1 = nalssi.list_weather_alerts(location=\"속초\")"
+        ],
+        "expect": [
+          "풍랑주의보"
+        ],
+        "expect_not": [
+          "군산"
+        ]
+      },
+      {
+        "tap": "레이더 영상",
+        "plan": [
+          "r1 = nalssi.get_weather_map(layer=\"radar\", time=\"10:00\")"
+        ],
+        "expect": [
+          "/img/"
+        ]
+      },
+      {
+        "tap": "위성 영상",
+        "plan": [
+          "r1 = nalssi.get_weather_map(layer=\"satellite\", time=\"08:00\")"
+        ],
+        "expect": [
+          "satellite"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nalssi-3",
+    "app": "nalssi",
+    "request": "여수도 관심 지역에 추가하고 한눈에 보여줘",
+    "given": "서울, 강남구, 부산이 저장됨",
+    "plan": [
+      "r1 = nalssi.search_locations(query=\"여수\")",
+      "r2 = nalssi.save_location(location=r1[0].id)",
+      "r3 = nalssi.list_saved_locations()"
+    ],
+    "expect": [
+      "여수"
+    ],
+    "followups": [
+      {
+        "tap": "부산 삭제",
+        "plan": [
+          "r1 = nalssi.save_location(location=\"busan\", saved=False)",
+          "r2 = nalssi.list_saved_locations()"
+        ],
+        "expect_not": [
+          "부산"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "부산을 대표 지역으로",
+        "plan": [
+          "r1 = nalssi.set_main_location(location=\"부산\")",
+          "r2 = nalssi.list_daily_forecast(days=3)"
+        ],
+        "expect": [
+          "부산"
+        ],
+        "expect_not": [
+          "서울"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nalssi-4",
+    "app": "nalssi",
+    "request": "비 오는 날에는 아침 6시 반에 알림 줘",
+    "given": "대표 지역은 서울",
+    "plan": [
+      "r1 = nalssi.create_notification(type=\"rain\", time=\"06:30\")",
+      "r2 = nalssi.list_notifications()"
+    ],
+    "expect": [
+      "06:30",
+      "rain"
+    ],
+    "followups": [
+      {
+        "tap": "평일만, 7시로 변경",
+        "plan": [
+          "r2 = nalssi.update_notification(notification_id=\"notification-1\", time=\"07:00\", repeat=\"weekdays\")",
+          "r3 = nalssi.list_notifications()"
+        ],
+        "expect": [
+          "weekdays"
+        ],
+        "expect_not": [
+          "06:30"
+        ]
+      },
+      {
+        "tap": "매일 날씨 알림 끄기",
+        "plan": [
+          "r1 = nalssi.update_notification(notification_id=\"nn1\", enabled=False)",
+          "r2 = nalssi.list_notifications()"
+        ],
+        "expect_not": [
+          "true"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "삭제",
+        "plan": [
+          "r2 = nalssi.delete_notification(notification_id=\"notification-1\")",
+          "r3 = nalssi.list_notifications()"
+        ],
+        "expect_not": [
+          "06:30"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nalssi-5",
+    "app": "nalssi",
+    "request": "강릉에서 일요일 해 뜨는 시간이랑 아침 날씨 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = nalssi.get_sun_moon_times(location=\"강릉\", date=\"2026-12-20\")",
+      "r2 = nalssi.list_hourly_forecast(location=\"강릉\", date=\"2026-12-20\", start_time=\"06:00\", end_time=\"10:00\")"
+    ],
+    "expect": [
+      "강릉",
+      "07:00"
+    ]
+  }
+]

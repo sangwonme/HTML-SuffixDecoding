@@ -1,0 +1,112 @@
+[
+  {
+    "id": "mcdonalds-1",
+    "app": "mcdonalds",
+    "request": "신촌점에서 빅맥 세트 쿠폰 써서 매장 픽업으로 주문해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = mcdonalds.search_stores(query=\"신촌\")",
+      "r2 = mcdonalds.list_coupons(category=\"burger\")",
+      "r3 = mcdonalds.add_cart_item(menu_item_id=\"mm1\", as_set=True)",
+      "r4 = mcdonalds.order_cart(store_id=r1[0].id, coupon_id=\"mc1\")",
+      "r5 = mcdonalds.list_orders(status=\"received\")"
+    ],
+    "expect": [
+      "빅맥 세트",
+      "\"total_price\": 5900"
+    ],
+    "followups": [
+      {
+        "tap": "후렌치 후라이 추가, 세트 2개",
+        "plan": [
+          "r2 = mcdonalds.add_cart_item(menu_item_id=\"mm7\")",
+          "r3 = mcdonalds.update_cart_item(cart_item_id=\"mm1-set\", quantity=2)",
+          "r4 = mcdonalds.get_cart()"
+        ],
+        "expect": [
+          "17800"
+        ],
+        "after_writes": 1
+      },
+      {
+        "tap": "주문 취소",
+        "plan": [
+          "r3 = mcdonalds.cancel_order(order_id=\"mcorder-1\")",
+          "r4 = mcdonalds.list_coupons()"
+        ],
+        "expect": [
+          "빅맥 세트"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcdonalds-2",
+    "app": "mcdonalds",
+    "request": "500칼로리 안 되는 버거 뭐 있어? 새우 버거 알레르기 정보도 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = mcdonalds.search_menu_items(category=\"burger\", max_kcal=499)",
+      "r2 = mcdonalds.search_menu_items(query=\"새우\")",
+      "r3 = mcdonalds.get_menu_item(menu_item_id=r2[0].id)"
+    ],
+    "expect": [
+      "allergens",
+      "새우"
+    ]
+  },
+  {
+    "id": "mcdonalds-3",
+    "app": "mcdonalds",
+    "request": "포인트로 공짜로 받을 수 있는 거 있어? 애플 파이로 바꿔줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = mcdonalds.get_points()",
+      "r2 = mcdonalds.list_rewards(available_only=True)",
+      "r3 = mcdonalds.exchange_points(reward_id=r2[0].id)",
+      "r4 = mcdonalds.list_coupons(category=\"dessert\")"
+    ],
+    "expect": [
+      "애플 파이",
+      "포인트 교환 쿠폰"
+    ],
+    "followups": [
+      {
+        "tap": "남은 포인트",
+        "plan": [
+          "r2 = mcdonalds.get_points()"
+        ],
+        "expect": [
+          "1200"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcdonalds-4",
+    "app": "mcdonalds",
+    "request": "가까운 맥드라이브 어디야? 지금 하는 행사도 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = mcdonalds.search_stores(service=\"맥드라이브\")",
+      "r2 = mcdonalds.list_promotions()"
+    ],
+    "expect_not": [
+      "새해"
+    ]
+  },
+  {
+    "id": "mcdonalds-5",
+    "app": "mcdonalds",
+    "request": "매장에서 아이스 커피 쿠폰 바로 쓸래",
+    "given": "매장에 있음",
+    "plan": [
+      "r1 = mcdonalds.list_coupons(category=\"drink\")",
+      "r2 = mcdonalds.use_coupon(coupon_id=r1[0].id)",
+      "r3 = mcdonalds.list_coupons()"
+    ],
+    "expect_not": [
+      "아이스 드립 커피"
+    ]
+  }
+]

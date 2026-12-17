@@ -248,3 +248,13 @@ GenerativeUI/
 - 순위 모델: `scripts/study_draft_learn.py`
 - 예시 1개 × 후보 6개 × pilot 50 실측 원본(300회): `runs/poc/E2B_L2_cands6_raw.jsonl`
 - 재채점 결과: `runs/retrieval/cands6_scored.jsonl`
+
+## KSEF 제출본 보강 (2026-12-16)
+- 진행 상황, 남은 수정, 다음 순서는 `KSEF_REVISION.md` §1, §8, §9에 있다.
+- 더미 API(1단계), 실행기와 확인 절차(2단계), 프론트엔드(3단계) 완료. 가짜 모델로만 연결했다. `KSEF_REVISION.md` §10, §11.
+- 다음은 Gemma와 suffix decoding 연결, 캐시 재구축(4단계, RTX 4070 PC와 푸시되지 않은 SD 코드 필요), 그다음 자동 평가와 사용자 테스트(5단계).
+- 4단계에서 SD 엔진 하나에 캐시 두 개(화면, API 계획)를 쓴다. API 계획은 함수 설명을 호출 형식으로 요청 트리에 넣는다. 빈칸 매칭은 보류. 근거: `KSEF_REVISION.md` §12.
+- Gemma 연결 코드와 계획 평가 스크립트 준비됨. 다음은 RTX 4070 PC에서 `KSEF_REVISION.md` §13 순서대로 실행.
+- 변경: 4단계를 PC 대신 이 맥에서 MLX로 한다. SD 엔진과 캐시 생성 스크립트 준비됨. 디스크와 메모리를 확보하면 10개로 시험하고 전체 캐시를 만든다(`KSEF_REVISION.md` §14).
+- 변경: 이 맥에서는 SD 없는 Gemma로 계획과 화면 품질만 본다(첫 실행 완료, `KSEF_REVISION.md` §15). 캐시 생성과 속도 측정은 RTX 4070 PC에서 한다. 그 전에 정할 것: 앱 이름이 없는 요청의 처리, 프롬프트 확정.
+- 완료: 타이핑 데모(`KSEF_REVISION.md` §16). 예시 5개를 실제 Gemma로 확인했다. 남은 일: Gemma가 만든 화면의 버튼을 눌러 이어지는지 확인.

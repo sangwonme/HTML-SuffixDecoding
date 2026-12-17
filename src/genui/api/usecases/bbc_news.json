@@ -1,0 +1,151 @@
+[
+  {
+    "id": "bbc_news-1",
+    "app": "bbc_news",
+    "request": "Follow education news and show me my feed",
+    "given": "signed in",
+    "plan": [
+      "r1 = bbc_news.list_topics()",
+      "r2 = bbc_news.follow_topic(topic_id=\"education\")",
+      "r3 = bbc_news.list_my_news()"
+    ],
+    "expect": [
+      "reading week"
+    ],
+    "followups": [
+      {
+        "tap": "Unfollow climate",
+        "plan": [
+          "r1 = bbc_news.follow_topic(topic_id=\"climate\", followed=False)",
+          "r2 = bbc_news.list_topics(followed_only=True)"
+        ],
+        "expect_not": [
+          "climate"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "bbc_news-2",
+    "app": "bbc_news",
+    "request": "Is there any live coverage right now?",
+    "given": "",
+    "plan": [
+      "r1 = bbc_news.list_live_pages(live_only=True)",
+      "r2 = bbc_news.get_live_page(live_page_id=r1[0].id)"
+    ],
+    "expect": [
+      "Quiz questions"
+    ],
+    "followups": [
+      {
+        "tap": "Watch or listen live",
+        "plan": [
+          "r1 = bbc_news.list_live_stations()"
+        ]
+      },
+      {
+        "tap": "Only radio",
+        "plan": [
+          "r1 = bbc_news.list_live_stations(kind=\"radio\")"
+        ],
+        "expect_not": [
+          "\"tv\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bbc_news-3",
+    "app": "bbc_news",
+    "request": "Show me science videos",
+    "given": "",
+    "plan": [
+      "r1 = bbc_news.list_videos(topic=\"Science\")"
+    ],
+    "expect": [
+      "seabirds"
+    ]
+  },
+  {
+    "id": "bbc_news-4",
+    "app": "bbc_news",
+    "request": "Find a technology podcast and subscribe me",
+    "given": "signed in",
+    "plan": [
+      "r1 = bbc_news.list_podcasts(query=\"technology\")",
+      "r2 = bbc_news.list_podcast_episodes(podcast_id=r1[0].id)",
+      "r3 = bbc_news.subscribe_podcast(podcast_id=r1[0].id)",
+      "r4 = bbc_news.list_podcasts(subscribed_only=True)"
+    ],
+    "expect": [
+      "Tomorrow's Tools"
+    ],
+    "followups": [
+      {
+        "tap": "New episodes",
+        "plan": [
+          "r1 = bbc_news.list_podcast_episodes()"
+        ],
+        "expect": [
+          "Daily Explainer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bbc_news-5",
+    "app": "bbc_news",
+    "request": "Save the article about icy paths and show me similar ones",
+    "given": "signed in",
+    "plan": [
+      "r1 = bbc_news.search_news(query=\"icy paths\")",
+      "r2 = bbc_news.save_article(article_id=r1[0].id)",
+      "r3 = bbc_news.list_related_articles(article_id=r1[0].id)"
+    ],
+    "followups": [
+      {
+        "tap": "Saved",
+        "plan": [
+          "r2 = bbc_news.list_saved_articles()"
+        ],
+        "expect": [
+          "icy paths"
+        ]
+      },
+      {
+        "tap": "Most read instead",
+        "plan": [
+          "r1 = bbc_news.search_news(sort=\"most_read\", limit=5)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bbc_news-6",
+    "app": "bbc_news",
+    "request": "Send me the climate newsletter and turn off breaking news alerts",
+    "given": "signed in",
+    "plan": [
+      "r1 = bbc_news.list_newsletters()",
+      "r2 = bbc_news.subscribe_newsletter(newsletter_id=\"nl3\")",
+      "r3 = bbc_news.update_notification_settings(breaking_news=False)",
+      "r4 = bbc_news.get_notification_settings()"
+    ],
+    "expect": [
+      "\"breaking_news\": false"
+    ],
+    "followups": [
+      {
+        "tap": "My newsletters",
+        "plan": [
+          "r2 = bbc_news.list_newsletters()"
+        ],
+        "expect": [
+          "\"Tuesdays\", \"is_subscribed\": true"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "newneek-1",
+    "app": "newneek",
+    "request": "오늘 아침 뉴스레터 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = newneek.get_newsletter()"
+    ],
+    "expect": [
+      "2026-12-16"
+    ],
+    "followups": [
+      {
+        "tap": "date 2026-12-13 (Sunday)",
+        "plan": [
+          "r1 = newneek.get_newsletter(date=\"2026-12-13\")"
+        ],
+        "expect": [
+          "2026-12-11"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "newneek-2",
+    "app": "newneek",
+    "request": "컵 보증금 이슈에 사람들 의견은 어때? 나도 댓글 달래",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = newneek.search_issues(query=\"보증금\")",
+      "r2 = newneek.list_comments(issue_id=r1[0].id)",
+      "r3 = newneek.post_comment(issue_id=r1[0].id, text=\"무인 회수기가 많아지면 좋겠어요\")",
+      "r4 = newneek.list_comments(issue_id=r1[0].id)"
+    ],
+    "expect": [
+      "무인 회수기가"
+    ],
+    "followups": [
+      {
+        "tap": "Delete my comment",
+        "plan": [
+          "r2 = newneek.delete_comment(comment_id=\"comment-1\")",
+          "r3 = newneek.list_comments(issue_id=\"nn4\")"
+        ],
+        "expect_not": [
+          "무인 회수기가"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "newneek-3",
+    "app": "newneek",
+    "request": "AI 글 표시 투표에서 꼭 해야 한다에 투표해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = newneek.search_issues(query=\"AI\")",
+      "r2 = newneek.get_poll(issue_id=r1[0].id)",
+      "r3 = newneek.post_vote(issue_id=r1[0].id, option=r2.options[0].name)",
+      "r4 = newneek.get_poll(issue_id=r1[0].id)"
+    ],
+    "expect": [
+      "\"my_vote\": \"꼭 해야 해요\""
+    ]
+  },
+  {
+    "id": "newneek-4",
+    "app": "newneek",
+    "request": "슈링크플레이션 글 좋아요 누르고 저장해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = newneek.search_issues(query=\"슈링크플레이션\")",
+      "r2 = newneek.like_issue(issue_id=r1[0].id)",
+      "r3 = newneek.save_issue(issue_id=r1[0].id)",
+      "r4 = newneek.get_issue(issue_id=r1[0].id)"
+    ],
+    "expect": [
+      "\"is_liked\": true",
+      "\"is_saved\": true"
+    ],
+    "followups": [
+      {
+        "tap": "Saved list",
+        "plan": [
+          "r2 = newneek.list_saved_issues()"
+        ],
+        "expect": [
+          "nn5",
+          "nn6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "newneek-5",
+    "app": "newneek",
+    "request": "건강 주제도 팔로우하고 내 관심 주제 글만 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = newneek.list_topics()",
+      "r2 = newneek.follow_topic(topic=\"건강\")",
+      "r3 = newneek.search_issues(followed_only=True)"
+    ],
+    "expect": [
+      "잠을 몰아서"
+    ],
+    "expect_not": [
+      "경제"
+    ]
+  },
+  {
+    "id": "newneek-6",
+    "app": "newneek",
+    "request": "나 최근에 뭐 읽었지? 그리고 뉴스레터는 아침 7시 푸시로 받고 싶어",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = newneek.list_reading_history()",
+      "r2 = newneek.update_newsletter_settings(push_on=True, push_at=\"07:00\")",
+      "r3 = newneek.get_newsletter_settings()"
+    ],
+    "expect": [
+      "07:00",
+      "\"push_on\": true"
+    ]
+  }
+]

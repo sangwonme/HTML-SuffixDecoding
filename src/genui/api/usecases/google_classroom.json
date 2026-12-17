@@ -1,0 +1,169 @@
+[
+  {
+    "id": "google_classroom-1",
+    "app": "google_classroom",
+    "request": "What's new in my classes today?",
+    "given": "",
+    "plan": [
+      "r1 = google_classroom.list_courses()",
+      "r2 = google_classroom.list_announcements(limit=5)"
+    ],
+    "expect": [
+      "grading rubric"
+    ],
+    "expect_not": [
+      "new wheels"
+    ],
+    "followups": [
+      {
+        "tap": "Open Science",
+        "plan": [
+          "r1 = google_classroom.get_course(course_id=\"c1\")",
+          "r2 = google_classroom.list_course_materials(course_id=\"c1\")"
+        ],
+        "expect": [
+          "Correlation and causation"
+        ]
+      },
+      {
+        "tap": "People in Science",
+        "plan": [
+          "r1 = google_classroom.list_people(course_id=\"c1\")"
+        ],
+        "expect": [
+          "Geonwoo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_classroom-2",
+    "app": "google_classroom",
+    "request": "Attach my slides to the science presentation and turn it in.",
+    "given": "The slides are in Google Drive",
+    "plan": [
+      "r1 = google_classroom.list_assignments(query=\"science presentation\")",
+      "r2 = google_classroom.add_attachment(assignment_id=r1[0].id, title=\"Sleep and memory slides\", url=\"https://example.com/drive/f2\")",
+      "r3 = google_classroom.complete_assignment(assignment_id=r1[0].id)",
+      "r4 = google_classroom.get_submission(assignment_id=r1[0].id)"
+    ],
+    "expect": [
+      "Sleep and memory slides",
+      "turned_in"
+    ],
+    "followups": [
+      {
+        "tap": "Unsubmit and remove the slides",
+        "plan": [
+          "r3 = google_classroom.cancel_submission(assignment_id=\"a1\")",
+          "r4 = google_classroom.remove_attachment(assignment_id=\"a1\", attachment_id=\"file-1\")",
+          "r5 = google_classroom.get_submission(assignment_id=\"a1\")"
+        ],
+        "expect": [
+          "\"assigned\""
+        ],
+        "expect_not": [
+          "slides"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_classroom-3",
+    "app": "google_classroom",
+    "request": "How did I do on my recent graded work?",
+    "given": "",
+    "plan": [
+      "r1 = google_classroom.list_grades()"
+    ],
+    "expect": [
+      "Functions quiz",
+      "90"
+    ],
+    "followups": [
+      {
+        "tap": "Only English",
+        "plan": [
+          "r1 = google_classroom.list_grades(course_id=\"c3\")"
+        ],
+        "expect_not": [
+          "Functions quiz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_classroom-4",
+    "app": "google_classroom",
+    "request": "Ask my science teacher privately if I can use 9 slides.",
+    "given": "",
+    "plan": [
+      "r1 = google_classroom.list_assignments(query=\"science presentation\")",
+      "r2 = google_classroom.post_comment(post_id=r1[0].id, text=\"May I use 9 slides?\", visibility=\"private\")",
+      "r3 = google_classroom.list_comments(post_id=r1[0].id)"
+    ],
+    "expect": [
+      "May I use 9 slides?"
+    ],
+    "followups": [
+      {
+        "tap": "Delete my comment",
+        "plan": [
+          "r2 = google_classroom.delete_comment(comment_id=\"comment-1\")",
+          "r3 = google_classroom.list_comments(post_id=\"a1\")"
+        ],
+        "expect_not": [
+          "May I use 9 slides?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_classroom-5",
+    "app": "google_classroom",
+    "request": "Join the robotics club class with code rbt5n1c.",
+    "given": "",
+    "plan": [
+      "r1 = google_classroom.join_course(class_code=\"rbt5n1c\")",
+      "r2 = google_classroom.list_courses()"
+    ],
+    "expect": [
+      "Robotics Club"
+    ],
+    "followups": [
+      {
+        "tap": "Leave the class",
+        "plan": [
+          "r2 = google_classroom.leave_course(course_id=\"c5\")",
+          "r3 = google_classroom.list_courses()"
+        ],
+        "expect_not": [
+          "Robotics Club"
+        ]
+      },
+      {
+        "tap": "Club assignments",
+        "plan": [
+          "r2 = google_classroom.list_assignments(course_id=\"c5\")"
+        ],
+        "expect": [
+          "Robot name poll"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_classroom-6",
+    "app": "google_classroom",
+    "request": "Do I have any missing work, and can I still turn it in?",
+    "given": "",
+    "plan": [
+      "r1 = google_classroom.list_assignments(status=\"missing\")",
+      "r2 = google_classroom.get_assignment(assignment_id=r1[0].id)",
+      "r3 = google_classroom.list_announcements(course_id=r1[0].course_id)"
+    ],
+    "expect": [
+      "partial credit"
+    ]
+  }
+]

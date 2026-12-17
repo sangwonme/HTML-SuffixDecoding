@@ -1,0 +1,183 @@
+[
+  {
+    "id": "multtae-1",
+    "app": "multtae",
+    "request": "이번 주에 을왕리에서 낚시하기 제일 좋은 날 언제야?",
+    "given": "",
+    "plan": [
+      "r1 = multtae.search_spots(query=\"을왕리\")",
+      "r2 = multtae.list_tide_calendar(spot_id=r1[0].id)",
+      "r3 = multtae.list_fishing_index(spot_id=r1[0].id)"
+    ],
+    "expect": [
+      "매우좋음"
+    ],
+    "followups": [
+      {
+        "tap": "일요일 바다 날씨",
+        "plan": [
+          "r1 = multtae.list_sea_weather(spot_id=\"mt1\", date=\"2026-12-20\")"
+        ],
+        "expect": [
+          "wave_height_m"
+        ]
+      },
+      {
+        "tap": "2주 물때표",
+        "plan": [
+          "r1 = multtae.list_tide_calendar(spot_id=\"mt1\", days=14)"
+        ],
+        "expect": [
+          "2026-12-29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multtae-2",
+    "app": "multtae",
+    "request": "을왕리에서 우럭 잡히는 곳이랑 요즘 조황 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = multtae.list_fishing_points(spot_id=\"mt1\", fish=\"우럭\")",
+      "r2 = multtae.list_catch_reports(spot_id=\"mt1\")"
+    ],
+    "expect": [
+      "을왕리"
+    ],
+    "followups": [
+      {
+        "tap": "망둥어 조황만",
+        "plan": [
+          "r1 = multtae.list_catch_reports(spot_id=\"mt1\", fish=\"망둥어\")"
+        ],
+        "expect": [
+          "망둥어"
+        ],
+        "expect_not": [
+          "광어"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multtae-3",
+    "app": "multtae",
+    "request": "오늘 을왕리에서 광어 2마리 잡은 거 기록해줘, 제일 큰 건 41cm",
+    "given": "",
+    "plan": [
+      "r1 = multtae.log_catch(spot_id=\"mt1\", fish=\"광어\", count=2, max_size_cm=41)",
+      "r2 = multtae.list_catch_logs()"
+    ],
+    "expect": [
+      "광어",
+      "41",
+      "2026-12-16"
+    ],
+    "followups": [
+      {
+        "tap": "기록 삭제",
+        "plan": [
+          "r2 = multtae.delete_catch_log(log_id=\"catch-1\")",
+          "r3 = multtae.list_catch_logs()"
+        ],
+        "expect": [
+          "우럭"
+        ],
+        "expect_not": [
+          "광어"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multtae-4",
+    "app": "multtae",
+    "request": "대부도 간조 2시간 전에 알람 울려줘",
+    "given": "",
+    "plan": [
+      "r1 = multtae.search_spots(query=\"대부도\")",
+      "r2 = multtae.create_tide_alarm(spot_id=r1[0].id, tide=\"간조\", minutes_before=120)",
+      "r3 = multtae.list_tide_alarms()"
+    ],
+    "expect": [
+      "대부도 방아머리",
+      "2026-12-16T14:31"
+    ],
+    "followups": [
+      {
+        "tap": "1시간 전으로",
+        "plan": [
+          "r2 = multtae.update_tide_alarm(alarm_id=\"alarm-1\", minutes_before=60)",
+          "r3 = multtae.list_tide_alarms()"
+        ],
+        "expect": [
+          "2026-12-16T15:31"
+        ],
+        "expect_not": [
+          "14:31"
+        ]
+      },
+      {
+        "tap": "삭제",
+        "plan": [
+          "r2 = multtae.delete_tide_alarm(alarm_id=\"alarm-1\")",
+          "r3 = multtae.list_tide_alarms()"
+        ],
+        "expect_not": [
+          "대부도"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multtae-5",
+    "app": "multtae",
+    "request": "속초 동명항 즐겨찾기에 넣어줘. 지금 파도 위험해?",
+    "given": "을왕리, 대부도가 즐겨찾기",
+    "plan": [
+      "r1 = multtae.search_spots(query=\"속초\")",
+      "r2 = multtae.save_spot(spot_id=r1[0].id)",
+      "r3 = multtae.list_marine_alerts(spot_id=r1[0].id)",
+      "r4 = multtae.list_saved_spots()"
+    ],
+    "expect": [
+      "속초 동명항"
+    ],
+    "followups": [
+      {
+        "tap": "대부도 삭제",
+        "plan": [
+          "r1 = multtae.save_spot(spot_id=\"mt2\", saved=False)",
+          "r2 = multtae.list_saved_spots()"
+        ],
+        "expect_not": [
+          "대부도"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "전국 풍랑특보",
+        "plan": [
+          "r1 = multtae.list_marine_alerts()"
+        ],
+        "expect": [
+          "풍랑주의보"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multtae-6",
+    "app": "multtae",
+    "request": "토요일 을왕리 일몰 시간이랑 달 모양 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = multtae.get_sun_moon_times(spot_id=\"mt1\", date=\"2026-12-19\")"
+    ],
+    "expect": [
+      "sunset",
+      "moon_phase"
+    ]
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "starbucks-1",
+    "app": "starbucks",
+    "request": "신촌점에서 따뜻한 라떼 그란데 개인 컵으로 주문해줘. Jiho가 준 쿠폰 쓸게",
+    "given": "스타벅스 카드 등록됨",
+    "plan": [
+      "r1 = starbucks.search_stores(query=\"신촌\")",
+      "r2 = starbucks.search_drinks(query=\"라떼\")",
+      "r3 = starbucks.list_coupons()",
+      "r4 = starbucks.order_drink(store_id=r1[0].id, drink_id=r2[0].id, temperature=\"hot\", size=\"grande\", personal_cup=True, coupon_id=r3[0].id)",
+      "r5 = starbucks.list_orders(status=\"preparing\")"
+    ],
+    "expect": [
+      "카페 라떼 Grande",
+      "개인 컵",
+      "\"total_price\": 200"
+    ],
+    "followups": [
+      {
+        "tap": "Pay without the coupon, one extra shot",
+        "plan": [
+          "r1 = starbucks.order_drink(store_id=\"sb1\", drink_id=\"d2\", temperature=\"hot\", size=\"grande\", extra_shots=1)",
+          "r2 = starbucks.get_card()"
+        ],
+        "expect": [
+          "25800"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Cancel order",
+        "plan": [
+          "r2 = starbucks.cancel_order(order_id=\"siren-1\")",
+          "r3 = starbucks.list_coupons()"
+        ],
+        "expect": [
+          "Jiho"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starbucks-2",
+    "app": "starbucks",
+    "request": "카드에 3만원 충전하고 잔액 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = starbucks.charge_card(amount=30000)",
+      "r2 = starbucks.get_card()"
+    ],
+    "expect": [
+      "62400"
+    ]
+  },
+  {
+    "id": "starbucks-3",
+    "app": "starbucks",
+    "request": "별 몇 개 있어? 무료 음료로 바꿔줘",
+    "given": "",
+    "plan": [
+      "r1 = starbucks.get_rewards()",
+      "r2 = starbucks.exchange_stars(reward=\"any_drink\")",
+      "r3 = starbucks.list_coupons()"
+    ],
+    "expect": [
+      "제조 음료 쿠폰"
+    ],
+    "followups": [
+      {
+        "tap": "See stars",
+        "plan": [
+          "r2 = starbucks.get_rewards()"
+        ],
+        "expect": [
+          "\"stars\": 2,"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starbucks-4",
+    "app": "starbucks",
+    "request": "근처 드라이브 스루 매장에서 햄 치즈 샌드위치 주문할래. 칼로리도 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = starbucks.search_stores(service=\"드라이브 스루\")",
+      "r2 = starbucks.get_store(store_id=r1[0].id)",
+      "r3 = starbucks.search_foods(query=\"샌드위치\")",
+      "r4 = starbucks.get_nutrition(item_id=r3[0].id)",
+      "r5 = starbucks.order_food(store_id=r1[0].id, food_id=r3[0].id)",
+      "r6 = starbucks.list_orders()"
+    ],
+    "expect": [
+      "햄 치즈 샌드위치",
+      "망원DT점"
+    ]
+  },
+  {
+    "id": "starbucks-5",
+    "app": "starbucks",
+    "request": "Caitlin한테 콜드 브루 선물해줘, 시험 힘내라고",
+    "given": "Caitlin은 친구",
+    "plan": [
+      "r1 = starbucks.search_drinks(query=\"콜드 브루\")",
+      "r2 = starbucks.send_gift(friend=\"Caitlin\", drink_id=r1[0].id, message=\"시험 힘내!\")",
+      "r3 = starbucks.list_gifts(direction=\"sent\")"
+    ],
+    "expect": [
+      "시험 힘내!"
+    ]
+  },
+  {
+    "id": "starbucks-6",
+    "app": "starbucks",
+    "request": "카페인 적은 디카페인 아이스 아메리카노 벤티를 나만의 메뉴로 저장해줘",
+    "given": "",
+    "plan": [
+      "r1 = starbucks.search_drinks(query=\"디카페인\")",
+      "r2 = starbucks.get_nutrition(item_id=r1[0].id, size=\"venti\")",
+      "r3 = starbucks.save_my_menu(drink_id=r1[0].id, temperature=\"iced\", size=\"venti\")",
+      "r4 = starbucks.list_my_menus()"
+    ],
+    "expect": [
+      "디카페인",
+      "venti"
+    ],
+    "followups": [
+      {
+        "tap": "아침 커피 삭제",
+        "plan": [
+          "r2 = starbucks.delete_my_menu(my_menu_id=\"sm1\")",
+          "r3 = starbucks.list_my_menus()"
+        ],
+        "expect": [
+          "디카페인"
+        ],
+        "expect_not": [
+          "아침 커피"
+        ]
+      }
+    ]
+  }
+]

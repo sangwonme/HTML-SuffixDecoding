@@ -1,0 +1,30 @@
+[
+  {"id": 47, "app": "planfit", "request": "What's my workout for today?", "given": "The user's goal is 근비대 (muscle growth)",
+   "plan": ["r1 = planfit.get_workout()"],
+   "followups": [
+     {"tap": "Check the first exercise", "plan": ["r1 = planfit.get_workout()", "r2 = planfit.complete_exercise(exercise_id=r1.exercises[0].id)"]},
+     {"tap": "Uncheck the first exercise", "plan": ["r1 = planfit.complete_exercise(exercise_id=\"2026-12-16_하체_1\", completed=False)"]}]},
+  {"id": 48, "app": "dreami", "request": "How well did I sleep last night?", "given": "Sleep is recorded every night",
+   "plan": ["r1 = dreami.get_sleep_record()"],
+   "followups": [
+     {"tap": "date 2026-12-14", "plan": ["r1 = dreami.get_sleep_record(date=\"2026-12-14\")"]},
+     {"tap": "Last 7 days", "plan": ["r1 = dreami.list_sleep_records(days=7)"]}]},
+  {"id": 49, "app": "calm", "request": "Play something to help me fall asleep", "given": "The user is logged in",
+   "plan": ["r1 = calm.search_sessions(category=\"sleep_story\")"],
+   "followups": [
+     {"tap": "Up to 20 minutes", "plan": ["r1 = calm.search_sessions(category=\"sleep_story\", max_minutes=20)"]},
+     {"tap": "Play", "plan": ["r1 = calm.play_session(session_id=\"cm1\")"]}]},
+  {"id": 50, "app": "myfitnesspal", "request": "a bowl of bibimbap for lunch", "given": "The daily goal is 1,900 kcal",
+   "plan": ["r1 = myfitnesspal.search_foods(query=\"bibimbap\")",
+            "r2 = myfitnesspal.get_diary()"],
+   "followups": [
+     {"tap": "1.5 servings", "plan": ["r1 = myfitnesspal.search_foods(query=\"bibimbap\", servings=1.5)", "r2 = myfitnesspal.get_diary()"]},
+     {"tap": "Log to lunch", "plan": ["r1 = myfitnesspal.log_food(food_id=\"mf1\", meal=\"lunch\", servings=1)"]},
+     {"tap": "Dinner, 1.5 servings, Log", "plan": ["r1 = myfitnesspal.log_food(food_id=\"mf1\", meal=\"dinner\", servings=1.5)"]}]},
+  {"id": 51, "app": "pinkdiary", "request": "When is my next period expected?", "given": "The last 6 periods are recorded",
+   "plan": ["r1 = pinkdiary.estimate_next_periods()"],
+   "followups": [
+     {"tap": "Last start date 2026-12-10", "plan": ["r1 = pinkdiary.estimate_next_periods(last_start_date=\"2026-12-10\")"]},
+     {"tap": "Save start date", "plan": ["r1 = pinkdiary.log_period(start_date=\"2026-12-10\")"]},
+     {"tap": "Past records", "plan": ["r1 = pinkdiary.list_periods(limit=6)"]}]}
+]

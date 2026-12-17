@@ -1,0 +1,133 @@
+[
+  {
+    "id": "kakao_t-1",
+    "app": "kakao_t",
+    "request": "강남역 가는 택시 부르고 언제 오는지 보여줘",
+    "given": "현재 위치에서 출발",
+    "plan": [
+      "r1 = kakao_t.estimate_taxis(destination=\"강남역\")",
+      "r2 = kakao_t.call_taxi(destination=\"강남역\", taxi_type=\"일반\", message=\"길 건너편에 있어요\")",
+      "r3 = kakao_t.get_ride()"
+    ],
+    "expect": [
+      "on_the_way",
+      "길 건너편"
+    ],
+    "followups": [
+      {
+        "tap": "Share with Caitlin",
+        "plan": [
+          "r2 = kakao_t.share_ride(ride_id=\"taxi-1\", contact=\"Caitlin\")",
+          "r3 = kakao_t.get_ride(ride_id=\"taxi-1\")"
+        ],
+        "expect": [
+          "Caitlin"
+        ]
+      },
+      {
+        "tap": "Cancel",
+        "plan": [
+          "r2 = kakao_t.cancel_ride(ride_id=\"taxi-1\")",
+          "r3 = kakao_t.list_rides(status=\"canceled\")"
+        ],
+        "expect": [
+          "강남역"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakao_t-2",
+    "app": "kakao_t",
+    "request": "토요일 오전 7시에 김포공항 가는 택시 예약해줘, 5명이야",
+    "given": "토요일은 2026-12-19",
+    "plan": [
+      "r1 = kakao_t.estimate_taxis(destination=\"김포공항\", people=5)",
+      "r2 = kakao_t.reserve_taxi(destination=\"김포공항\", date=\"2026-12-19\", time=\"07:00\", taxi_type=r1[0].taxi_type)",
+      "r3 = kakao_t.list_rides(status=\"reserved\")"
+    ],
+    "expect": [
+      "김포공항",
+      "벤티"
+    ]
+  },
+  {
+    "id": "kakao_t-3",
+    "app": "kakao_t",
+    "request": "이번 달 택시비 얼마나 썼어?",
+    "given": "이용 기록이 있음",
+    "plan": [
+      "r1 = kakao_t.get_ride_statistics(month=\"2026-12\")",
+      "r2 = kakao_t.list_rides(month=\"2026-12\")"
+    ],
+    "expect_not": [
+      "2026-11"
+    ]
+  },
+  {
+    "id": "kakao_t-4",
+    "app": "kakao_t",
+    "request": "지난주 토요일에 탄 택시에 우산 두고 내렸어",
+    "given": "2026-12-12에 이용함",
+    "plan": [
+      "r1 = kakao_t.list_rides(status=\"completed\")",
+      "r2 = kakao_t.report_lost_item(ride_id=r1[0].id, item=\"검은색 우산\")",
+      "r3 = kakao_t.get_ride(ride_id=r1[0].id)"
+    ],
+    "expect": [
+      "검은색 우산"
+    ],
+    "followups": [
+      {
+        "tap": "Rate the 12월 5일 ride 5 stars",
+        "plan": [
+          "r1 = kakao_t.rate_ride(ride_id=\"kr2\", rating=5)",
+          "r2 = kakao_t.get_ride(ride_id=\"kr2\")"
+        ],
+        "expect": [
+          "\"my_rating\": 5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakao_t-5",
+    "app": "kakao_t",
+    "request": "학원 주소를 목동역으로 저장해줘",
+    "given": "",
+    "plan": [
+      "r1 = kakao_t.save_place(label=\"학원\", address=\"목동역\")",
+      "r2 = kakao_t.list_saved_places()"
+    ],
+    "expect": [
+      "학원"
+    ],
+    "followups": [
+      {
+        "tap": "Delete 학교",
+        "plan": [
+          "r1 = kakao_t.remove_place(place_id=\"ks2\")",
+          "r2 = kakao_t.list_saved_places()"
+        ],
+        "expect_not": [
+          "학교"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakao_t-6",
+    "app": "kakao_t",
+    "request": "택시 결제 신한카드로 바꾸고 학교 가는 택시 불러줘",
+    "given": "",
+    "plan": [
+      "r1 = kakao_t.list_payment_methods()",
+      "r2 = kakao_t.set_payment_method(payment_id=r1[1].id)",
+      "r3 = kakao_t.call_taxi(destination=\"학교\")",
+      "r4 = kakao_t.get_ride()"
+    ],
+    "expect": [
+      "신한카드"
+    ]
+  }
+]

@@ -1,0 +1,175 @@
+[
+  {
+    "id": "musinsa-1",
+    "app": "musinsa",
+    "request": "요즘 인기 있는 코트 사이즈표랑 후기 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = musinsa.search_products(query=\"코트\", sort=\"popular\")",
+      "r2 = musinsa.get_size_guide(product_id=r1[0].product_id)",
+      "r3 = musinsa.list_reviews(product_id=r1[0].product_id)"
+    ],
+    "followups": [
+      {
+        "tap": "M 사이즈 후기만",
+        "plan": [
+          "r1 = musinsa.list_reviews(product_id=\"ms19\", size=\"M\")"
+        ],
+        "expect": [
+          "\"size\": \"M\""
+        ],
+        "expect_not": [
+          "\"size\": \"L\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "musinsa-2",
+    "app": "musinsa",
+    "request": "와이드 데님 팬츠 내 사이즈로 장바구니에 담아줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = musinsa.get_saved_sizes()",
+      "r2 = musinsa.search_products(query=\"데님 팬츠\", size=r1.bottom)",
+      "r3 = musinsa.add_cart_item(product_id=r2[0].product_id, size=r1.bottom)",
+      "r4 = musinsa.get_cart()"
+    ],
+    "expect": [
+      "와이드 데님",
+      "\"option\": \"L\"",
+      "\"total\": 72300"
+    ],
+    "followups": [
+      {
+        "tap": "티셔츠 2장",
+        "plan": [
+          "r1 = musinsa.update_cart_item(product_id=\"ms17\", quantity=2)",
+          "r2 = musinsa.get_cart()"
+        ],
+        "expect": [
+          "\"total\": 48000"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "티셔츠 삭제",
+        "plan": [
+          "r2 = musinsa.update_cart_item(product_id=\"ms17\", quantity=0)",
+          "r3 = musinsa.get_cart()"
+        ],
+        "expect_not": [
+          "스트라이프"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "musinsa-3",
+    "app": "musinsa",
+    "request": "장바구니에 코트 추가하고 제일 할인 많이 되는 쿠폰으로 주문해줘",
+    "given": "오버핏 울 코트를 보고 있음",
+    "plan": [
+      "r1 = musinsa.add_cart_item(product_id=\"ms19\", size=\"M\")",
+      "r2 = musinsa.get_cart()",
+      "r3 = musinsa.list_coupons(order_amount=r2.subtotal)",
+      "r4 = musinsa.order_cart(coupon_id=\"mc2\")",
+      "r5 = musinsa.get_order(order_id=r4.id)"
+    ],
+    "expect": [
+      "\"coupon_discount\": 17130",
+      "\"total_price\": 125670"
+    ],
+    "followups": [
+      {
+        "tap": "주문 취소",
+        "plan": [
+          "r2 = musinsa.cancel_order(order_id=\"order-1\")",
+          "r3 = musinsa.list_orders(status=\"canceled\")"
+        ],
+        "expect": [
+          "스트라이프"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "musinsa-4",
+    "app": "musinsa",
+    "request": "지난주에 산 니트 한 사이즈 크게 교환하고 싶어",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = musinsa.list_orders(query=\"니트\", status=\"delivered\")",
+      "r2 = musinsa.get_order(order_id=r1[0].order_id)",
+      "r3 = musinsa.request_return(order_id=r1[0].order_id, product_id=r2.items[0].product_id, reason=\"size\", resolution=\"exchange\", new_size=\"L\")",
+      "r4 = musinsa.list_returns()"
+    ],
+    "expect": [
+      "라운드 니트",
+      "\"new_option\": \"L\"",
+      "requested"
+    ],
+    "followups": [
+      {
+        "tap": "환불로 변경해서 신청",
+        "plan": [
+          "r1 = musinsa.request_return(order_id=\"mo2\", product_id=\"ms10\", reason=\"size\")",
+          "r2 = musinsa.list_returns()"
+        ],
+        "expect": [
+          "\"refund_amount\": 44000"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "후기 쓰기",
+        "plan": [
+          "r1 = musinsa.post_review(order_id=\"mo2\", product_id=\"ms10\", rating=4, text=\"따뜻한데 조금 작아요\")",
+          "r2 = musinsa.list_reviews(product_id=\"ms10\", size=\"M\")"
+        ],
+        "expect": [
+          "따뜻한데"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "musinsa-5",
+    "app": "musinsa",
+    "request": "저장된 상의 사이즈 L로 바꿔줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = musinsa.update_saved_sizes(top=\"L\")",
+      "r2 = musinsa.get_saved_sizes()"
+    ],
+    "expect": [
+      "\"top\": \"L\"",
+      "\"bottom\": \"L\""
+    ]
+  },
+  {
+    "id": "musinsa-6",
+    "app": "musinsa",
+    "request": "좋아요한 옷 중에 할인하는 거 보여줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = musinsa.list_wishlist()"
+    ],
+    "expect": [
+      "숏패딩",
+      "울 코트"
+    ],
+    "followups": [
+      {
+        "tap": "케이블 니트 좋아요",
+        "plan": [
+          "r1 = musinsa.save_product(product_id=\"ms11\")",
+          "r2 = musinsa.list_wishlist()"
+        ],
+        "expect": [
+          "케이블"
+        ]
+      }
+    ]
+  }
+]

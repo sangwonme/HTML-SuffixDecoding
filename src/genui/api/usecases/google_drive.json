@@ -1,0 +1,180 @@
+[
+  {
+    "id": "google_drive-1",
+    "app": "google_drive",
+    "request": "What did Professor Han comment on my essay?",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_drive.search_files(query=\"essay final\")",
+      "r2 = google_drive.list_comments(file_id=r1[0].id)"
+    ],
+    "expect": [
+      "section 2",
+      "introduction"
+    ],
+    "followups": [
+      {
+        "tap": "Reply and resolve the first one",
+        "plan": [
+          "r1 = google_drive.reply_comment(comment_id=\"c1\", text=\"I added a source.\", resolve=True)",
+          "r2 = google_drive.list_comments(file_id=\"f1\")"
+        ],
+        "expect_not": [
+          "add one more source"
+        ]
+      },
+      {
+        "tap": "Add my comment",
+        "plan": [
+          "r1 = google_drive.add_comment(file_id=\"f1\", text=\"Check the last paragraph\")",
+          "r2 = google_drive.list_comments(file_id=\"f1\")"
+        ],
+        "expect": [
+          "Check the last paragraph"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_drive-2",
+    "app": "google_drive",
+    "request": "Go back to the December 13 version of my essay",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_drive.list_versions(file_id=\"f1\")",
+      "r2 = google_drive.use_version(file_id=\"f1\", version_id=r1[1].id)",
+      "r3 = google_drive.get_file(file_id=\"f1\")"
+    ],
+    "expect": [
+      "2026-12-16"
+    ],
+    "expect_not": [
+      "ten-minute walk"
+    ],
+    "followups": [
+      {
+        "tap": "Replace the text",
+        "plan": [
+          "r1 = google_drive.update_file(file_id=\"f1\", text=\"City parks help everyone.\")",
+          "r2 = google_drive.list_versions(file_id=\"f1\")"
+        ],
+        "expect": [
+          "City parks help everyone.",
+          "f1-v4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_drive-3",
+    "app": "google_drive",
+    "request": "Create a folder for the winter trip and move the budget file there",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_drive.create_folder(name=\"Winter trip\", parent=\"Personal\")",
+      "r2 = google_drive.search_files(query=\"winter trip budget\")",
+      "r3 = google_drive.move_file(file_id=r2[0].id, folder=r1.id)",
+      "r4 = google_drive.search_files(folder=r1.id)"
+    ],
+    "expect": [
+      "Winter trip budget"
+    ],
+    "followups": [
+      {
+        "tap": "New packing list in that folder",
+        "plan": [
+          "r1 = google_drive.create_file(name=\"Packing list\", file_type=\"document\", folder=\"Personal\", text=\"Coat, gloves, charger\")",
+          "r2 = google_drive.get_file(file_id=r1.id)"
+        ],
+        "expect": [
+          "gloves"
+        ]
+      },
+      {
+        "tap": "All folders",
+        "plan": [
+          "r1 = google_drive.list_folders()"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_drive-4",
+    "app": "google_drive",
+    "request": "Who can open my sleep data file? Let anyone with the link view it.",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_drive.search_files(query=\"sleep data\")",
+      "r2 = google_drive.set_link_access(file_id=\"f3\", access=\"viewer\")",
+      "r3 = google_drive.get_file(file_id=\"f3\")"
+    ],
+    "expect": [
+      "\"link_access\": \"viewer\"",
+      "Caitlin"
+    ],
+    "followups": [
+      {
+        "tap": "Remove Caitlin",
+        "plan": [
+          "r1 = google_drive.remove_file_access(file_id=\"f3\", person=\"Caitlin\")",
+          "r2 = google_drive.get_file(file_id=\"f3\")"
+        ],
+        "expect_not": [
+          "Caitlin"
+        ]
+      },
+      {
+        "tap": "Make Caitlin a viewer",
+        "plan": [
+          "r1 = google_drive.share_file(file_id=\"f3\", person=\"Caitlin\", role=\"viewer\")",
+          "r2 = google_drive.get_file(file_id=\"f3\")"
+        ],
+        "expect_not": [
+          "editor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_drive-5",
+    "app": "google_drive",
+    "request": "How much storage do I have left? Delete the old essay outline.",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_drive.search_files(query=\"essay outline\")",
+      "r2 = google_drive.delete_file(file_id=\"f4\")",
+      "r3 = google_drive.get_storage()"
+    ],
+    "expect": [
+      "\"trash_count\": 1"
+    ],
+    "followups": [
+      {
+        "tap": "Restore it",
+        "plan": [
+          "r2 = google_drive.search_files(in_trash=True)",
+          "r3 = google_drive.restore_file(file_id=r2[0].id)",
+          "r4 = google_drive.search_files(query=\"outline\")"
+        ],
+        "expect": [
+          "Essay outline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_drive-6",
+    "app": "google_drive",
+    "request": "Make a copy of the science presentation that only I can see",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_drive.search_files(query=\"science presentation\", file_type=\"presentation\")",
+      "r2 = google_drive.create_file_copy(file_id=r1[0].id, name=\"Science Presentation (my practice copy)\")",
+      "r3 = google_drive.get_file(file_id=r2.id)"
+    ],
+    "expect": [
+      "my practice copy",
+      "\"shared_with\": []"
+    ]
+  }
+]

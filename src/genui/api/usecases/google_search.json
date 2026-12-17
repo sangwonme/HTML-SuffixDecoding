@@ -1,0 +1,159 @@
+[
+  {
+    "id": "google_search-1",
+    "app": "google_search",
+    "request": "Find cheap nonstop flights to Osaka on January 9 and a hotel for one night",
+    "given": "internet connection",
+    "plan": [
+      "r1 = google_search.search_flights(destination=\"Osaka\", date=\"2027-01-09\", nonstop_only=True)",
+      "r2 = google_search.search_hotels(city=\"Osaka\", check_in=\"2027-01-09\", check_out=\"2027-01-10\", max_price_per_night=150000, sort=\"price\")"
+    ]
+  },
+  {
+    "id": "google_search-2",
+    "app": "google_search",
+    "request": "What does 'ubiquitous' mean?",
+    "given": "internet connection",
+    "plan": [
+      "r1 = google_search.get_definition(word=\"ubiquitous\")"
+    ],
+    "expect": [
+      "어디에나 있는"
+    ]
+  },
+  {
+    "id": "google_search-3",
+    "app": "google_search",
+    "request": "Show me pictures and short videos of origami cranes",
+    "given": "internet connection",
+    "plan": [
+      "r1 = google_search.search_images(query=\"origami crane\")",
+      "r2 = google_search.search_videos(query=\"origami crane\", max_minutes=10)"
+    ],
+    "followups": [
+      {
+        "tap": "Only square pictures",
+        "plan": [
+          "r1 = google_search.search_images(query=\"origami crane\", orientation=\"square\")"
+        ],
+        "expect_not": [
+          "1350"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_search-4",
+    "app": "google_search",
+    "request": "What's in the science news this week?",
+    "given": "internet connection",
+    "plan": [
+      "r1 = google_search.search_news(topic=\"Science\", date_from=\"2026-12-09\")"
+    ],
+    "expect": [
+      "sleep and learning"
+    ],
+    "followups": [
+      {
+        "tap": "Trending searches",
+        "plan": [
+          "r1 = google_search.list_trending_searches()"
+        ]
+      },
+      {
+        "tap": "Email me new sleep study results every day",
+        "plan": [
+          "r1 = google_search.create_alert(query=\"sleep study\", frequency=\"daily\")",
+          "r2 = google_search.list_alerts()"
+        ],
+        "expect": [
+          "sleep study",
+          "daily"
+        ]
+      },
+      {
+        "tap": "Stop the old alert",
+        "plan": [
+          "r1 = google_search.list_alerts()",
+          "r3 = google_search.delete_alert(alert_id=r1[0].id)",
+          "r4 = google_search.list_alerts()"
+        ],
+        "expect_not": [
+          "sleep research teenagers"
+        ],
+        "setup": [
+          "r2 = google_search.create_alert(query=\"sleep study\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_search-5",
+    "app": "google_search",
+    "request": "Compare prices of wireless earbuds under 200,000 won",
+    "given": "internet connection",
+    "plan": [
+      "r1 = google_search.search_products(query=\"wireless earbuds\", max_price=200000, sort=\"price\")"
+    ],
+    "followups": [
+      {
+        "tap": "Suggestions for earbuds",
+        "plan": [
+          "r1 = google_search.list_suggestions(query=\"wireless earbuds\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_search-6",
+    "app": "google_search",
+    "request": "Save that guide about bar charts to my science collection",
+    "given": "a search for bar charts is on screen",
+    "plan": [
+      "r1 = google_search.search_web(query=\"how to choose a bar chart\")",
+      "r2 = google_search.save_page(title=r1[0].title, url=r1[0].url, collection=\"Science presentation\")",
+      "r3 = google_search.list_saved_pages(collection=\"Science presentation\")"
+    ],
+    "expect": [
+      "bar chart",
+      "How sleep helps learning"
+    ],
+    "followups": [
+      {
+        "tap": "Remove the Gangneung page",
+        "plan": [
+          "r1 = google_search.unsave_page(saved_id=\"sv3\")",
+          "r2 = google_search.list_saved_pages()"
+        ],
+        "expect_not": [
+          "Gangneung"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_search-7",
+    "app": "google_search",
+    "request": "What did I search for yesterday? Delete the basketball shoes search.",
+    "given": "signed in",
+    "plan": [
+      "r1 = google_search.list_search_history(date_from=\"2026-12-15\")",
+      "r2 = google_search.delete_search_history(history_id=\"h4\")",
+      "r3 = google_search.list_search_history()"
+    ],
+    "expect_not": [
+      "basketball shoes"
+    ],
+    "followups": [
+      {
+        "tap": "How is Samsung's stock?",
+        "plan": [
+          "r1 = google_search.get_stock_quote(symbol=\"삼성전자\")"
+        ],
+        "expect": [
+          "005930"
+        ]
+      }
+    ]
+  }
+]

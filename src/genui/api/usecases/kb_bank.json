@@ -1,0 +1,168 @@
+[
+  {
+    "id": "kb_bank-1",
+    "app": "kb_bank",
+    "request": "200달러 사려면 얼마 필요해? 지금 환율 괜찮아?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kb_bank.estimate_exchange(currency=\"USD\", foreign_amount=200.0)",
+      "r2 = kb_bank.get_exchange_rate_history(currency=\"USD\", period=\"1m\")"
+    ],
+    "expect": [
+      "1392.5",
+      "lowest"
+    ],
+    "followups": [
+      {
+        "tap": "환전하고 외화지갑 보기",
+        "plan": [
+          "r1 = kb_bank.estimate_exchange(currency=\"USD\", foreign_amount=200.0)",
+          "r2 = kb_bank.exchange_money(amount_krw=r1.amount_krw, currency=\"USD\")",
+          "r3 = kb_bank.list_wallet_balances()"
+        ],
+        "expect": [
+          "320.0"
+        ]
+      },
+      {
+        "tap": "환전 후 통장 내역",
+        "plan": [
+          "r1 = kb_bank.exchange_money(amount_krw=300000, currency=\"USD\")",
+          "r2 = kb_bank.list_transactions(limit=3)"
+        ],
+        "expect": [
+          "562000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb_bank-2",
+    "app": "kb_bank",
+    "request": "내일 인천공항에서 엔화 만 엔 찾을 수 있게 예약해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kb_bank.list_branches(query=\"인천공항\")",
+      "r2 = kb_bank.list_wallet_balances()",
+      "r3 = kb_bank.reserve_pickup(branch_id=r1[0].id, currency=\"JPY\", amount=10000.0, date=\"2026-12-17\")",
+      "r4 = kb_bank.list_pickups(status=\"reserved\")"
+    ],
+    "expect": [
+      "인천공항",
+      "2026-12-17"
+    ],
+    "followups": [
+      {
+        "tap": "예약 취소",
+        "plan": [
+          "r2 = kb_bank.cancel_pickup(pickup_id=\"pickup-1\")",
+          "r3 = kb_bank.list_wallet_balances()"
+        ],
+        "expect": [
+          "15000.0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb_bank-3",
+    "app": "kb_bank",
+    "request": "유로 1,600원 밑으로 내려가면 알려줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kb_bank.create_rate_alert(currency=\"EUR\", target_rate=1600.0, condition=\"below\")",
+      "r2 = kb_bank.list_rate_alerts()"
+    ],
+    "expect": [
+      "EUR",
+      "1600.0"
+    ],
+    "followups": [
+      {
+        "tap": "엔화 알림 삭제",
+        "plan": [
+          "r2 = kb_bank.delete_rate_alert(alert_id=\"ra1\")",
+          "r3 = kb_bank.list_rate_alerts()"
+        ],
+        "expect": [
+          "EUR"
+        ],
+        "expect_not": [
+          "JPY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb_bank-4",
+    "app": "kb_bank",
+    "request": "대출 얼마 남았어? 50만원 먼저 갚을게",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kb_bank.list_loans()",
+      "r2 = kb_bank.pay_loan(loan_id=r1[0].id, amount=500000)",
+      "r3 = kb_bank.list_loans()"
+    ],
+    "expect": [
+      "KB 신용대출"
+    ],
+    "followups": [
+      {
+        "tap": "1,000만원을 연 4.5%로 24개월 빌리면",
+        "plan": [
+          "r1 = kb_bank.calculate_loan(principal=10000000, annual_rate=4.5, months=24)"
+        ],
+        "expect": [
+          "436478"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb_bank-5",
+    "app": "kb_bank",
+    "request": "생활비통장에서 건우한테 2만원 보내줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kb_bank.list_accounts()",
+      "r2 = kb_bank.list_recipients(name=\"Geonwoo\")",
+      "r3 = kb_bank.transfer_money(recipient_id=r2[0].id, amount=20000, memo=\"저녁값\")",
+      "r4 = kb_bank.list_transactions(query=\"Geonwoo\")"
+    ],
+    "expect": [
+      "저녁값",
+      "842000"
+    ],
+    "followups": [
+      {
+        "tap": "11월 카드 사용",
+        "plan": [
+          "r1 = kb_bank.list_transactions(month=\"2026-11\", query=\"카드\")"
+        ],
+        "expect": [
+          "2026-11"
+        ],
+        "expect_not": [
+          "2026-12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb_bank-6",
+    "app": "kb_bank",
+    "request": "여행 갔다 와서 남은 120달러 원화로 바꿔줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kb_bank.list_wallet_balances()",
+      "r2 = kb_bank.exchange_to_won(currency=\"USD\", foreign_amount=r1[0].amount)",
+      "r3 = kb_bank.list_wallet_balances()"
+    ],
+    "expect": [
+      "JPY"
+    ],
+    "expect_not": [
+      "USD"
+    ]
+  }
+]

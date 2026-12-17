@@ -1,0 +1,32 @@
+[
+  {"id": 5, "app": "kbs_news", "request": "Any breaking news right now?", "given": "breaking news exists",
+   "plan": ["r1 = kbs_news.search_news(breaking_only=True)"],
+   "followups": [
+     {"tap": "Watch (the button opens watch_url; this reads the story)", "plan": ["r1 = kbs_news.get_news(news_id=\"kb1\")"]}]},
+  {"id": 6, "app": "bbc_news", "request": "What's happening in world news today?", "given": "world news",
+   "plan": ["r1 = bbc_news.search_news(topic=\"World\")"],
+   "followups": [
+     {"tap": "topic Science", "plan": ["r1 = bbc_news.search_news(topic=\"Science\")"]},
+     {"tap": "first headline", "plan": ["r1 = bbc_news.get_article(article_id=\"bbc1\")"]}]},
+  {"id": 7, "app": "newneek", "request": "Explain the new school policy simply", "given": "the issue is covered by 뉴닉",
+   "plan": ["r1 = newneek.search_issues(query=\"school policy\")",
+            "r2 = newneek.get_issue(issue_id=r1[0].id)"],
+   "followups": [
+     {"tap": "Explain more simply", "plan": ["r1 = newneek.get_issue(issue_id=\"nn1\")"]},
+     {"tap": "Related news", "plan": ["r1 = newneek.list_related_issues(issue_id=\"nn1\")"]}]},
+  {"id": 8, "app": "daum", "request": "Show me today's top news", "given": "several outlets",
+   "plan": ["r1 = daum.search_news(sort=\"popular\")"],
+   "followups": [
+     {"tap": "topic 경제", "plan": ["r1 = daum.search_news(topic=\"경제\")"]},
+     {"tap": "Read more", "plan": ["r1 = daum.get_news(news_id=\"dm1\")"]}]},
+  {"id": 9, "app": "pressreader", "request": "Show me today's newspaper", "given": "newspapers and magazines",
+   "plan": ["r1 = pressreader.search_issues(date=\"2026-12-16\", kind=\"newspaper\")"],
+   "followups": [
+     {"tap": "search science, date 2026-12-09", "plan": ["r1 = pressreader.search_issues(query=\"science\", date=\"2026-12-09\")"]},
+     {"tap": "Read", "plan": ["r1 = pressreader.get_issue(issue_id=\"hanbit-2026-12-16\")"]}]},
+  {"id": 10, "app": "substack", "request": "Any new posts from writers I follow?", "given": "following writers",
+   "plan": ["r1 = substack.search_posts(unread_only=True)"],
+   "followups": [
+     {"tap": "Read", "plan": ["r1 = substack.get_post(post_id=\"sp1\")"]},
+     {"tap": "only one writer", "plan": ["r1 = substack.list_followed_writers()", "r2 = substack.search_posts(writer_id=r1[0].id)"]}]}
+]

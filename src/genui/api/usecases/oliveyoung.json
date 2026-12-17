@@ -1,0 +1,158 @@
+[
+  {
+    "id": "oliveyoung-1",
+    "app": "oliveyoung",
+    "request": "민감성 피부에 맞는 크림 추천해줘, 성분이랑 후기도",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = oliveyoung.search_products(query=\"크림\", skin_type=\"민감성\", sort=\"rating\")",
+      "r2 = oliveyoung.get_product(product_id=\"oy5\")",
+      "r3 = oliveyoung.list_reviews(product_id=\"oy5\", skin_type=\"민감성\")"
+    ],
+    "expect": [
+      "민감성"
+    ],
+    "expect_not": [
+      "지성"
+    ],
+    "followups": [
+      {
+        "tap": "찜하기",
+        "plan": [
+          "r1 = oliveyoung.save_product(product_id=\"oy5\")",
+          "r2 = oliveyoung.list_wishlist()"
+        ],
+        "expect": [
+          "시카 크림"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oliveyoung-2",
+    "app": "oliveyoung",
+    "request": "진정 패드 담고 쿠폰 적용하면 얼마야?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = oliveyoung.search_products(query=\"패드\")",
+      "r2 = oliveyoung.add_cart_item(product_id=r1[0].product_id)",
+      "r3 = oliveyoung.list_coupons()",
+      "r4 = oliveyoung.get_cart(coupon_id=\"oc2\")"
+    ],
+    "expect": [
+      "\"coupon_discount\": 4080",
+      "\"total\": 36720"
+    ],
+    "followups": [
+      {
+        "tap": "핸드크림 빼기",
+        "plan": [
+          "r1 = oliveyoung.update_cart_item(product_id=\"oy13\", quantity=0)",
+          "r2 = oliveyoung.get_cart()"
+        ],
+        "expect": [
+          "\"delivery_fee\": 2500",
+          "\"total\": 14500"
+        ],
+        "expect_not": [
+          "핸드크림"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "주문",
+        "plan": [
+          "r1 = oliveyoung.order_cart(coupon_id=\"oc2\")",
+          "r2 = oliveyoung.list_orders(status=\"preparing\")"
+        ],
+        "expect": [
+          "시트 마스크",
+          "\"total_price\": 18810"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "oliveyoung-3",
+    "app": "oliveyoung",
+    "request": "장바구니 오늘드림으로 시켜줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = oliveyoung.get_cart(method=\"today_delivery\")",
+      "r2 = oliveyoung.order_cart(method=\"today_delivery\")",
+      "r3 = oliveyoung.get_order(order_id=r2.id)"
+    ],
+    "expect": [
+      "오늘드림",
+      "2026-12-16",
+      "\"total_price\": 23400"
+    ]
+  },
+  {
+    "id": "oliveyoung-4",
+    "app": "oliveyoung",
+    "request": "픽업 주문한 거 준비됐어?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = oliveyoung.list_orders(status=\"ready_for_pickup\")",
+      "r2 = oliveyoung.get_order(order_id=r1[0].order_id)"
+    ],
+    "expect": [
+      "신촌점",
+      "픽업 준비 완료"
+    ],
+    "followups": [
+      {
+        "tap": "픽업 취소",
+        "plan": [
+          "r1 = oliveyoung.cancel_order(order_id=\"oo1\")",
+          "r2 = oliveyoung.get_order(order_id=\"oo1\")"
+        ],
+        "expect": [
+          "canceled"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oliveyoung-5",
+    "app": "oliveyoung",
+    "request": "지난주에 온 클렌징폼 트러블 나서 환불하고 싶어",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = oliveyoung.list_orders(query=\"클렌징폼\")",
+      "r2 = oliveyoung.request_return(order_id=r1[0].order_id, product_id=\"oy8\", reason=\"skin_trouble\")",
+      "r3 = oliveyoung.list_returns()"
+    ],
+    "expect": [
+      "클렌징폼",
+      "\"refund_amount\": 14000"
+    ],
+    "followups": [
+      {
+        "tap": "틴트 후기 쓰기",
+        "plan": [
+          "r1 = oliveyoung.post_review(order_id=\"oo2\", product_id=\"oy7\", rating=5, text=\"색이 오래 가요\")",
+          "r2 = oliveyoung.list_reviews(product_id=\"oy7\")"
+        ],
+        "expect": [
+          "색이 오래 가요"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oliveyoung-6",
+    "app": "oliveyoung",
+    "request": "내 포인트 얼마 남았고 언제 없어져?",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = oliveyoung.get_membership()"
+    ],
+    "expect": [
+      "3420",
+      "2026-12-31"
+    ]
+  }
+]

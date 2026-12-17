@@ -1,0 +1,143 @@
+[
+  {
+    "id": "dreami-1",
+    "app": "dreami",
+    "request": "이번 주 평균 수면 시간이랑 수면 빚 알려줘",
+    "given": "수면 목표는 7시간 30분",
+    "plan": [
+      "r1 = dreami.get_sleep_stats()",
+      "r2 = dreami.list_sleep_records(days=7)"
+    ],
+    "followups": [
+      {
+        "tap": "30 days",
+        "plan": [
+          "r1 = dreami.get_sleep_stats(days=30)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreami-2",
+    "app": "dreami",
+    "request": "내일 아침 6시 30분에 깨워줘",
+    "given": "평일 7시 알람이 있음",
+    "plan": [
+      "r1 = dreami.create_alarm(time=\"06:30\")",
+      "r2 = dreami.list_alarms()"
+    ],
+    "expect": [
+      "06:30",
+      "2026-12-17T06:30"
+    ],
+    "followups": [
+      {
+        "tap": "Change to 06:50, weekdays",
+        "plan": [
+          "r2 = dreami.update_alarm(alarm_id=\"alarm-1\", time=\"06:50\", repeat_days=[\"월\",\"화\",\"수\",\"목\",\"금\"])",
+          "r3 = dreami.list_alarms()"
+        ],
+        "expect": [
+          "06:50"
+        ],
+        "expect_not": [
+          "06:30"
+        ]
+      },
+      {
+        "tap": "Turn off",
+        "plan": [
+          "r1 = dreami.update_alarm(alarm_id=\"al1\", enabled=False)",
+          "r2 = dreami.get_status()"
+        ],
+        "expect_not": [
+          "T07:00"
+        ]
+      },
+      {
+        "tap": "Delete",
+        "plan": [
+          "r1 = dreami.delete_alarm(alarm_id=\"al1\")",
+          "r2 = dreami.list_alarms()"
+        ],
+        "expect_not": [
+          "07:00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreami-3",
+    "app": "dreami",
+    "request": "빗소리 20분만 틀고 수면 측정 시작해줘",
+    "given": "",
+    "plan": [
+      "r1 = dreami.list_sleep_sounds(category=\"자연\")",
+      "r2 = dreami.play_sleep_sound(sound_id=r1[0].id, timer_minutes=20)",
+      "r3 = dreami.start_tracking()",
+      "r4 = dreami.get_status()"
+    ],
+    "expect": [
+      "창밖의 빗소리",
+      "\"is_tracking\": true"
+    ],
+    "followups": [
+      {
+        "tap": "Stop sound and measuring",
+        "plan": [
+          "r3 = dreami.stop_sleep_sound()",
+          "r4 = dreami.stop_tracking()",
+          "r5 = dreami.get_status()"
+        ],
+        "expect": [
+          "\"is_tracking\": false"
+        ],
+        "expect_not": [
+          "창밖의 빗소리"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreami-4",
+    "app": "dreami",
+    "request": "나 어젯밤에 코 골았어?",
+    "given": "",
+    "plan": [
+      "r1 = dreami.list_night_sounds()",
+      "r2 = dreami.get_sleep_record()"
+    ]
+  },
+  {
+    "id": "dreami-5",
+    "app": "dreami",
+    "request": "이제 8시간씩 자고 6시 반에 일어날래",
+    "given": "",
+    "plan": [
+      "r1 = dreami.get_sleep_goal()",
+      "r2 = dreami.set_sleep_goal(target_minutes=480, wake_time=\"06:30\")",
+      "r3 = dreami.get_sleep_goal()"
+    ],
+    "expect": [
+      "480",
+      "22:30"
+    ]
+  },
+  {
+    "id": "dreami-6",
+    "app": "dreami",
+    "request": "어젯밤 기록 틀렸어, 12시 반에 자서 7시 반에 일어났어. 커피 마셨고 피곤해",
+    "given": "",
+    "plan": [
+      "r1 = dreami.log_sleep(bedtime=\"00:30\", wake_time=\"07:30\")",
+      "r2 = dreami.update_sleep_note(mood=\"피곤함\", factors=[\"카페인\"])",
+      "r3 = dreami.get_sleep_record()"
+    ],
+    "expect": [
+      "420",
+      "manual",
+      "카페인",
+      "피곤함"
+    ]
+  }
+]

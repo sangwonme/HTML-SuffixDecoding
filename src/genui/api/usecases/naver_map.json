@@ -1,0 +1,20 @@
+[
+  {"id": "naver_map-1", "app": "naver_map", "request": "강남역 맛집 중에 평점 높은 곳 메뉴랑 리뷰 보여줘", "given": "",
+   "plan": ["r1 = naver_map.search_places(query=\"맛집\", near=\"강남역\", sort=\"rating\")", "r2 = naver_map.get_place(place_id=r1[0].id)",
+            "r3 = naver_map.list_menu_items(place_id=r1[0].id)", "r4 = naver_map.list_reviews(place_id=r1[0].id)"],
+   "followups": [
+     {"tap": "Route from the station", "plan": ["r1 = naver_map.search_places(query=\"강남역 맛집\", sort=\"rating\")", "r2 = naver_map.list_routes(origin=\"강남역\", destination=r1[0].name, mode=\"walk\", lat=r1[0].lat, lng=r1[0].lng)"]},
+     {"tap": "Post a 5-star review", "plan": ["r1 = naver_map.search_places(query=\"온기식당\")", "r2 = naver_map.post_review(place_id=r1[0].id, rating=5, text=\"반찬이 다 맛있어요\")", "r3 = naver_map.list_reviews(place_id=r1[0].id)"], "expect": ["반찬이 다 맛있어요"]}]},
+  {"id": "naver_map-2", "app": "naver_map", "request": "홍대 미용실 토요일 오후에 예약해줘", "given": "토요일은 2026-12-19",
+   "plan": ["r1 = naver_map.search_places(query=\"미용실\", near=\"홍대\")", "r2 = naver_map.list_booking_slots(place_id=r1[0].id, date=\"2026-12-19\")",
+            "r3 = naver_map.reserve_place(place_id=r1[0].id, date=\"2026-12-19\", time=r2[2].time, request=\"커트\")", "r4 = naver_map.list_bookings(status=\"confirmed\")"], "expect": ["2026-12-19", "커트"],
+   "followups": [{"tap": "Cancel the 12월 20일 booking", "plan": ["r1 = naver_map.list_bookings(status=\"confirmed\")", "r2 = naver_map.cancel_booking(booking_id=r1[0].id)", "r3 = naver_map.list_bookings(status=\"canceled\")"], "expect": ["봄날헤어 신촌점"]}]},
+  {"id": "naver_map-3", "app": "naver_map", "request": "경복궁 저장해줘, 친구들이랑 갈 곳 폴더에", "given": "",
+   "plan": ["r1 = naver_map.search_places(query=\"경복궁\")", "r2 = naver_map.save_place(place_id=r1[0].id, folder=\"친구들이랑 갈 곳\", memo=\"한복 입고 가기\")", "r3 = naver_map.list_saved_places()"], "expect": ["경복궁", "친구들이랑 갈 곳"],
+   "followups": [{"tap": "Remove 온기식당", "plan": ["r1 = naver_map.unsave_place(place_id=\"nv-온기식당\")", "r2 = naver_map.list_saved_places(folder=\"맛집\")"], "expect": ["연남화로"], "expect_not": ["온기식당"]}]},
+  {"id": "naver_map-4", "app": "naver_map", "request": "토요일에 코엑스에 오후 2시까지 가려면 몇 시에 나가야 해?", "given": "현재 위치에서 출발",
+   "plan": ["r1 = naver_map.list_routes(destination=\"코엑스\", arrive_by=\"14:00\")"], "expect": ["\"arrival_time\": \"14:00\""]},
+  {"id": "naver_map-5", "app": "naver_map", "request": "최근에 길찾기 한 곳으로 다시 안내해줘", "given": "길찾기 기록이 있음",
+   "plan": ["r1 = naver_map.list_recent_directions()", "r2 = naver_map.list_routes(destination=r1[0].destination, mode=\"subway\")",
+            "r3 = naver_map.start_directions(destination=r1[0].destination, route_id=r2[0].id)", "r4 = naver_map.list_recent_directions()"], "expect": ["2026-12-16"]}
+]

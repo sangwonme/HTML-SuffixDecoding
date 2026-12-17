@@ -1,0 +1,187 @@
+[
+  {
+    "id": 24,
+    "app": "google_calendar",
+    "request": "What's on my schedule tomorrow?",
+    "given": "logged in",
+    "plan": [
+      "r1 = google_calendar.list_events(date=\"2026-12-17\")"
+    ],
+    "followups": [
+      {
+        "tap": "date 2026-12-19",
+        "plan": [
+          "r1 = google_calendar.list_events(date=\"2026-12-19\")"
+        ]
+      },
+      {
+        "tap": "Add Event: pick a free hour",
+        "plan": [
+          "r1 = google_calendar.list_free_slots(date=\"2026-12-17\", min_minutes=60)",
+          "r2 = google_calendar.create_event(title=\"Work on science presentation\", date=r1[0].date, start_time=\"20:00\", end_time=\"21:00\", location=\"Home\")"
+        ]
+      },
+      {
+        "tap": "Edit Event: Dinner with Jiho at 19:00",
+        "plan": [
+          "r1 = google_calendar.update_event(event_id=\"e2_2026-12-17\", start_time=\"19:00\", end_time=\"20:00\")"
+        ]
+      },
+      {
+        "tap": "Delete Event",
+        "plan": [
+          "r1 = google_calendar.delete_event(event_id=\"e2_2026-12-17\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "app": "gmail",
+    "request": "Did I get any email from my professor this week?",
+    "given": "logged in",
+    "plan": [
+      "r1 = gmail.search_emails(sender=\"professor\", date_from=\"2026-12-14\")"
+    ],
+    "followups": [
+      {
+        "tap": "open the first email",
+        "plan": [
+          "r1 = gmail.get_email(email_id=\"m2\")"
+        ]
+      },
+      {
+        "tap": "Reply",
+        "plan": [
+          "r1 = gmail.reply_email(email_id=\"m2\", body=\"Thank you. I will send the new version by Friday.\")"
+        ]
+      },
+      {
+        "tap": "Write new",
+        "plan": [
+          "r1 = gmail.send_email(to=\"prof.han@university.example\", subject=\"Question about my essay\", body=\"Hello Professor Han, may I ask which source you recommend?\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "app": "google_drive",
+    "request": "Find my essay file",
+    "given": "logged in",
+    "plan": [
+      "r1 = google_drive.search_files(query=\"essay\", owner=\"Minseo\")"
+    ],
+    "followups": [
+      {
+        "tap": "search: science presentation",
+        "plan": [
+          "r1 = google_drive.search_files(query=\"science\", file_type=\"presentation\")"
+        ]
+      },
+      {
+        "tap": "read the first file",
+        "plan": [
+          "r1 = google_drive.get_file(file_id=\"f1\")"
+        ]
+      },
+      {
+        "tap": "Share with Jiho",
+        "plan": [
+          "r1 = google_drive.share_file(file_id=\"f1\", person=\"Jiho\", role=\"commenter\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "app": "notion",
+    "request": "What tasks do I have today?",
+    "given": "workspace connected",
+    "plan": [
+      "r1 = notion.list_tasks(due_from=\"2026-12-16\", due_to=\"2026-12-16\")"
+    ],
+    "followups": [
+      {
+        "tap": "check off Reply to Professor Han",
+        "plan": [
+          "r1 = notion.update_task(task_id=\"t3\", status=\"Done\", progress_percent=100)"
+        ]
+      },
+      {
+        "tap": "status In progress",
+        "plan": [
+          "r1 = notion.update_task(task_id=\"t3\", status=\"In progress\")"
+        ]
+      },
+      {
+        "tap": "Add task",
+        "plan": [
+          "r1 = notion.create_task(title=\"Print handouts\", due_date=\"2026-12-23\", estimated_minutes=20, project=\"Science presentation\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "app": "calculator",
+    "request": "What is x when 2x + 4 = 6?",
+    "given": "in a conversation",
+    "plan": [
+      "r1 = calculator.calculate_math(problem=\"2x + 4 = 6\")"
+    ],
+    "followups": [
+      {
+        "tap": "follow-up: What about x^2 - 5x + 6 = 0?",
+        "plan": [
+          "r1 = calculator.calculate_math(problem=\"x^2 - 5x + 6 = 0\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "app": "google_search",
+    "request": "Seoul Population 2026",
+    "given": "internet connection",
+    "plan": [
+      "r1 = google_search.search_facts(query=\"Seoul population 2026\")",
+      "r2 = google_search.search_web(query=\"Seoul population 2026\", max_results=3)"
+    ],
+    "followups": [
+      {
+        "tap": "search: Busan population 2025",
+        "plan": [
+          "r1 = google_search.search_facts(query=\"Busan population 2025\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "app": "proton_vpn",
+    "request": "Connect me to a Japan server",
+    "given": "logged in",
+    "plan": [
+      "r1 = proton_vpn.get_connection()",
+      "r2 = proton_vpn.list_servers(country=\"Japan\")",
+      "r3 = proton_vpn.connect_server(server_id=r2[0].id)"
+    ],
+    "followups": [
+      {
+        "tap": "country Singapore, Connect",
+        "plan": [
+          "r1 = proton_vpn.list_servers(country=\"Singapore\", sort_by=\"latency\")",
+          "r2 = proton_vpn.connect_server(server_id=r1[0].id)"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Disconnect",
+        "plan": [
+          "r1 = proton_vpn.disconnect_server()"
+        ]
+      }
+    ]
+  }
+]

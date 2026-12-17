@@ -1,0 +1,133 @@
+[
+  {
+    "id": "kbs_news-1",
+    "app": "kbs_news",
+    "request": "지금 KBS에서 뭐 해? 오늘 저녁 편성도 알려줘",
+    "given": "",
+    "plan": [
+      "r1 = kbs_news.list_live_channels()",
+      "r2 = kbs_news.list_schedule(channel_id=r1[0].id)"
+    ],
+    "expect": [
+      "뉴스 9",
+      "21:00"
+    ],
+    "followups": [
+      {
+        "tap": "date 2026-12-19",
+        "plan": [
+          "r1 = kbs_news.list_schedule(channel_id=\"ch1\", date=\"2026-12-19\")"
+        ],
+        "expect": [
+          "주간 뉴스 돋보기"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kbs_news-2",
+    "app": "kbs_news",
+    "request": "어젯밤 9시 뉴스 주요 내용 정리해줘",
+    "given": "",
+    "plan": [
+      "r1 = kbs_news.list_programs(query=\"뉴스 9\")",
+      "r2 = kbs_news.list_episodes(program_id=r1[0].id, limit=1)",
+      "r3 = kbs_news.get_episode(episode_id=r2[0].id)"
+    ],
+    "expect": [
+      "2026-12-15"
+    ],
+    "followups": [
+      {
+        "tap": "Remind me before it starts",
+        "plan": [
+          "r1 = kbs_news.set_program_reminder(program_id=\"pg3\")",
+          "r2 = kbs_news.list_programs(query=\"뉴스 9\")"
+        ],
+        "expect": [
+          "\"reminder_on\": true"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kbs_news-3",
+    "app": "kbs_news",
+    "request": "강원도에 눈 많이 와? 특보랑 관련 뉴스 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = kbs_news.list_disaster_alerts(region=\"강원\")",
+      "r2 = kbs_news.search_news(region=\"강원\")"
+    ],
+    "expect": [
+      "고갯길"
+    ]
+  },
+  {
+    "id": "kbs_news-4",
+    "app": "kbs_news",
+    "request": "오늘 제일 많이 본 뉴스 스크랩해줘",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kbs_news.search_news(sort=\"popular\", limit=3)",
+      "r2 = kbs_news.save_news(news_id=r1[0].id)",
+      "r3 = kbs_news.list_saved_news()"
+    ],
+    "expect": [
+      "kb4"
+    ],
+    "followups": [
+      {
+        "tap": "Remove a scrap",
+        "plan": [
+          "r2 = kbs_news.save_news(news_id=\"kb4\", saved=False)",
+          "r3 = kbs_news.list_saved_news()"
+        ],
+        "expect_not": [
+          "kb4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kbs_news-5",
+    "app": "kbs_news",
+    "request": "밤 10시부터는 알림 끄고 스포츠 소식도 받아볼래",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kbs_news.get_alert_settings()",
+      "r2 = kbs_news.update_alert_settings(topics=[\"날씨\", \"스포츠\"], quiet_start_at=\"22:00\")",
+      "r3 = kbs_news.get_alert_settings()"
+    ],
+    "expect": [
+      "스포츠",
+      "22:00"
+    ]
+  },
+  {
+    "id": "kbs_news-6",
+    "app": "kbs_news",
+    "request": "우리 동네 횡단보도 신호등 고장 났다고 제보할래",
+    "given": "로그인됨",
+    "plan": [
+      "r1 = kbs_news.send_news_tip(title=\"횡단보도 신호등 고장\", text=\"어제 저녁부터 보행 신호가 켜지지 않습니다.\", location=\"서울 마포구\")",
+      "r2 = kbs_news.list_news_tips()"
+    ],
+    "expect": [
+      "횡단보도 신호등 고장",
+      "접수"
+    ],
+    "followups": [
+      {
+        "tap": "Withdraw it",
+        "plan": [
+          "r2 = kbs_news.cancel_news_tip(tip_id=\"tip-1\")",
+          "r3 = kbs_news.list_news_tips()"
+        ],
+        "expect": [
+          "취소"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,169 @@
+[
+  {
+    "id": "windy-1",
+    "app": "windy",
+    "request": "Where is it good for surfing this Sunday, Sokcho or Jungmun?",
+    "given": "",
+    "plan": [
+      "r1 = windy.search_spots(query=\"surfing\")",
+      "r2 = windy.list_wave_forecast(spot_id=\"wd12\", date=\"2026-12-20\")",
+      "r3 = windy.list_wave_forecast(spot_id=\"wd14\", date=\"2026-12-20\")"
+    ],
+    "expect": [
+      "wave_height_m"
+    ],
+    "followups": [
+      {
+        "tap": "Wave map",
+        "plan": [
+          "r1 = windy.get_weather_map(spot_id=\"wd12\", layer=\"waves\", date=\"2026-12-20\", time=\"09:00\")"
+        ],
+        "expect": [
+          "/img/",
+          " m"
+        ]
+      },
+      {
+        "tap": "See webcams",
+        "plan": [
+          "r1 = windy.list_webcams(spot_id=\"wd12\")"
+        ],
+        "expect": [
+          "cam1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windy-2",
+    "app": "windy",
+    "request": "What's it like at Sokcho beach right now? Any warnings?",
+    "given": "",
+    "plan": [
+      "r1 = windy.search_spots(query=\"Sokcho\")",
+      "r2 = windy.get_current_conditions(spot_id=r1[0].id)",
+      "r3 = windy.list_weather_warnings(spot_id=r1[0].id)"
+    ],
+    "expect": [
+      "High seas"
+    ],
+    "followups": [
+      {
+        "tap": "Next 7 days",
+        "plan": [
+          "r1 = windy.list_daily_forecast(spot_id=\"wd12\")"
+        ],
+        "expect": [
+          "2026-12-22"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windy-3",
+    "app": "windy",
+    "request": "Do the forecast models agree about Saturday at Yeouido?",
+    "given": "",
+    "plan": [
+      "r1 = windy.search_spots(query=\"Yeouido\")",
+      "r2 = windy.compare_models(spot_id=r1[0].id, date=\"2026-12-19\")"
+    ],
+    "expect": [
+      "ecmwf",
+      "gfs",
+      "icon"
+    ],
+    "followups": [
+      {
+        "tap": "Hourly GFS",
+        "plan": [
+          "r1 = windy.list_wind_forecast(spot_id=\"wd2\", date=\"2026-12-19\", model=\"gfs\")"
+        ],
+        "expect": [
+          "2026-12-19"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windy-4",
+    "app": "windy",
+    "request": "Alert me when the wind at Gwangalli goes over 7 m/s",
+    "given": "",
+    "plan": [
+      "r1 = windy.search_spots(query=\"Gwangalli\")",
+      "r2 = windy.create_wind_alert(spot_id=r1[0].id, wind_ms=7.0)",
+      "r3 = windy.list_wind_alerts()"
+    ],
+    "expect": [
+      "광안리해수욕장",
+      "7.0"
+    ],
+    "followups": [
+      {
+        "tap": "Change to 10 m/s",
+        "plan": [
+          "r2 = windy.update_wind_alert(alert_id=\"alert-1\", wind_ms=10.0)",
+          "r3 = windy.list_wind_alerts()"
+        ],
+        "expect": [
+          "10.0"
+        ],
+        "expect_not": [
+          "7.0"
+        ]
+      },
+      {
+        "tap": "Turn off the Yeouido alert",
+        "plan": [
+          "r1 = windy.update_wind_alert(alert_id=\"wa1\", enabled=False)",
+          "r2 = windy.list_wind_alerts()"
+        ],
+        "expect": [
+          "false"
+        ],
+        "expect_not": [
+          "true"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "Delete",
+        "plan": [
+          "r2 = windy.delete_wind_alert(alert_id=\"alert-1\")",
+          "r3 = windy.list_wind_alerts()"
+        ],
+        "expect_not": [
+          "광안리"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windy-5",
+    "app": "windy",
+    "request": "Add Hyeopjae Beach to my favorites",
+    "given": "여의도한강공원 and 경포해변 are favorites",
+    "plan": [
+      "r1 = windy.search_spots(query=\"Hyeopjae\")",
+      "r2 = windy.save_spot(spot_id=r1[0].id)",
+      "r3 = windy.list_saved_spots()"
+    ],
+    "expect": [
+      "협재해수욕장"
+    ],
+    "followups": [
+      {
+        "tap": "Remove 경포해변",
+        "plan": [
+          "r1 = windy.save_spot(spot_id=\"wd7\", saved=False)",
+          "r2 = windy.list_saved_spots()"
+        ],
+        "expect_not": [
+          "경포해변"
+        ],
+        "after_writes": 0
+      }
+    ]
+  }
+]

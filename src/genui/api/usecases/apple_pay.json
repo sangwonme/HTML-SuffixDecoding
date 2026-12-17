@@ -1,0 +1,158 @@
+[
+  {
+    "id": "apple_pay-1",
+    "app": "apple_pay",
+    "request": "What did I spend with Apple Pay this month?",
+    "given": "Signed in on iPhone",
+    "plan": [
+      "r1 = apple_pay.list_transactions(month=\"2026-12\")"
+    ],
+    "expect": [
+      "2026-12"
+    ],
+    "expect_not": [
+      "2026-11"
+    ],
+    "followups": [
+      {
+        "tap": "Visa card only",
+        "plan": [
+          "r1 = apple_pay.list_transactions(card_id=\"ac2\")"
+        ],
+        "expect": [
+          "7715"
+        ],
+        "expect_not": [
+          "4092"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple_pay-2",
+    "app": "apple_pay",
+    "request": "Make my Shinhan card the default and pay my 모퉁이서점 order with it",
+    "given": "Signed in on iPhone",
+    "plan": [
+      "r1 = apple_pay.list_cards()",
+      "r2 = apple_pay.set_default_card(card_id=r1[1].id)",
+      "r3 = apple_pay.list_checkouts(merchant=\"모퉁이서점\")",
+      "r4 = apple_pay.pay_checkout(checkout_id=r3[0].id)",
+      "r5 = apple_pay.list_transactions(limit=3)"
+    ],
+    "expect": [
+      "모퉁이서점",
+      "45900",
+      "7715"
+    ],
+    "followups": [
+      {
+        "tap": "The order no longer waits for payment",
+        "plan": [
+          "r2 = apple_pay.list_checkouts()"
+        ],
+        "expect": [
+          "들꽃화원"
+        ],
+        "expect_not": [
+          "모퉁이서점"
+        ]
+      },
+      {
+        "tap": "Pay the 쿠팡 order",
+        "plan": [
+          "r1 = apple_pay.pay_checkout(checkout_id=\"ap-cp2\")",
+          "r2 = apple_pay.list_checkouts()"
+        ],
+        "expect_not": [
+          "쿠팡"
+        ],
+        "after_writes": 1
+      }
+    ]
+  },
+  {
+    "id": "apple_pay-3",
+    "app": "apple_pay",
+    "request": "Show my boarding pass to Jeju",
+    "given": "Signed in on iPhone",
+    "plan": [
+      "r1 = apple_pay.list_passes(type=\"boarding_pass\")",
+      "r2 = apple_pay.get_pass(pass_id=r1[0].id)"
+    ],
+    "expect": [
+      "14A",
+      "barcode_url"
+    ],
+    "followups": [
+      {
+        "tap": "Remove the coffee coupon",
+        "plan": [
+          "r1 = apple_pay.remove_pass(pass_id=\"ps4\")",
+          "r2 = apple_pay.list_passes()"
+        ],
+        "expect": [
+          "Concert"
+        ],
+        "expect_not": [
+          "Size Upgrade"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple_pay-4",
+    "app": "apple_pay",
+    "request": "Add my new Visa card ending in 8830 to Wallet",
+    "given": "Signed in on iPhone",
+    "plan": [
+      "r1 = apple_pay.add_card(name=\"Travel Card\", network=\"Visa\", last4=\"8830\")",
+      "r2 = apple_pay.list_cards()"
+    ],
+    "expect": [
+      "8830"
+    ],
+    "followups": [
+      {
+        "tap": "Remove 현대카드 M (the default)",
+        "plan": [
+          "r1 = apple_pay.remove_card(card_id=\"ac1\")",
+          "r2 = apple_pay.list_cards()"
+        ],
+        "expect": [
+          "\"is_default\": true"
+        ],
+        "expect_not": [
+          "4092"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple_pay-5",
+    "app": "apple_pay",
+    "request": "Use my Shinhan card as the express transit card",
+    "given": "Signed in on iPhone",
+    "plan": [
+      "r1 = apple_pay.list_cards()",
+      "r2 = apple_pay.update_settings(express_transit_card_id=r1[1].id)",
+      "r3 = apple_pay.get_settings()"
+    ],
+    "expect": [
+      "\"express_transit_card\": \"신한카드"
+    ],
+    "followups": [
+      {
+        "tap": "New shipping address",
+        "plan": [
+          "r1 = apple_pay.update_settings(shipping_address=\"서울 마포구 양화로 45\")",
+          "r2 = apple_pay.get_settings()"
+        ],
+        "expect": [
+          "양화로 45"
+        ],
+        "after_writes": 0
+      }
+    ]
+  }
+]

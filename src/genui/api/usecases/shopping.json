@@ -1,0 +1,33 @@
+[
+  {"id": 37, "app": "coupang", "request": "Where is my order?", "given": "Logged in",
+   "plan": ["r1 = coupang.list_orders(status=\"shipping\")",
+            "r2 = coupang.get_delivery(order_id=r1[0].order_id)"],
+   "followups": [
+     {"tap": "Track details", "plan": ["r1 = coupang.get_delivery(order_id=\"cp1\")"]},
+     {"tap": "Contact delivery driver", "plan": ["r1 = coupang.send_driver_message(order_id=\"cp1\", message=\"문 앞에 놓아주세요.\")"]}]},
+  {"id": 38, "app": "temu", "request": "Is this phone case cheaper anywhere else in the app?", "given": "Clear Magnetic Phone Case is chosen",
+   "plan": ["r1 = temu.search_products(query=\"Clear Magnetic Phone Case\")",
+            "r2 = temu.list_similar_products(product_id=r1[0].product_id, sort=\"price_low\")"],
+   "followups": [
+     {"tap": "sort by fastest delivery, free shipping only", "plan": ["r1 = temu.list_similar_products(product_id=\"tm1\", sort=\"fastest_delivery\", free_shipping_only=True)"]},
+     {"tap": "sort by seller rating", "plan": ["r1 = temu.list_similar_products(product_id=\"tm1\", sort=\"seller_rating\")"]},
+     {"tap": "View item", "plan": ["r1 = temu.get_product(product_id=\"tm5\")"]}]},
+  {"id": 39, "app": "musinsa", "request": "Show me black hoodies under 50,000원 in my size", "given": "Clothing size is saved",
+   "plan": ["r1 = musinsa.get_saved_sizes()",
+            "r2 = musinsa.search_products(query=\"hoodie\", color=\"black\", size=r1.top, max_price=50000)"],
+   "followups": [
+     {"tap": "size L, 30,000-45,000원, gray", "plan": ["r1 = musinsa.search_products(query=\"hoodie\", color=\"gray\", size=\"L\", min_price=30000, max_price=45000)"]},
+     {"tap": "View item", "plan": ["r1 = musinsa.get_product(product_id=\"ms1\")"]}]},
+  {"id": 40, "app": "oliveyoung", "request": "Is this sunscreen in stock at the nearest store?", "given": "수분 선크림 SPF50+ 50ml is chosen; location is shared",
+   "plan": ["r1 = oliveyoung.search_products(query=\"수분 선크림\")",
+            "r2 = oliveyoung.list_store_stock(product_id=r1[0].product_id)"],
+   "followups": [
+     {"tap": "Order, pickup at 신촌점", "plan": ["r1 = oliveyoung.order_product(product_id=\"oy1\", store_id=\"os1\", method=\"pickup\")"]},
+     {"tap": "Order, 오늘드림 from 신촌점", "plan": ["r1 = oliveyoung.order_product(product_id=\"oy1\", store_id=\"os1\", method=\"today_delivery\")"]}]},
+  {"id": 41, "app": "kurly", "request": "Will it arrive by tomorrow morning if I order now?", "given": "Items are in the cart",
+   "plan": ["r1 = kurly.get_cart()",
+            "r2 = kurly.estimate_delivery()"],
+   "followups": [
+     {"tap": "Edit cart: 우유 1개", "plan": ["r1 = kurly.update_cart_item(product_id=\"kl1\", quantity=1)"]},
+     {"tap": "Order now", "plan": ["r1 = kurly.order_cart()"]}]}
+]

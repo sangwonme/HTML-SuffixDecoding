@@ -1,5 +1,7 @@
 # RESEARCH_CONTEXT — 연구 맥락 전체 (새 세션은 이 문서부터)
 
+> **2026-12-16 갱신**: KSEF 제출본(UI 캐시 + suffix decoding)의 보강 계획, 스코프, 평가 기준은 `KSEF_REVISION.md`를 본다. 아래는 11월 8일까지의 연구이며 제출본과 방법이 다르다.
+
 ## 현재 상태 요약 (2026-11-08 아침)
 1. **권고는 Conditional Go다.** 근거는 `REPORT_2026-11-08.md` §1이다.
 2. **확인된 기여.** 학습한 구조 조건 초안 선택(train-split MLP)이 독립 test 100개 GPU 실측에서 다음처럼 빨랐고, 품질 차이는 ±0.01 이내로 유의하지 않았다(POC_method.md §6.5, `runs/poc/E/test100/gate2_summary.md`).

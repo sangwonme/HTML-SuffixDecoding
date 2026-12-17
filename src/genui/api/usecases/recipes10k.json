@@ -1,0 +1,155 @@
+[
+  {
+    "id": "recipes10k-1",
+    "app": "recipes10k",
+    "request": "집에 두부랑 김치 있는데 찌개 끓이려면 뭐 더 사야 해? 장보기 목록에 넣어줘",
+    "given": "두부와 김치가 있음",
+    "plan": [
+      "r1 = recipes10k.search_recipes(ingredients=[\"두부\", \"김치\"], query=\"찌개\", max_missing=2)",
+      "r2 = recipes10k.add_shopping_items(names=r1[0].missing_ingredients)",
+      "r3 = recipes10k.list_shopping_items()"
+    ],
+    "expect": [
+      "돼지고기"
+    ],
+    "followups": [
+      {
+        "tap": "우유 구매 완료",
+        "plan": [
+          "r1 = recipes10k.mark_shopping_item(item_id=\"sh1\")",
+          "r2 = recipes10k.list_shopping_items()"
+        ],
+        "expect_not": [
+          "false"
+        ],
+        "after_writes": 0
+      },
+      {
+        "tap": "대파 삭제",
+        "plan": [
+          "r1 = recipes10k.remove_shopping_item(item_id=\"sh2\")",
+          "r2 = recipes10k.list_shopping_items()"
+        ],
+        "expect_not": [
+          "대파"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recipes10k-2",
+    "app": "recipes10k",
+    "request": "이번 주 인기 레시피 1위 4인분으로 보여주고 스크랩해줘",
+    "given": "",
+    "plan": [
+      "r1 = recipes10k.list_ranking(period=\"weekly\")",
+      "r2 = recipes10k.save_recipe(recipe_id=r1[0].recipe_id)",
+      "r3 = recipes10k.get_recipe(recipe_id=r1[0].recipe_id, servings=4)"
+    ],
+    "expect": [
+      "\"saved\": true",
+      "\"servings\": 4"
+    ],
+    "followups": [
+      {
+        "tap": "토마토 계란볶음 스크랩 해제",
+        "plan": [
+          "r1 = recipes10k.save_recipe(recipe_id=\"rc11\", saved=False)",
+          "r2 = recipes10k.list_saved_recipes()"
+        ],
+        "expect_not": [
+          "토마토"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "recipes10k-3",
+    "app": "recipes10k",
+    "request": "두부조림 해 먹었는데 맛있었어. 5점 후기 써줘",
+    "given": "",
+    "plan": [
+      "r1 = recipes10k.search_recipes(query=\"두부조림\")",
+      "r2 = recipes10k.post_review(recipe_id=r1[0].id, rating=5, text=\"밥도둑이에요\")",
+      "r3 = recipes10k.list_reviews(recipe_id=r1[0].id)"
+    ],
+    "expect": [
+      "밥도둑이에요"
+    ],
+    "followups": [
+      {
+        "tap": "후기 삭제",
+        "plan": [
+          "r2 = recipes10k.delete_review(review_id=\"review-1\")",
+          "r3 = recipes10k.list_reviews(recipe_id=\"rc8\")"
+        ],
+        "expect_not": [
+          "밥도둑이에요"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recipes10k-4",
+    "app": "recipes10k",
+    "request": "내 레시피 올려줘: 참치마요덮밥, 밥 1공기, 참치 1캔, 마요네즈 2큰술, 10분",
+    "given": "",
+    "plan": [
+      "r1 = recipes10k.create_recipe(title=\"참치마요덮밥\", ingredients=[\"밥 1공기\", \"참치 1캔\", \"마요네즈 2큰술\"], steps=[\"참치의 기름을 뺀다.\", \"마요네즈와 섞어 밥에 올린다.\"], minutes=10, difficulty=\"아무나\", servings=1, category=\"밥·죽\")",
+      "r2 = recipes10k.search_recipes(chef=\"Minseo\")"
+    ],
+    "expect": [
+      "참치마요덮밥"
+    ],
+    "followups": [
+      {
+        "tap": "시간 15분으로 수정",
+        "plan": [
+          "r2 = recipes10k.update_recipe(recipe_id=\"recipe-1\", minutes=15)",
+          "r3 = recipes10k.get_recipe(recipe_id=\"recipe-1\")"
+        ],
+        "expect": [
+          "\"minutes\": 15"
+        ]
+      },
+      {
+        "tap": "레시피 삭제",
+        "plan": [
+          "r2 = recipes10k.delete_recipe(recipe_id=\"recipe-1\")",
+          "r3 = recipes10k.search_recipes(category=\"밥·죽\")"
+        ],
+        "expect_not": [
+          "참치마요덮밥"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recipes10k-5",
+    "app": "recipes10k",
+    "request": "국이랑 찌개 잘하는 셰프 팔로우하고 레시피 보여줘",
+    "given": "",
+    "plan": [
+      "r1 = recipes10k.list_chefs()",
+      "r2 = recipes10k.follow_chef(chef_id=\"ch4\")",
+      "r3 = recipes10k.list_chefs(followed_only=True)",
+      "r4 = recipes10k.search_recipes(chef=\"든든한식탁\", sort=\"minutes\")"
+    ],
+    "expect": [
+      "소고기 미역국"
+    ],
+    "followups": [
+      {
+        "tap": "집밥연구원 소식 받기 해제",
+        "plan": [
+          "r2 = recipes10k.follow_chef(chef_id=\"ch2\", followed=False)",
+          "r3 = recipes10k.list_chefs(followed_only=True)"
+        ],
+        "expect_not": [
+          "집밥연구원"
+        ]
+      }
+    ]
+  }
+]

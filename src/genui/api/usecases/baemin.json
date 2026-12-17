@@ -1,0 +1,149 @@
+[
+  {
+    "id": "baemin-1",
+    "app": "baemin",
+    "request": "바삭한닭집에서 양념치킨 하나랑 치즈볼 시켜줘. 치킨 쿠폰도 써줘",
+    "given": "집으로 배달",
+    "plan": [
+      "r1 = baemin.search_stores(query=\"바삭한닭집\")",
+      "r2 = baemin.list_menu_items(store_id=r1[0].id)",
+      "r3 = baemin.add_cart_item(store_id=r1[0].id, menu_item_id=r2[1].id)",
+      "r4 = baemin.add_cart_item(store_id=r1[0].id, menu_item_id=r2[3].id)",
+      "r5 = baemin.get_cart()",
+      "r6 = baemin.list_coupons(store_id=r1[0].id)",
+      "r7 = baemin.order_cart(coupon_id=r6[0].id, note=\"문 앞에 놓아 주세요\")",
+      "r8 = baemin.get_order(order_id=r7.id)"
+    ],
+    "expect": [
+      "양념치킨",
+      "치즈볼",
+      "문 앞에",
+      "\"discount\": 2000"
+    ],
+    "followups": [
+      {
+        "tap": "치즈볼 2개",
+        "plan": [
+          "r3 = baemin.update_cart_item(menu_item_id=\"bm1-4\", quantity=2)",
+          "r4 = baemin.get_cart()"
+        ],
+        "expect": [
+          "\"quantity\": 2"
+        ],
+        "after_writes": 2
+      },
+      {
+        "tap": "치즈볼 빼기",
+        "plan": [
+          "r3 = baemin.update_cart_item(menu_item_id=\"bm1-4\", quantity=0)",
+          "r4 = baemin.get_cart()"
+        ],
+        "expect": [
+          "양념치킨"
+        ],
+        "expect_not": [
+          "치즈볼"
+        ],
+        "after_writes": 2
+      },
+      {
+        "tap": "주문 취소",
+        "plan": [
+          "r2 = baemin.cancel_order(order_id=\"delivery-1\")",
+          "r3 = baemin.list_orders(status=\"canceled\")"
+        ],
+        "expect": [
+          "바삭한닭집"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baemin-2",
+    "app": "baemin",
+    "request": "아까 시킨 거 언제 와?",
+    "given": "오늘 아침에 주문함",
+    "plan": [
+      "r1 = baemin.list_orders(status=\"delivering\")",
+      "r2 = baemin.get_order(order_id=r1[0].id)"
+    ],
+    "expect": [
+      "arrival_time",
+      "든든한솥밥"
+    ]
+  },
+  {
+    "id": "baemin-3",
+    "app": "baemin",
+    "request": "지난번에 먹은 떡볶이 똑같이 학교로 다시 시켜줘",
+    "given": "주문 내역이 있음",
+    "plan": [
+      "r1 = baemin.list_orders(status=\"delivered\")",
+      "r2 = baemin.add_order_to_cart(order_id=r1[1].id)",
+      "r3 = baemin.list_addresses()",
+      "r4 = baemin.order_cart(address=r3[1].address)",
+      "r5 = baemin.get_order(order_id=r4.id)"
+    ],
+    "expect": [
+      "신촌떡볶이상회",
+      "연세로 50"
+    ]
+  },
+  {
+    "id": "baemin-4",
+    "app": "baemin",
+    "request": "토요일에 시킨 치킨 별점 5점 후기 남겨줘",
+    "given": "12월 12일에 배달 완료",
+    "plan": [
+      "r1 = baemin.list_orders(status=\"delivered\")",
+      "r2 = baemin.post_review(order_id=r1[0].id, rating=5, text=\"양념이 달지 않고 바삭해요\")",
+      "r3 = baemin.list_reviews(store_id=r1[0].store_id)"
+    ],
+    "expect": [
+      "양념이 달지 않고"
+    ]
+  },
+  {
+    "id": "baemin-5",
+    "app": "baemin",
+    "request": "와플집 영업시간이랑 후기 보고 찜해줘",
+    "given": "",
+    "plan": [
+      "r1 = baemin.search_stores(query=\"와플\")",
+      "r2 = baemin.get_store(store_id=r1[0].id)",
+      "r3 = baemin.list_reviews(store_id=r1[0].id, min_rating=4)",
+      "r4 = baemin.save_store(store_id=r1[0].id)",
+      "r5 = baemin.list_saved_stores()"
+    ],
+    "expect": [
+      "구름와플"
+    ],
+    "followups": [
+      {
+        "tap": "찜 해제",
+        "plan": [
+          "r1 = baemin.save_store(store_id=\"bm2\", saved=False)",
+          "r2 = baemin.list_saved_stores()"
+        ],
+        "expect_not": [
+          "골목옛날통닭"
+        ],
+        "after_writes": 0
+      }
+    ]
+  },
+  {
+    "id": "baemin-6",
+    "app": "baemin",
+    "request": "배달 주소에 할머니 댁 추가해줘, 서울 은평구 불광로 20",
+    "given": "",
+    "plan": [
+      "r1 = baemin.add_address(label=\"할머니 댁\", address=\"서울 은평구 불광로 20\")",
+      "r2 = baemin.list_addresses()"
+    ],
+    "expect": [
+      "할머니 댁",
+      "불광로 20"
+    ]
+  }
+]

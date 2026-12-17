@@ -1,0 +1,172 @@
+[
+  {
+    "id": "semantic_scholar-1",
+    "app": "semantic_scholar",
+    "request": "Find recent papers about AI feedback for students and cite the best one in APA.",
+    "given": "",
+    "plan": [
+      "r1 = semantic_scholar.search_papers(query=\"AI feedback students\", year_from=2023, field=\"Computer Science\")",
+      "r2 = semantic_scholar.get_paper(paper_id=r1[0].id)",
+      "r3 = semantic_scholar.get_citation(paper_id=r1[0].id)"
+    ],
+    "expect": [
+      "Madeupson, S., & Mockford, I. (2025)"
+    ],
+    "followups": [
+      {
+        "tap": "BibTeX",
+        "plan": [
+          "r1 = semantic_scholar.get_citation(paper_id=\"p12\", style=\"BibTeX\")"
+        ],
+        "expect": [
+          "@article{madeupson2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semantic_scholar-2",
+    "app": "semantic_scholar",
+    "request": "Which papers cite the school-year sleep habits study, and what does it build on?",
+    "given": "",
+    "plan": [
+      "r1 = semantic_scholar.search_papers(query=\"sleep habits school year\", limit=1)",
+      "r2 = semantic_scholar.list_references(paper_id=r1[0].id)",
+      "r3 = semantic_scholar.list_citations(paper_id=r1[0].id)"
+    ],
+    "expect": [
+      "Eight Hours or Six"
+    ],
+    "followups": [
+      {
+        "tap": "Alert me about new citations",
+        "plan": [
+          "r1 = semantic_scholar.create_alert(type=\"citations\", target=\"p2\")",
+          "r2 = semantic_scholar.list_alerts()"
+        ],
+        "expect": [
+          "New citations of Sleep Habits"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semantic_scholar-3",
+    "app": "semantic_scholar",
+    "request": "Show me what Iris Mockford has published and who she works with.",
+    "given": "",
+    "plan": [
+      "r1 = semantic_scholar.search_authors(query=\"Iris Mockford\")",
+      "r2 = semantic_scholar.get_author(author_id=r1[0].id)",
+      "r3 = semantic_scholar.list_author_papers(author_id=r1[0].id)"
+    ],
+    "expect": [
+      "Spaced Practice"
+    ],
+    "followups": [
+      {
+        "tap": "Follow this author",
+        "plan": [
+          "r1 = semantic_scholar.create_alert(type=\"author\", target=\"au3\")",
+          "r2 = semantic_scholar.list_alerts()"
+        ],
+        "expect": [
+          "New papers by Iris Mockford"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semantic_scholar-4",
+    "app": "semantic_scholar",
+    "request": "Make a library folder called Heat and climate and save the cool roofs paper there.",
+    "given": "",
+    "plan": [
+      "r1 = semantic_scholar.search_papers(query=\"cool roofs\")",
+      "r2 = semantic_scholar.create_library_folder(name=\"Heat and climate\")",
+      "r3 = semantic_scholar.save_paper(paper_id=r1[0].id, folder=r2.id)",
+      "r4 = semantic_scholar.list_library_papers(folder=r2.id)"
+    ],
+    "expect": [
+      "Cool Roofs"
+    ],
+    "followups": [
+      {
+        "tap": "Delete the Reading list folder",
+        "plan": [
+          "r1 = semantic_scholar.delete_library_folder(name=\"Reading list\")",
+          "r2 = semantic_scholar.list_library_folders()"
+        ],
+        "expect_not": [
+          "Reading list"
+        ]
+      },
+      {
+        "tap": "Remove spaced practice from my reading list",
+        "plan": [
+          "r1 = semantic_scholar.save_paper(paper_id=\"p9\", folder=\"Reading list\", saved=False)",
+          "r2 = semantic_scholar.list_library_papers()"
+        ],
+        "expect_not": [
+          "Spaced Practice"
+        ],
+        "after_writes": 1
+      }
+    ]
+  },
+  {
+    "id": "semantic_scholar-5",
+    "app": "semantic_scholar",
+    "request": "Recommend more papers like the ones I saved for my science presentation.",
+    "given": "",
+    "plan": [
+      "r1 = semantic_scholar.list_library_papers(folder=\"Science presentation\")",
+      "r2 = semantic_scholar.list_recommended_papers(paper_ids=[r1[0].id])"
+    ],
+    "expect": [
+      "Sleep and Learning in Adolescents"
+    ],
+    "expect_not": [
+      "Sleep Habits and Memory"
+    ]
+  },
+  {
+    "id": "semantic_scholar-6",
+    "app": "semantic_scholar",
+    "request": "Find exact sentences I can quote about longer sleep and memory.",
+    "given": "",
+    "plan": [
+      "r1 = semantic_scholar.search_snippets(query=\"longer sleep memory\")"
+    ],
+    "expect": [
+      "higher memory score"
+    ],
+    "followups": [
+      {
+        "tap": "Only from my two papers",
+        "plan": [
+          "r1 = semantic_scholar.search_snippets(query=\"sleep memory\", paper_ids=[\"p1\", \"p3\"])"
+        ],
+        "expect_not": [
+          "School Year"
+        ]
+      },
+      {
+        "tap": "Stop my sleep alert",
+        "plan": [
+          "r1 = semantic_scholar.delete_alert(alert_id=\"al1\")",
+          "r3 = semantic_scholar.list_alerts()"
+        ],
+        "expect": [
+          "Topic: memory"
+        ],
+        "expect_not": [
+          "Topic: sleep"
+        ],
+        "setup": [
+          "r2 = semantic_scholar.create_alert(type=\"topic\", target=\"memory\")"
+        ]
+      }
+    ]
+  }
+]

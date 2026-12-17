@@ -1,0 +1,213 @@
+[
+  {
+    "id": "kakaotalk-1",
+    "app": "kakaotalk",
+    "request": "안 읽은 톡 뭐 왔어?",
+    "given": "",
+    "plan": [
+      "r1 = kakaotalk.list_chats(unread_only=True)",
+      "r2 = kakaotalk.list_messages(chat_id=r1[0].id)"
+    ],
+    "followups": [
+      {
+        "tap": "답장 보내기",
+        "plan": [
+          "r1 = kakaotalk.send_message(chat_id=\"k7\", text=\"김치찌개 좋아요!\")",
+          "r2 = kakaotalk.list_messages(chat_id=\"k7\")"
+        ],
+        "expect": [
+          "김치찌개 좋아요!"
+        ]
+      },
+      {
+        "tap": "메시지에 하트",
+        "plan": [
+          "r1 = kakaotalk.add_reaction(message_id=\"m17\", reaction=\"하트\")",
+          "r2 = kakaotalk.list_messages(chat_id=\"k7\")"
+        ],
+        "expect": [
+          "하트",
+          "Minseo"
+        ]
+      },
+      {
+        "tap": "읽음 처리",
+        "plan": [
+          "r1 = kakaotalk.update_chat(chat_id=\"k7\", mark_read=True)",
+          "r2 = kakaotalk.list_chats(unread_only=True)"
+        ],
+        "expect": [
+          "Jaeseung"
+        ],
+        "expect_not": [
+          "우리 가족"
+        ]
+      },
+      {
+        "tap": "보낸 메시지 삭제",
+        "plan": [
+          "r2 = kakaotalk.delete_message(message_id=\"message-1\")",
+          "r3 = kakaotalk.list_messages(chat_id=\"k7\")"
+        ],
+        "expect_not": [
+          "잘못 보냄"
+        ],
+        "setup": [
+          "r1 = kakaotalk.send_message(chat_id=\"k7\", text=\"잘못 보냄\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakaotalk-2",
+    "app": "kakaotalk",
+    "request": "곧 생일인 친구한테 2만원 이하 케이크 선물 보내줘",
+    "given": "카카오페이 연결됨",
+    "plan": [
+      "r1 = kakaotalk.list_friends(sort=\"birthday\")",
+      "r2 = kakaotalk.search_gifts(query=\"케이크\", max_price=20000)",
+      "r3 = kakaotalk.send_gift(friend=r1[0].name, gift_id=r2[0].id, message=\"생일 축하해!\")",
+      "r4 = kakaotalk.list_gifts(direction=\"sent\")"
+    ],
+    "expect": [
+      "Geonwoo",
+      "초코 조각 케이크 세트",
+      "생일 축하해!"
+    ],
+    "followups": [
+      {
+        "tap": "안 쓴 받은 선물",
+        "plan": [
+          "r1 = kakaotalk.list_gifts(direction=\"received\", unused_only=True)"
+        ],
+        "expect": [
+          "카페라떼 2잔"
+        ],
+        "expect_not": [
+          "문화상품권"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakaotalk-3",
+    "app": "kakaotalk",
+    "request": "Jaeseung이랑 Jiho 초대해서 '과학 발표 준비' 단톡방 만들고 공지로 '자료는 금요일까지' 올려줘",
+    "given": "",
+    "plan": [
+      "r1 = kakaotalk.create_chat(friends=[\"Jaeseung\", \"Jiho\"], name=\"과학 발표 준비\")",
+      "r2 = kakaotalk.post_notice(chat_id=r1.id, text=\"자료는 금요일까지\")",
+      "r3 = kakaotalk.list_chats(query=\"과학 발표\")"
+    ],
+    "expect": [
+      "과학 발표 준비",
+      "자료는 금요일까지",
+      "Jiho"
+    ],
+    "followups": [
+      {
+        "tap": "수빈 초대",
+        "plan": [
+          "r2 = kakaotalk.invite_friends(chat_id=\"chat-1\", friends=[\"수빈\"])",
+          "r3 = kakaotalk.list_chats(query=\"과학 발표\")"
+        ],
+        "expect": [
+          "수빈"
+        ]
+      },
+      {
+        "tap": "상단 고정, 알림 끄기",
+        "plan": [
+          "r1 = kakaotalk.update_chat(chat_id=\"k5\", is_pinned=True, is_muted=True)",
+          "r2 = kakaotalk.list_chats(query=\"토요일\")"
+        ],
+        "expect": [
+          "\"is_pinned\": true",
+          "\"is_muted\": true"
+        ]
+      },
+      {
+        "tap": "나가기",
+        "plan": [
+          "r1 = kakaotalk.leave_chat(chat_id=\"k6\")",
+          "r2 = kakaotalk.list_chats(type=\"group\")"
+        ],
+        "expect": [
+          "토요일 저녁 모임"
+        ],
+        "expect_not": [
+          "로봇 동아리"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakaotalk-4",
+    "app": "kakaotalk",
+    "request": "토요일 저녁 모임 투표에서 나는 파스타공방에 투표할래",
+    "given": "저녁 모임 채팅방에 식당 투표가 있음",
+    "plan": [
+      "r1 = kakaotalk.list_chats(query=\"저녁 모임\", type=\"group\")",
+      "r2 = kakaotalk.list_polls(chat_id=r1[0].id)",
+      "r3 = kakaotalk.update_poll_vote(poll_id=r2[0].id, option=\"파스타공방\")",
+      "r4 = kakaotalk.list_polls(chat_id=r1[0].id)"
+    ],
+    "expect": [
+      "Minseo"
+    ],
+    "followups": [
+      {
+        "tap": "새 투표",
+        "plan": [
+          "r1 = kakaotalk.create_poll(chat_id=\"k5\", question=\"만나는 시간은?\", options=[\"6시\", \"7시\"])",
+          "r2 = kakaotalk.list_polls(chat_id=\"k5\")"
+        ],
+        "expect": [
+          "만나는 시간은?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakaotalk-5",
+    "app": "kakaotalk",
+    "request": "로봇 동아리방에 다음 주 월요일 오후 5시 부품 점검 일정 올려줘",
+    "given": "",
+    "plan": [
+      "r1 = kakaotalk.list_chats(query=\"로봇 동아리\", type=\"group\")",
+      "r2 = kakaotalk.create_event(chat_id=r1[0].id, title=\"부품 점검\", date=\"2026-12-21\", time=\"17:00\", place=\"과학실\")",
+      "r3 = kakaotalk.list_events(chat_id=r1[0].id)"
+    ],
+    "expect": [
+      "부품 점검",
+      "2026-12-21"
+    ],
+    "followups": [
+      {
+        "tap": "일정 삭제",
+        "plan": [
+          "r1 = kakaotalk.delete_event(event_id=\"ke1\")",
+          "r2 = kakaotalk.list_events()"
+        ],
+        "expect": [
+          "농구 연습"
+        ],
+        "expect_not": [
+          "로봇 동아리 회의"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakaotalk-6",
+    "app": "kakaotalk",
+    "request": "단톡에서 연습 시간 얘기한 메시지 찾아줘",
+    "given": "",
+    "plan": [
+      "r1 = kakaotalk.list_messages(query=\"연습\")"
+    ],
+    "expect": [
+      "내일 연습 6시 맞지?"
+    ]
+  }
+]
