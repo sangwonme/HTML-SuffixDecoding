@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "x-apple_pay-1",
+  "app": "apple_pay",
+  "request": "What seat did I get for the Winter Indie Concert on Sunday?"
+ },
+ {
+  "id": "x-apple_pay-2",
+  "app": "apple_pay",
+  "request": "Which cards are in my Wallet, and which one is the default?"
+ },
+ {
+  "id": "x-apple_pay-3",
+  "app": "apple_pay",
+  "request": "List my recent Apple Pay purchases on the KB check card"
+ },
+ {
+  "id": "x-apple_pay-4",
+  "app": "apple_pay",
+  "request": "Is my Sinchon Fitness membership still valid? When does it expire?"
+ },
+ {
+  "id": "x-apple_pay-5",
+  "app": "apple_pay",
+  "request": "I can't make the Light and Shadow Exhibition, remove that ticket from Wallet"
+ },
+ {
+  "id": "x-apple_pay-6",
+  "app": "apple_pay",
+  "request": "Turn off the double-click side button shortcut for Apple Pay"
+ },
+ {
+  "id": "x-hana_bank-1",
+  "app": "hana_bank",
+  "request": "When does my 하나 정기적금 mature, and how much is in it now?"
+ },
+ {
+  "id": "x-hana_bank-2",
+  "app": "hana_bank",
+  "request": "Which 예금 products can I join for just 6 months?"
+ },
+ {
+  "id": "x-hana_bank-3",
+  "app": "hana_bank",
+  "request": "When did rent last go out of my Hana account?"
+ },
+ {
+  "id": "x-hana_bank-4",
+  "app": "hana_bank",
+  "request": "What's Caitlin's account number in my saved recipients?"
+ },
+ {
+  "id": "x-hana_bank-5",
+  "app": "hana_bank",
+  "request": "Move 200,000 won from Hana into my Toss Bank account"
+ },
+ {
+  "id": "x-hana_bank-6",
+  "app": "hana_bank",
+  "request": "Sign me up for 하나 단기 적금, 100,000 won a month for 6 months"
+ },
+ {
+  "id": "x-kakaopay-1",
+  "app": "kakaopay",
+  "request": "How much KakaoPay money do I have, and which bank is it linked to?"
+ },
+ {
+  "id": "x-kakaopay-2",
+  "app": "kakaopay",
+  "request": "What did I pay for with KakaoPay in November?"
+ },
+ {
+  "id": "x-kakaopay-3",
+  "app": "kakaopay",
+  "request": "How many stamps do I have on my 빵굽는집 card?"
+ },
+ {
+  "id": "x-kakaopay-4",
+  "app": "kakaopay",
+  "request": "Did Jiho ever pay back the taxi money I asked for?"
+ },
+ {
+  "id": "x-kakaopay-5",
+  "app": "kakaopay",
+  "request": "Cash out my whole KakaoPay balance to my bank account"
+ },
+ {
+  "id": "x-kakaopay-6",
+  "app": "kakaopay",
+  "request": "Send Caitlin 6,000 won on KakaoPay for the bubble tea"
+ },
+ {
+  "id": "x-kb_bank-1",
+  "app": "kb_bank",
+  "request": "How has the yen moved over the last 3 months?"
+ },
+ {
+  "id": "x-kb_bank-2",
+  "app": "kb_bank",
+  "request": "Is the KB exchange counter at 김포공항 open on weekends, and till when?"
+ },
+ {
+  "id": "x-kb_bank-3",
+  "app": "kb_bank",
+  "request": "What foreign cash is sitting in my KB wallet, and what's it worth in won?"
+ },
+ {
+  "id": "x-kb_bank-4",
+  "app": "kb_bank",
+  "request": "How much have I saved in my 주택청약 account so far?"
+ },
+ {
+  "id": "x-kb_bank-5",
+  "app": "kb_bank",
+  "request": "Alert me if the dollar climbs above 1,420 won"
+ },
+ {
+  "id": "x-kb_bank-6",
+  "app": "kb_bank",
+  "request": "Send 엄마 30,000 won from my KB account, memo 장보기"
+ },
+ {
+  "id": "x-toss-1",
+  "app": "toss",
+  "request": "Where did most of my money go in November?"
+ },
+ {
+  "id": "x-toss-2",
+  "app": "toss",
+  "request": "Any automatic transfers set to go out soon?"
+ },
+ {
+  "id": "x-toss-3",
+  "app": "toss",
+  "request": "What are the balances on all my linked bank accounts?"
+ },
+ {
+  "id": "x-toss-4",
+  "app": "toss",
+  "request": "Total up what I've sent Jiho through Toss this year"
+ },
+ {
+  "id": "x-toss-5",
+  "app": "toss",
+  "request": "Pin Jiho to the top of my Toss recipients"
+ },
+ {
+  "id": "x-toss-6",
+  "app": "toss",
+  "request": "Push my rent transfer back to January 2nd"
+ },
+ {
+  "id": "x-tmoney-1",
+  "app": "tmoney",
+  "request": "Count my trips to 강남역 so far in December"
+ },
+ {
+  "id": "x-tmoney-2",
+  "app": "tmoney",
+  "request": "Where did my T-mileage points come from?"
+ },
+ {
+  "id": "x-tmoney-3",
+  "app": "tmoney",
+  "request": "Have I ever bought a 기후동행카드? When did I use it?"
+ },
+ {
+  "id": "x-tmoney-4",
+  "app": "tmoney",
+  "request": "How many top-ups did I do in November?"
+ },
+ {
+  "id": "x-tmoney-5",
+  "app": "tmoney",
+  "request": "Buy the 3-day 기후동행카드 starting this Saturday"
+ },
+ {
+  "id": "x-tmoney-6",
+  "app": "tmoney",
+  "request": "About to catch the bus, put 10,000 won on my Tmoney"
+ },
+ {
+  "id": "x-coupang-1",
+  "app": "coupang",
+  "request": "Has my refund for the broken umbrella gone through yet?"
+ },
+ {
+  "id": "x-coupang-2",
+  "app": "coupang",
+  "request": "Which of my coupons work on a 25,000 won order?"
+ },
+ {
+  "id": "x-coupang-3",
+  "app": "coupang",
+  "request": "Cheapest laundry detergent that comes with Rocket delivery?"
+ },
+ {
+  "id": "x-coupang-4",
+  "app": "coupang",
+  "request": "Does the foldable laptop stand ship free, and how many are left?"
+ },
+ {
+  "id": "x-coupang-5",
+  "app": "coupang",
+  "request": "Order the 3kg dog food now, just leave it at the door"
+ },
+ {
+  "id": "x-coupang-6",
+  "app": "coupang",
+  "request": "Save the 65W USB-C charger to my wishlist for later"
+ },
+ {
+  "id": "x-temu-1",
+  "app": "temu",
+  "request": "What are buyers saying about the Noise Reducing Earbuds?"
+ },
+ {
+  "id": "x-temu-2",
+  "app": "temu",
+  "request": "Which colors does the Stackable Storage Box 3-Pack come in?"
+ },
+ {
+  "id": "x-temu-3",
+  "app": "temu",
+  "request": "Check the status of my shockproof case return"
+ },
+ {
+  "id": "x-temu-4",
+  "app": "temu",
+  "request": "Do I have any Temu coupons expiring soon?"
+ },
+ {
+  "id": "x-temu-5",
+  "app": "temu",
+  "request": "Leave the Silicone Phone Case a 5-star review, it fits perfectly"
+ },
+ {
+  "id": "x-temu-6",
+  "app": "temu",
+  "request": "Move the Foldable Desk Lamp from my wishlist into my cart, in black"
+ },
+ {
+  "id": "x-musinsa-1",
+  "app": "musinsa",
+  "request": "When will the 와이드 슬랙스 I ordered Monday arrive?"
+ },
+ {
+  "id": "x-musinsa-2",
+  "app": "musinsa",
+  "request": "How's my 코듀로이 팬츠 exchange going?"
+ },
+ {
+  "id": "x-musinsa-3",
+  "app": "musinsa",
+  "request": "What's the 라운드 니트 made of?"
+ },
+ {
+  "id": "x-musinsa-4",
+  "app": "musinsa",
+  "request": "What do M-size buyers say about the fit of the 퀼팅 패딩?"
+ },
+ {
+  "id": "x-musinsa-5",
+  "app": "musinsa",
+  "request": "Rate the gray 에센셜 오버핏 후드티 I bought in November 4 stars"
+ },
+ {
+  "id": "x-musinsa-6",
+  "app": "musinsa",
+  "request": "Unlike the 경량 숏패딩, I already got one"
+ },
+ {
+  "id": "x-oliveyoung-1",
+  "app": "oliveyoung",
+  "request": "How do I use the 비타민C 세럼 I saved, and what's in it?"
+ },
+ {
+  "id": "x-oliveyoung-2",
+  "app": "oliveyoung",
+  "request": "What do oily-skin reviewers think of the 커버 쿠션 21호?"
+ },
+ {
+  "id": "x-oliveyoung-3",
+  "app": "oliveyoung",
+  "request": "How far am I from the next Olive Young membership tier?"
+ },
+ {
+  "id": "x-oliveyoung-4",
+  "app": "oliveyoung",
+  "request": "What's the cheapest multivitamin on Olive Young?"
+ },
+ {
+  "id": "x-oliveyoung-5",
+  "app": "oliveyoung",
+  "request": "Leave 4 stars on the 탈모 케어 샴푸 from October, it's gentle on my scalp"
+ },
+ {
+  "id": "x-oliveyoung-6",
+  "app": "oliveyoung",
+  "request": "Bump the sheet masks in my cart up to 3 packs"
+ },
+ {
+  "id": "x-kurly-1",
+  "app": "kurly",
+  "request": "What chicken do you have for 닭볶음탕?"
+ },
+ {
+  "id": "x-kurly-2",
+  "app": "kurly",
+  "request": "How long does the 그릭요거트 stay fresh after delivery?"
+ },
+ {
+  "id": "x-kurly-3",
+  "app": "kurly",
+  "request": "How much did yesterday's Kurly order cost in total?"
+ },
+ {
+  "id": "x-kurly-4",
+  "app": "kurly",
+  "request": "Is the 밀푀유나베 밀키트 I saved still discounted?"
+ },
+ {
+  "id": "x-kurly-5",
+  "app": "kurly",
+  "request": "Drop the frozen blueberries from my cart"
+ },
+ {
+  "id": "x-kurly-6",
+  "app": "kurly",
+  "request": "Give the 포기김치 from this morning's delivery 5 stars, tasted homemade"
+ },
+ {
+  "id": "x-baemin-1",
+  "app": "baemin",
+  "request": "Which of my coupons can I use at 화덕피자 온도?"
+ },
+ {
+  "id": "x-baemin-2",
+  "app": "baemin",
+  "request": "What's on the menu at 마늘치킨연구소?"
+ },
+ {
+  "id": "x-baemin-3",
+  "app": "baemin",
+  "request": "How much have I spent on Baemin delivery this month?"
+ },
+ {
+  "id": "x-baemin-4",
+  "app": "baemin",
+  "request": "Any delivered orders I still haven't reviewed?"
+ },
+ {
+  "id": "x-baemin-5",
+  "app": "baemin",
+  "request": "Put a 김치찌개 and a 제육볶음 from 든든한솥밥 in my cart"
+ },
+ {
+  "id": "x-baemin-6",
+  "app": "baemin",
+  "request": "Send a 탕수육 소 from 홍등반점 to my school, and ask the rider to call when outside"
+ },
+ {
+  "id": "x-starbucks-1",
+  "app": "starbucks",
+  "request": "Which Starbucks near me lets me bring my dog?"
+ },
+ {
+  "id": "x-starbucks-2",
+  "app": "starbucks",
+  "request": "Which has more caffeine, a grande 콜드 브루 or a grande 바닐라 크림 콜드 브루?"
+ },
+ {
+  "id": "x-starbucks-3",
+  "app": "starbucks",
+  "request": "What did I get at Starbucks recently?"
+ },
+ {
+  "id": "x-starbucks-4",
+  "app": "starbucks",
+  "request": "Is 스타벅스 홍대입구점 open late tonight? I need parking too"
+ },
+ {
+  "id": "x-starbucks-5",
+  "app": "starbucks",
+  "request": "Trade some of my stars for a size-up coupon"
+ },
+ {
+  "id": "x-starbucks-6",
+  "app": "starbucks",
+  "request": "Send Jiho a 카라멜 마키아또 as a thank-you for the latte gift"
+ },
+ {
+  "id": "x-mcdonalds-1",
+  "app": "mcdonalds",
+  "request": "Until what time can I get an Egg McMuffin?"
+ },
+ {
+  "id": "x-mcdonalds-2",
+  "app": "mcdonalds",
+  "request": "Which McDonald's around here is open 24 hours?"
+ },
+ {
+  "id": "x-mcdonalds-3",
+  "app": "mcdonalds",
+  "request": "What did I order last time from McDonald's?"
+ },
+ {
+  "id": "x-mcdonalds-4",
+  "app": "mcdonalds",
+  "request": "Compare the sodium in a 빅맥 and a 더블 치즈버거"
+ },
+ {
+  "id": "x-mcdonalds-5",
+  "app": "mcdonalds",
+  "request": "Add two 맥너겟 10조각 and a 제로 콜라 to my mobile order"
+ },
+ {
+  "id": "x-mcdonalds-6",
+  "app": "mcdonalds",
+  "request": "Get a 맥스파이시 상하이 버거 set delivered to my place from 신촌점"
+ },
+ {
+  "id": "x-catchtable-1",
+  "app": "catchtable",
+  "request": "What restaurant bookings do I have coming up?"
+ },
+ {
+  "id": "x-catchtable-2",
+  "app": "catchtable",
+  "request": "Does 스시마루 have parking, and which day is it closed?"
+ },
+ {
+  "id": "x-catchtable-3",
+  "app": "catchtable",
+  "request": "What's the signature dish at 파스타공방, and how much is it?"
+ },
+ {
+  "id": "x-catchtable-4",
+  "app": "catchtable",
+  "request": "Which restaurants have I saved on Catchtable?"
+ },
+ {
+  "id": "x-catchtable-5",
+  "app": "catchtable",
+  "request": "Push my 연남화로 dinner back an hour"
+ },
+ {
+  "id": "x-catchtable-6",
+  "app": "catchtable",
+  "request": "Give 파스타공방 4 stars: the truffle pasta was great but it was loud"
+ },
+ {
+  "id": "x-recipes10k-1",
+  "app": "recipes10k",
+  "request": "I've only got 15 minutes, any easy snack recipes?"
+ },
+ {
+  "id": "x-recipes10k-2",
+  "app": "recipes10k",
+  "request": "Walk me through 소갈비찜, scaled down to 2 servings"
+ },
+ {
+  "id": "x-recipes10k-3",
+  "app": "recipes10k",
+  "request": "What do people say about the 닭볶음탕 recipe?"
+ },
+ {
+  "id": "x-recipes10k-4",
+  "app": "recipes10k",
+  "request": "What's still unchecked on my shopping list?"
+ },
+ {
+  "id": "x-recipes10k-5",
+  "app": "recipes10k",
+  "request": "Scrap the 베이컨 크림파스타 recipe for the weekend"
+ },
+ {
+  "id": "x-recipes10k-6",
+  "app": "recipes10k",
+  "request": "Follow 주말셰프 so I see their new recipes"
+ },
+ {
+  "id": "x-cgv-1",
+  "app": "cgv",
+  "request": "What special screens does CGV 신촌아트레온 have, and how much is parking?"
+ },
+ {
+  "id": "x-cgv-2",
+  "app": "cgv",
+  "request": "Who directed 마지막 탐사선, and who's in the cast?"
+ },
+ {
+  "id": "x-cgv-3",
+  "app": "cgv",
+  "request": "Did anyone dislike 자정의 도서관? Show me the negative reviews"
+ },
+ {
+  "id": "x-cgv-4",
+  "app": "cgv",
+  "request": "How many more movies until I reach the next CGV tier?"
+ },
+ {
+  "id": "x-cgv-5",
+  "app": "cgv",
+  "request": "Take 눈 오는 간이역 off my want-to-see list"
+ },
+ {
+  "id": "x-cgv-6",
+  "app": "cgv",
+  "request": "Order 나초와 치즈 and a 레몬에이드 for pickup at CGV 신촌아트레온 with my snack coupon"
+ },
+ {
+  "id": "x-planfit-1",
+  "app": "planfit",
+  "request": "How do I do a 루마니안 데드리프트 without hurting my back?"
+ },
+ {
+  "id": "x-planfit-2",
+  "app": "planfit",
+  "request": "Which cable exercises target the back?"
+ },
+ {
+  "id": "x-planfit-3",
+  "app": "planfit",
+  "request": "Has my muscle mass gone up since early November?"
+ },
+ {
+  "id": "x-planfit-4",
+  "app": "planfit",
+  "request": "What goal and level is Planfit set to for me right now?"
+ },
+ {
+  "id": "x-planfit-5",
+  "app": "planfit",
+  "request": "Do my 집에서 맨몸 운동 routine on Saturday instead of the plan"
+ },
+ {
+  "id": "x-planfit-6",
+  "app": "planfit",
+  "request": "The weights feel too light, bump my level up to 고급"
+ },
+ {
+  "id": "x-dreami-1",
+  "app": "dreami",
+  "request": "What time should I go to bed tonight to hit my sleep goal?"
+ },
+ {
+  "id": "x-dreami-2",
+  "app": "dreami",
+  "request": "What white noise sounds do you have for falling asleep?"
+ },
+ {
+  "id": "x-dreami-3",
+  "app": "dreami",
+  "request": "Is sleep tracking running right now?"
+ },
+ {
+  "id": "x-dreami-4",
+  "app": "dreami",
+  "request": "Which nights in the past two weeks did I note caffeine?"
+ },
+ {
+  "id": "x-dreami-5",
+  "app": "dreami",
+  "request": "Turn on my weekend 9 a.m. alarm"
+ },
+ {
+  "id": "x-dreami-6",
+  "app": "dreami",
+  "request": "Play 핑크 노이즈 for an hour"
+ },
+ {
+  "id": "x-calm-1",
+  "app": "calm",
+  "request": "How far along am I in 7 Days of Calm?"
+ },
+ {
+  "id": "x-calm-2",
+  "app": "calm",
+  "request": "Find a breathing exercise that takes 5 minutes or less"
+ },
+ {
+  "id": "x-calm-3",
+  "app": "calm",
+  "request": "What's in my Calm favorites?"
+ },
+ {
+  "id": "x-calm-4",
+  "app": "calm",
+  "request": "Which Calm reminders do I have turned on?"
+ },
+ {
+  "id": "x-calm-5",
+  "app": "calm",
+  "request": "Check in as stressed, finals are next week"
+ },
+ {
+  "id": "x-calm-6",
+  "app": "calm",
+  "request": "Put on Deep Focus Beats while I study"
+ },
+ {
+  "id": "x-myfitnesspal-1",
+  "app": "myfitnesspal",
+  "request": "How many calories do I have left today?"
+ },
+ {
+  "id": "x-myfitnesspal-2",
+  "app": "myfitnesspal",
+  "request": "Is 라면 really that high in sodium?"
+ },
+ {
+  "id": "x-myfitnesspal-3",
+  "app": "myfitnesspal",
+  "request": "What did I have for dinner last night?"
+ },
+ {
+  "id": "x-myfitnesspal-4",
+  "app": "myfitnesspal",
+  "request": "Find a snack under 150 calories"
+ },
+ {
+  "id": "x-myfitnesspal-5",
+  "app": "myfitnesspal",
+  "request": "I did 45 minutes of yoga after class, add it"
+ },
+ {
+  "id": "x-myfitnesspal-6",
+  "app": "myfitnesspal",
+  "request": "I logged 250 ml of water by mistake, take it off"
+ },
+ {
+  "id": "x-pinkdiary-1",
+  "app": "pinkdiary",
+  "request": "Which days this month am I likely fertile?"
+ },
+ {
+  "id": "x-pinkdiary-2",
+  "app": "pinkdiary",
+  "request": "How long have my periods been lasting lately?"
+ },
+ {
+  "id": "x-pinkdiary-3",
+  "app": "pinkdiary",
+  "request": "Did I take my iron pill yesterday?"
+ },
+ {
+  "id": "x-pinkdiary-4",
+  "app": "pinkdiary",
+  "request": "What symptoms did I have during my last period?"
+ },
+ {
+  "id": "x-pinkdiary-5",
+  "app": "pinkdiary",
+  "request": "Turn on the ovulation day reminder at 8 a.m."
+ },
+ {
+  "id": "x-pinkdiary-6",
+  "app": "pinkdiary",
+  "request": "I stopped taking vitamin D, delete that reminder"
+ },
+ {
+  "id": "x-naver_map-1",
+  "app": "naver_map",
+  "request": "Is any pharmacy still open near me?"
+ },
+ {
+  "id": "x-naver_map-2",
+  "app": "naver_map",
+  "request": "How much does a perm cost at 봄날헤어 신촌점?"
+ },
+ {
+  "id": "x-naver_map-3",
+  "app": "naver_map",
+  "request": "Does 온기식당 have parking, and which day is it closed?"
+ },
+ {
+  "id": "x-naver_map-4",
+  "app": "naver_map",
+  "request": "Which spots did I save in my 공부 folder?"
+ },
+ {
+  "id": "x-naver_map-5",
+  "app": "naver_map",
+  "request": "Can I book a seat at 조용한책상 신촌점 tomorrow afternoon?"
+ },
+ {
+  "id": "x-naver_map-6",
+  "app": "naver_map",
+  "request": "Leave a 4-star review for my dentist visit last month: quick and painless"
+ },
+ {
+  "id": "x-tmap-1",
+  "app": "tmap",
+  "request": "Has there been an accident on 올림픽대로 this morning?"
+ },
+ {
+  "id": "x-tmap-2",
+  "app": "tmap",
+  "request": "Find a fast EV charger around 코엑스 with a free plug"
+ },
+ {
+  "id": "x-tmap-3",
+  "app": "tmap",
+  "request": "How's traffic on 경부고속도로 heading out of Seoul?"
+ },
+ {
+  "id": "x-tmap-4",
+  "app": "tmap",
+  "request": "Which car does Tmap have on file for me, and what mileage does it assume?"
+ },
+ {
+  "id": "x-tmap-5",
+  "app": "tmap",
+  "request": "Grandma moved, change the 할머니 댁 favorite to 수원 영통구청"
+ },
+ {
+  "id": "x-tmap-6",
+  "app": "tmap",
+  "request": "I drive a 레이 now, it's a 경차. Update my car"
+ },
+ {
+  "id": "x-subway-1",
+  "app": "subway",
+  "request": "Which exit at 이태원 has an elevator?"
+ },
+ {
+  "id": "x-subway-2",
+  "app": "subway",
+  "request": "List the stations on 신분당선 and where I can transfer"
+ },
+ {
+  "id": "x-subway-3",
+  "app": "subway",
+  "request": "I left my umbrella on a train. What's the lost and found number at 시청?"
+ },
+ {
+  "id": "x-subway-4",
+  "app": "subway",
+  "request": "Which lines can I catch at 왕십리?"
+ },
+ {
+  "id": "x-subway-5",
+  "app": "subway",
+  "request": "Buzz me 5 minutes before a 6호선 train pulls into 공덕 toward 합정"
+ },
+ {
+  "id": "x-subway-6",
+  "app": "subway",
+  "request": "I'm riding 공항철도 to 김포공항, wake me 2 minutes before my stop"
+ },
+ {
+  "id": "x-smart_bus-1",
+  "app": "smart_bus",
+  "request": "List every stop the 470 makes, in order"
+ },
+ {
+  "id": "x-smart_bus-2",
+  "app": "smart_bus",
+  "request": "Which buses stop at 코엑스?"
+ },
+ {
+  "id": "x-smart_bus-3",
+  "app": "smart_bus",
+  "request": "Which cities besides Seoul does the bus app cover?"
+ },
+ {
+  "id": "x-smart_bus-4",
+  "app": "smart_bus",
+  "request": "Did the 강남역 stop for the 146 move?"
+ },
+ {
+  "id": "x-smart_bus-5",
+  "app": "smart_bus",
+  "request": "I'm on the 273 to 종로2가, alert me 2 minutes before my stop"
+ },
+ {
+  "id": "x-smart_bus-6",
+  "app": "smart_bus",
+  "request": "Save the 해운대해수욕장 stop in Busan to my favorites"
+ },
+ {
+  "id": "x-modu_parking-1",
+  "app": "modu_parking",
+  "request": "Where is my upcoming parking reservation, and for what time?"
+ },
+ {
+  "id": "x-modu_parking-2",
+  "app": "modu_parking",
+  "request": "Are the reviews any good for the lot I booked for Sunday?"
+ },
+ {
+  "id": "x-modu_parking-3",
+  "app": "modu_parking",
+  "request": "Does the lot I'm parked in right now have an EV charger?"
+ },
+ {
+  "id": "x-modu_parking-4",
+  "app": "modu_parking",
+  "request": "Which car is set as my default for parking?"
+ },
+ {
+  "id": "x-modu_parking-5",
+  "app": "modu_parking",
+  "request": "Add 2 hours to my parking booking on December 20"
+ },
+ {
+  "id": "x-modu_parking-6",
+  "app": "modu_parking",
+  "request": "Take 신촌역 공영주차장 off my saved lots"
+ },
+ {
+  "id": "x-kakao_t-1",
+  "app": "kakao_t",
+  "request": "Roughly how much would it cost to ride to DDP from here?"
+ },
+ {
+  "id": "x-kakao_t-2",
+  "app": "kakao_t",
+  "request": "Who drove my last taxi, and what was the plate number?"
+ },
+ {
+  "id": "x-kakao_t-3",
+  "app": "kakao_t",
+  "request": "Which of my past rides haven't I rated yet?"
+ },
+ {
+  "id": "x-kakao_t-4",
+  "app": "kakao_t",
+  "request": "What payment methods are saved on Kakao T?"
+ },
+ {
+  "id": "x-kakao_t-5",
+  "app": "kakao_t",
+  "request": "Give my November 14 ride home from 서울역 three stars"
+ },
+ {
+  "id": "x-kakao_t-6",
+  "app": "kakao_t",
+  "request": "Reserve a 블랙 from 학교 to 롯데월드타워 on December 24 at 6 p.m."
+ },
+ {
+  "id": "x-google_maps-1",
+  "app": "google_maps",
+  "request": "Is the National Museum of Korea wheelchair accessible, and when does it close?"
+ },
+ {
+  "id": "x-google_maps-2",
+  "app": "google_maps",
+  "request": "Read me the harshest reviews of Starbucks Sinchon"
+ },
+ {
+  "id": "x-google_maps-3",
+  "app": "google_maps",
+  "request": "Who can see my live location right now?"
+ },
+ {
+  "id": "x-google_maps-4",
+  "app": "google_maps",
+  "request": "Where am I right now? Give me the exact address"
+ },
+ {
+  "id": "x-google_maps-5",
+  "app": "google_maps",
+  "request": "Save Bukchon Hanok Village to a new list called Winter trip"
+ },
+ {
+  "id": "x-google_maps-6",
+  "app": "google_maps",
+  "request": "Post a 4-star review of Chorok Kitchen: great rice bowl, slow service"
+ },
+ {
+  "id": "x-visitseoul-1",
+  "app": "visitseoul",
+  "request": "Which day is 연남 도자기 공방 closed, and how long does a class take?"
+ },
+ {
+  "id": "x-visitseoul-2",
+  "app": "visitseoul",
+  "request": "Do I need to book ahead for 홍대 인디 음악의 밤?"
+ },
+ {
+  "id": "x-visitseoul-3",
+  "app": "visitseoul",
+  "request": "Where's the meeting point for my walking tour on the 27th?"
+ },
+ {
+  "id": "x-visitseoul-4",
+  "app": "visitseoul",
+  "request": "Are there walking tours with a Chinese-speaking guide?"
+ },
+ {
+  "id": "x-visitseoul-5",
+  "app": "visitseoul",
+  "request": "Push my 겨울방학 궁궐 나들이 plan back a week to January 16"
+ },
+ {
+  "id": "x-visitseoul-6",
+  "app": "visitseoul",
+  "request": "Bookmark the 궁궐과 한옥 역사 코스 course"
+ },
+ {
+  "id": "x-nalssi-1",
+  "app": "nalssi",
+  "request": "Is today a good day to wash my car?"
+ },
+ {
+  "id": "x-nalssi-2",
+  "app": "nalssi",
+  "request": "What phase is the moon in tonight?"
+ },
+ {
+  "id": "x-nalssi-3",
+  "app": "nalssi",
+  "request": "Which weather notifications do I have set up?"
+ },
+ {
+  "id": "x-nalssi-4",
+  "app": "nalssi",
+  "request": "How humid is it in 제주 right now, and which way is the wind blowing?"
+ },
+ {
+  "id": "x-nalssi-5",
+  "app": "nalssi",
+  "request": "Turn the official weather alert notification I switched off back on"
+ },
+ {
+  "id": "x-nalssi-6",
+  "app": "nalssi",
+  "request": "Warn me at 9 p.m. whenever a sudden temperature drop is coming"
+ },
+ {
+  "id": "x-windy-1",
+  "app": "windy",
+  "request": "What's the air pressure and humidity at 북한산 right now?"
+ },
+ {
+  "id": "x-windy-2",
+  "app": "windy",
+  "request": "List my favorite spots on Windy"
+ },
+ {
+  "id": "x-windy-3",
+  "app": "windy",
+  "request": "When will each of my wind alerts next trigger?"
+ },
+ {
+  "id": "x-windy-4",
+  "app": "windy",
+  "request": "Show the temperature map around 협재해수욕장 tomorrow at noon"
+ },
+ {
+  "id": "x-windy-5",
+  "app": "windy",
+  "request": "Tell me when the wind at 경포해변 calms down below 3 m/s"
+ },
+ {
+  "id": "x-windy-6",
+  "app": "windy",
+  "request": "Add 송정해수욕장 to my saved spots, I'm surfing there next month"
+ },
+ {
+  "id": "x-misemise-1",
+  "app": "misemise",
+  "request": "Which hour tomorrow morning has the cleanest air for a run?"
+ },
+ {
+  "id": "x-misemise-2",
+  "app": "misemise",
+  "request": "Were there any ultrafine dust alerts in 대구 over the past month?"
+ },
+ {
+  "id": "x-misemise-3",
+  "app": "misemise",
+  "request": "How much sulfur dioxide and carbon monoxide is in 울산's air?"
+ },
+ {
+  "id": "x-misemise-4",
+  "app": "misemise",
+  "request": "Where are the air measuring stations around 마포구?"
+ },
+ {
+  "id": "x-misemise-5",
+  "app": "misemise",
+  "request": "Send me a daily air report for 마포구 every weekday at 8 a.m."
+ },
+ {
+  "id": "x-misemise-6",
+  "app": "misemise",
+  "request": "Take 부산 off my saved locations in 미세미세"
+ },
+ {
+  "id": "x-multtae-1",
+  "app": "multtae",
+  "request": "I'm heading to 안면도 방포항 on Saturday. Will it be windy or rainy there?"
+ },
+ {
+  "id": "x-multtae-2",
+  "app": "multtae",
+  "request": "How many 우럭 have I logged so far?"
+ },
+ {
+  "id": "x-multtae-3",
+  "app": "multtae",
+  "request": "What's the water temperature at 제주 애월항 today?"
+ },
+ {
+  "id": "x-multtae-4",
+  "app": "multtae",
+  "request": "Which fishing points at 강릉 사천진항 have parking and a toilet?"
+ },
+ {
+  "id": "x-multtae-5",
+  "app": "multtae",
+  "request": "Turn off my 을왕리 만조 alarm for now"
+ },
+ {
+  "id": "x-multtae-6",
+  "app": "multtae",
+  "request": "Delete the 망둥어 catch I logged at 대부도 in October"
+ },
+ {
+  "id": "x-kbs_news-1",
+  "app": "kbs_news",
+  "request": "Any news from Busan today?"
+ },
+ {
+  "id": "x-kbs_news-2",
+  "app": "kbs_news",
+  "request": "Read me the full story on strawberry prices dropping"
+ },
+ {
+  "id": "x-kbs_news-3",
+  "app": "kbs_news",
+  "request": "What's the status of my tip about the park streetlights?"
+ },
+ {
+  "id": "x-kbs_news-4",
+  "app": "kbs_news",
+  "request": "Which KBS news shows air on weekends, and when do they start?"
+ },
+ {
+  "id": "x-kbs_news-5",
+  "app": "kbs_news",
+  "request": "Switch my disaster alerts to Jeju, I'm flying there tomorrow"
+ },
+ {
+  "id": "x-kbs_news-6",
+  "app": "kbs_news",
+  "request": "Turn on a reminder for 주간 뉴스 돋보기"
+ },
+ {
+  "id": "x-bbc_news-1",
+  "app": "bbc_news",
+  "request": "Which Business story is most read right now?"
+ },
+ {
+  "id": "x-bbc_news-2",
+  "app": "bbc_news",
+  "request": "Play the newest episode of The Daily Explainer"
+ },
+ {
+  "id": "x-bbc_news-3",
+  "app": "bbc_news",
+  "request": "Open the BBC story about night trains coming back"
+ },
+ {
+  "id": "x-bbc_news-4",
+  "app": "bbc_news",
+  "request": "Which topics am I following on BBC?"
+ },
+ {
+  "id": "x-bbc_news-5",
+  "app": "bbc_news",
+  "request": "Remove the lunch walk article from my saved list"
+ },
+ {
+  "id": "x-bbc_news-6",
+  "app": "bbc_news",
+  "request": "Mute BBC notifications from 11pm to 7am"
+ },
+ {
+  "id": "x-newneek-1",
+  "app": "newneek",
+  "request": "How did readers vote on the weekend sleep poll?"
+ },
+ {
+  "id": "x-newneek-2",
+  "app": "newneek",
+  "request": "Which Newneek topics have the most issues?"
+ },
+ {
+  "id": "x-newneek-3",
+  "app": "newneek",
+  "request": "What are the most popular economy issues on Newneek?"
+ },
+ {
+  "id": "x-newneek-4",
+  "app": "newneek",
+  "request": "Has Newneek covered anything about ocean trash?"
+ },
+ {
+  "id": "x-newneek-5",
+  "app": "newneek",
+  "request": "Unfollow the environment topic, it's too much for me"
+ },
+ {
+  "id": "x-newneek-6",
+  "app": "newneek",
+  "request": "Take the AI labeling piece out of my saved list"
+ },
+ {
+  "id": "x-daum-1",
+  "app": "daum",
+  "request": "What has 시민저널 published today?"
+ },
+ {
+  "id": "x-daum-2",
+  "app": "daum",
+  "request": "Did any of my keyword alerts catch news today?"
+ },
+ {
+  "id": "x-daum-3",
+  "app": "daum",
+  "request": "Open the 25-minute timer post in 공부하는 사람들"
+ },
+ {
+  "id": "x-daum-4",
+  "app": "daum",
+  "request": "Which articles have I saved on Daum?"
+ },
+ {
+  "id": "x-daum-5",
+  "app": "daum",
+  "request": "Unsubscribe me from 한빛일보"
+ },
+ {
+  "id": "x-daum-6",
+  "app": "daum",
+  "request": "Comment on the 시험 일주일 전 계획표 cafe post: thanks, this helps a lot"
+ },
+ {
+  "id": "x-pressreader-1",
+  "app": "pressreader",
+  "request": "How much space are my downloaded issues taking up?"
+ },
+ {
+  "id": "x-pressreader-2",
+  "app": "pressreader",
+  "request": "Play the audio of the article about how plants know the time"
+ },
+ {
+  "id": "x-pressreader-3",
+  "app": "pressreader",
+  "request": "How many articles are in each of my collections?"
+ },
+ {
+  "id": "x-pressreader-4",
+  "app": "pressreader",
+  "request": "How often does 길 위에서 come out, and what's it about?"
+ },
+ {
+  "id": "x-pressreader-5",
+  "app": "pressreader",
+  "request": "Unfollow 한빛일보 on PressReader, I never read it"
+ },
+ {
+  "id": "x-pressreader-6",
+  "app": "pressreader",
+  "request": "Save the story about the old tram depot market to Read later"
+ },
+ {
+  "id": "x-substack-1",
+  "app": "substack",
+  "request": "Which Substack writers do I follow, and on what plan?"
+ },
+ {
+  "id": "x-substack-2",
+  "app": "substack",
+  "request": "How much is a paid subscription to Odd Maps?"
+ },
+ {
+  "id": "x-substack-3",
+  "app": "substack",
+  "request": "How long is the 'Why every map is wrong' post, and how many likes does it have?"
+ },
+ {
+  "id": "x-substack-4",
+  "app": "substack",
+  "request": "Did anyone I follow write about 김치?"
+ },
+ {
+  "id": "x-substack-5",
+  "app": "substack",
+  "request": "Mark 'How a program forgets' as unread, I didn't finish it"
+ },
+ {
+  "id": "x-substack-6",
+  "app": "substack",
+  "request": "Take 'Read the error message' off my saved list"
+ },
+ {
+  "id": "x-kakaotalk-1",
+  "app": "kakaotalk",
+  "request": "Any plans shared in my chats over the next two weeks?"
+ },
+ {
+  "id": "x-kakaotalk-2",
+  "app": "kakaotalk",
+  "request": "What gifts have I sent on KakaoTalk before?"
+ },
+ {
+  "id": "x-kakaotalk-3",
+  "app": "kakaotalk",
+  "request": "What's Jiho's status message lately?"
+ },
+ {
+  "id": "x-kakaotalk-4",
+  "app": "kakaotalk",
+  "request": "What did Mom and Dad say in the family chat this morning?"
+ },
+ {
+  "id": "x-kakaotalk-5",
+  "app": "kakaotalk",
+  "request": "Rename the 토요일 저녁 모임 chat to Saturday Crew"
+ },
+ {
+  "id": "x-kakaotalk-6",
+  "app": "kakaotalk",
+  "request": "Send Geonwoo a coffee coupon to thank him for the homework help"
+ },
+ {
+  "id": "x-discord-1",
+  "app": "discord",
+  "request": "What's pinned in the exam-prep channel?"
+ },
+ {
+  "id": "x-discord-2",
+  "app": "discord",
+  "request": "Did Jiho send me anything in Discord DMs?"
+ },
+ {
+  "id": "x-discord-3",
+  "app": "discord",
+  "request": "Did anyone answer whether problem 6 is due tomorrow?"
+ },
+ {
+  "id": "x-discord-4",
+  "app": "discord",
+  "request": "Which Discord channels do I have muted?"
+ },
+ {
+  "id": "x-discord-5",
+  "app": "discord",
+  "request": "Unmute the Game Night lobby, I don't want to miss invites"
+ },
+ {
+  "id": "x-discord-6",
+  "app": "discord",
+  "request": "Unpin the old parts list message in Science Club, it's outdated"
+ },
+ {
+  "id": "x-band-1",
+  "app": "band",
+  "request": "Who said they can't make the 연습 경기 on the 26th?"
+ },
+ {
+  "id": "x-band-2",
+  "app": "band",
+  "request": "Which bands am I in, and who leads each one?"
+ },
+ {
+  "id": "x-band-3",
+  "app": "band",
+  "request": "Did anyone find the lost gym clothes in my class band?"
+ },
+ {
+  "id": "x-band-4",
+  "app": "band",
+  "request": "Is 도윤 a member of my basketball club band?"
+ },
+ {
+  "id": "x-band-5",
+  "app": "band",
+  "request": "Count me in for the library book-sorting volunteer day"
+ },
+ {
+  "id": "x-band-6",
+  "app": "band",
+  "request": "Like Jaeseung's post about the new basketballs"
+ },
+ {
+  "id": "x-instagram-1",
+  "app": "instagram",
+  "request": "What did Caitlin say in her last Instagram message?"
+ },
+ {
+  "id": "x-instagram-2",
+  "app": "instagram",
+  "request": "How many followers does Seoul Walks have?"
+ },
+ {
+  "id": "x-instagram-3",
+  "app": "instagram",
+  "request": "Did anyone mention me in a story recently?"
+ },
+ {
+  "id": "x-instagram-4",
+  "app": "instagram",
+  "request": "Show Jiho's latest photos"
+ },
+ {
+  "id": "x-instagram-5",
+  "app": "instagram",
+  "request": "Follow Plant Corner back"
+ },
+ {
+  "id": "x-instagram-6",
+  "app": "instagram",
+  "request": "Delete my old late night soldering post"
+ },
+ {
+  "id": "x-tiktok-1",
+  "app": "tiktok",
+  "request": "What's saved in my TikTok favorites?"
+ },
+ {
+  "id": "x-tiktok-2",
+  "app": "tiktok",
+  "request": "How many views did my own TikToks get?"
+ },
+ {
+  "id": "x-tiktok-3",
+  "app": "tiktok",
+  "request": "Any creators who do desk makeovers on a budget?"
+ },
+ {
+  "id": "x-tiktok-4",
+  "app": "tiktok",
+  "request": "Which #streetfood videos have the most views?"
+ },
+ {
+  "id": "x-tiktok-5",
+  "app": "tiktok",
+  "request": "Unfollow Court Drills on TikTok"
+ },
+ {
+  "id": "x-tiktok-6",
+  "app": "tiktok",
+  "request": "Rename my poster video to 'KSEF poster speedrun'"
+ },
+ {
+  "id": "x-threads-1",
+  "app": "threads",
+  "request": "Who's followed me on Threads lately?"
+ },
+ {
+  "id": "x-threads-2",
+  "app": "threads",
+  "request": "Pull up everything I bookmarked on Threads"
+ },
+ {
+  "id": "x-threads-3",
+  "app": "threads",
+  "request": "What are people replying to Jiho's film roll post?"
+ },
+ {
+  "id": "x-threads-4",
+  "app": "threads",
+  "request": "How many followers does Bus Window have?"
+ },
+ {
+  "id": "x-threads-5",
+  "app": "threads",
+  "request": "Repost Slow Reader's post about finishing a book"
+ },
+ {
+  "id": "x-threads-6",
+  "app": "threads",
+  "request": "Delete my old 'everything is on fire' post from November"
+ },
+ {
+  "id": "x-google_calendar-1",
+  "app": "google_calendar",
+  "request": "Where's my dentist appointment, and what time should I be there?"
+ },
+ {
+  "id": "x-google_calendar-2",
+  "app": "google_calendar",
+  "request": "Who's going to the holiday party on the 24th?"
+ },
+ {
+  "id": "x-google_calendar-3",
+  "app": "google_calendar",
+  "request": "Find me a free two-hour gap before Christmas to go gift shopping"
+ },
+ {
+  "id": "x-google_calendar-4",
+  "app": "google_calendar",
+  "request": "Who else can see my calendars?"
+ },
+ {
+  "id": "x-google_calendar-5",
+  "app": "google_calendar",
+  "request": "Put a video call with Geonwoo on Monday at 8 p.m. to go over the slides"
+ },
+ {
+  "id": "x-google_calendar-6",
+  "app": "google_calendar",
+  "request": "Let Caitlin see when I'm busy on my Personal calendar, but no details"
+ },
+ {
+  "id": "x-gmail-1",
+  "app": "gmail",
+  "request": "Which emails did I star?"
+ },
+ {
+  "id": "x-gmail-2",
+  "app": "gmail",
+  "request": "What did the School Office say about winter break?"
+ },
+ {
+  "id": "x-gmail-3",
+  "app": "gmail",
+  "request": "Do I have unread emails with attachments?"
+ },
+ {
+  "id": "x-gmail-4",
+  "app": "gmail",
+  "request": "When does Movie Club voting close?"
+ },
+ {
+  "id": "x-gmail-5",
+  "app": "gmail",
+  "request": "Reply to Jiho's dinner email: Thursday works, let's get tteokbokki"
+ },
+ {
+  "id": "x-gmail-6",
+  "app": "gmail",
+  "request": "Forward Coach Lim's practice times to Jaeseung"
+ },
+ {
+  "id": "x-google_drive-1",
+  "app": "google_drive",
+  "request": "Which files has Jaeseung shared with me?"
+ },
+ {
+  "id": "x-google_drive-2",
+  "app": "google_drive",
+  "request": "How many files are in each of my Drive folders?"
+ },
+ {
+  "id": "x-google_drive-3",
+  "app": "google_drive",
+  "request": "How much is the hotel in our winter trip budget?"
+ },
+ {
+  "id": "x-google_drive-4",
+  "app": "google_drive",
+  "request": "What did Caitlin note on the sleep data spreadsheet?"
+ },
+ {
+  "id": "x-google_drive-5",
+  "app": "google_drive",
+  "request": "Rename my Math formulas PDF to 'Math formulas - finals'"
+ },
+ {
+  "id": "x-google_drive-6",
+  "app": "google_drive",
+  "request": "Let Caitlin comment on my trade routes essay"
+ },
+ {
+  "id": "x-notion-1",
+  "app": "notion",
+  "request": "Which books on my reading list did I finish, and how did I rate them?"
+ },
+ {
+  "id": "x-notion-2",
+  "app": "notion",
+  "request": "What did I write in my weekly journal?"
+ },
+ {
+  "id": "x-notion-3",
+  "app": "notion",
+  "request": "What are my notes for the essay revision task?"
+ },
+ {
+  "id": "x-notion-4",
+  "app": "notion",
+  "request": "How much has the club spent so far, and who paid for what?"
+ },
+ {
+  "id": "x-notion-5",
+  "app": "notion",
+  "request": "I started A Short History of Maps, set it to Reading"
+ },
+ {
+  "id": "x-notion-6",
+  "app": "notion",
+  "request": "Tick off 'Ask parents' on the winter trip page"
+ },
+ {
+  "id": "x-calculator-1",
+  "app": "calculator",
+  "request": "Take 15% off 89,000 won. What do I pay?"
+ },
+ {
+  "id": "x-calculator-2",
+  "app": "calculator",
+  "request": "How many pyeong is an 84 square meter apartment?"
+ },
+ {
+  "id": "x-calculator-3",
+  "app": "calculator",
+  "request": "What weekday is March 1, 2027?"
+ },
+ {
+  "id": "x-calculator-4",
+  "app": "calculator",
+  "request": "Is 221 a prime number?"
+ },
+ {
+  "id": "x-calculator-5",
+  "app": "calculator",
+  "request": "Right triangle with legs 5 and 12: how long is the hypotenuse?"
+ },
+ {
+  "id": "x-calculator-6",
+  "app": "calculator",
+  "request": "What's sin 30 plus cos 60?"
+ },
+ {
+  "id": "x-google_search-1",
+  "app": "google_search",
+  "request": "How far away is the Moon from Earth?"
+ },
+ {
+  "id": "x-google_search-2",
+  "app": "google_search",
+  "request": "Look up tips for learning with spaced repetition"
+ },
+ {
+  "id": "x-google_search-3",
+  "app": "google_search",
+  "request": "Which search alerts am I getting emails for?"
+ },
+ {
+  "id": "x-google_search-4",
+  "app": "google_search",
+  "request": "Open my Travel collection of saved pages"
+ },
+ {
+  "id": "x-google_search-5",
+  "app": "google_search",
+  "request": "Email me as soon as there's news on the amateur basketball league"
+ },
+ {
+  "id": "x-google_search-6",
+  "app": "google_search",
+  "request": "Wipe my entire search history"
+ },
+ {
+  "id": "x-proton_vpn-1",
+  "app": "proton_vpn",
+  "request": "When does my Proton VPN plan renew?"
+ },
+ {
+  "id": "x-proton_vpn-2",
+  "app": "proton_vpn",
+  "request": "Which Frankfurt server has the lowest ping right now?"
+ },
+ {
+  "id": "x-proton_vpn-3",
+  "app": "proton_vpn",
+  "request": "Are there Secure Core servers in Switzerland?"
+ },
+ {
+  "id": "x-proton_vpn-4",
+  "app": "proton_vpn",
+  "request": "How long was I on the Singapore server earlier this month?"
+ },
+ {
+  "id": "x-proton_vpn-5",
+  "app": "proton_vpn",
+  "request": "Switch my VPN protocol to WireGuard"
+ },
+ {
+  "id": "x-proton_vpn-6",
+  "app": "proton_vpn",
+  "request": "Have the VPN connect automatically when my phone starts"
+ },
+ {
+  "id": "x-google_classroom-1",
+  "app": "google_classroom",
+  "request": "When's my next English class, and what room is it in?"
+ },
+ {
+  "id": "x-google_classroom-2",
+  "app": "google_classroom",
+  "request": "How many words does my book review draft need?"
+ },
+ {
+  "id": "x-google_classroom-3",
+  "app": "google_classroom",
+  "request": "Who's in my History class?"
+ },
+ {
+  "id": "x-google_classroom-4",
+  "app": "google_classroom",
+  "request": "Pull up the vertex form notes from Math"
+ },
+ {
+  "id": "x-google_classroom-5",
+  "app": "google_classroom",
+  "request": "Answer Geonwoo on the math announcement: yes, it's problems 1 to 12"
+ },
+ {
+  "id": "x-google_classroom-6",
+  "app": "google_classroom",
+  "request": "I finished the quadratic functions worksheet, turn it in"
+ },
+ {
+  "id": "x-semantic_scholar-1",
+  "app": "semantic_scholar",
+  "request": "What were the limitations of the cool roofs study?"
+ },
+ {
+  "id": "x-semantic_scholar-2",
+  "app": "semantic_scholar",
+  "request": "Any research on blue light and how plants grow?"
+ },
+ {
+  "id": "x-semantic_scholar-3",
+  "app": "semantic_scholar",
+  "request": "Who are the most cited researchers at the Pretend Institute of Psychology?"
+ },
+ {
+  "id": "x-semantic_scholar-4",
+  "app": "semantic_scholar",
+  "request": "What's in my Reading list folder right now?"
+ },
+ {
+  "id": "x-semantic_scholar-5",
+  "app": "semantic_scholar",
+  "request": "Email me whenever new papers on microplastics come out"
+ },
+ {
+  "id": "x-semantic_scholar-6",
+  "app": "semantic_scholar",
+  "request": "Add the caffeine and bedtime paper to my Reading list"
+ },
+ {
+  "id": "x-catchtable+kakaotalk-1",
+  "app": "catchtable+kakaotalk",
+  "request": "Send Jiho the 스시마루 menu with prices and ask if he's up for it Friday"
+ },
+ {
+  "id": "x-catchtable+kakao_t-1",
+  "app": "catchtable+kakao_t",
+  "request": "Reserve a taxi that gets me to my 연남화로 dinner reservation on time"
+ },
+ {
+  "id": "x-modu_parking+google_maps-1",
+  "app": "modu_parking+google_maps",
+  "request": "From the parking lot I reserved for Saturday, is walking or transit quicker to 롯데월드?"
+ },
+ {
+  "id": "x-visitseoul+misemise-1",
+  "app": "visitseoul+misemise",
+  "request": "Thinking of the 북촌 전통 놀이 체험 this weekend. What's the dust forecast in 종로 those days?"
+ },
+ {
+  "id": "x-multtae+naver_map-1",
+  "app": "multtae+naver_map",
+  "request": "Which fishing point at 대부도 방아머리 has a toilet, and is there a 편의점 nearby?"
+ },
+ {
+  "id": "x-musinsa+toss-1",
+  "app": "musinsa+toss",
+  "request": "Do I have enough in my Toss account to cover what's in my Musinsa cart?"
+ },
+ {
+  "id": "x-gmail+google_calendar-1",
+  "app": "gmail+google_calendar",
+  "request": "Professor Han gave me a deadline in his essay feedback email. Put it on my calendar."
+ },
+ {
+  "id": "x-google_drive+gmail-1",
+  "app": "google_drive+gmail",
+  "request": "Geonwoo is stuck on math, so email him my Math formulas PDF from Drive"
+ },
+ {
+  "id": "x-google_classroom+google_drive-1",
+  "app": "google_classroom+google_drive",
+  "request": "Start a Google Doc for my English book review draft with the assignment's requirements at the top"
+ },
+ {
+  "id": "x-google_calendar+notion-1",
+  "app": "google_calendar+notion",
+  "request": "Create a Notion task to brainstorm topics, due the day before my Science club planning meeting"
+ },
+ {
+  "id": "x-bbc_news+kakaotalk-1",
+  "app": "bbc_news+kakaotalk",
+  "request": "Share the BBC piece about students' icy-path sensor in the 로봇 동아리 chat"
+ },
+ {
+  "id": "x-newneek+discord-1",
+  "app": "newneek+discord",
+  "request": "DM Caitlin on Discord the newneek explainer about labeling AI-written text"
+ },
+ {
+  "id": "x-planfit+myfitnesspal-1",
+  "app": "planfit+myfitnesspal",
+  "request": "Am I eating enough protein for how much I've lifted this week?"
+ },
+ {
+  "id": "x-dreami+calm-1",
+  "app": "dreami+calm",
+  "request": "Set my Calm bedtime reminder to match the bedtime my sleep tracker recommends"
+ },
+ {
+  "id": "x-smart_bus+subway-1",
+  "app": "smart_bus+subway",
+  "request": "Out in 광화문 tonight: which runs later back to 신촌, the last bus or the last subway?"
+ },
+ {
+  "id": "x-tmoney+subway-1",
+  "app": "tmoney+subway",
+  "request": "Left my earphones on this morning's subway. Which lost and found covers the station I got off at?"
+ },
+ {
+  "id": "x-cgv+google_calendar-1",
+  "app": "cgv+google_calendar",
+  "request": "Put my Christmas Eve movie booking on my calendar and tell me if it clashes with anything"
+ },
+ {
+  "id": "x-kakaotalk+starbucks-1",
+  "app": "kakaotalk+starbucks",
+  "request": "Whose birthday is coming up next? Gift them a grande 카라멜 마키아또 from Starbucks"
+ },
+ {
+  "id": "x-recipes10k+kurly-1",
+  "app": "recipes10k+kurly",
+  "request": "Pull up the 닭볶음탕 recipe and add its main ingredients to my Kurly cart"
+ },
+ {
+  "id": "x-toss+starbucks-1",
+  "app": "toss+starbucks",
+  "request": "Check my café spending this month and my Starbucks card balance"
+ }
+]

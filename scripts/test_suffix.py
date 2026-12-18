@@ -1,5 +1,6 @@
 """Checks for suffix decoding, without Gemma's weights.  Usage: .venv/bin/python scripts/test_suffix.py
 A tiny random model with Gemma 4's real layer code stands in; it tests exactness, not speed or quality."""
+import importlib.util
 import json
 import random
 import sys
@@ -126,7 +127,7 @@ def test_build():
     import build_cache
     from genui.stub_model import stub
     todo = build_cache.requests()
-    assert len(todo) > 300 and not any(str(i).isdigit() or i.startswith("S") for i, _ in todo)
+    assert len(todo) > 300 and not any(str(i).isdigit() or i.startswith("S") for i, *_ in todo)
 
     def model(stage, prompt, context):
         bad = stage == "plan" and context["request"] == todo[1][1]
@@ -136,14 +137,17 @@ def test_build():
         tmp = Path(tmp)
         build_cache.build(model, todo[:2], tmp); build_cache.build(model, todo[:4], tmp)
         read = lambda n: [json.loads(x) for x in (tmp / n).read_text(encoding="utf-8").splitlines()]
-        assert [x["id"] for x in read("done.jsonl")] == [i for i, _ in todo[:4]]
-        assert [x["id"] for x in read("plan.jsonl")] == [i for k, (i, _) in enumerate(todo[:4]) if k != 1]
-        assert {x["id"] for x in read("ui.jsonl")} == {i for k, (i, _) in enumerate(todo[:4]) if k != 1}
+        assert [x["id"] for x in read("done.jsonl")] == [i for i, *_ in todo[:4]]
+        assert [x["id"] for x in read("plan.jsonl") if "/" not in x["id"]] == [i for k, (i, *_) in enumerate(todo[:4]) if k != 1]
+        assert {x["id"] for x in read("ui.jsonl") if "/" not in x["id"]} == {i for k, (i, *_) in enumerate(todo[:4]) if k != 1}
     print("ok  cache building")
 
 
 if __name__ == "__main__":
     test_matching()
     test_build()
-    test_exact()
-    test_cost_and_threads()
+    if importlib.util.find_spec("mlx") is None:  # the engine tests use a tiny MLX model (Apple Silicon only)
+        print("skip  engine tests: no mlx")
+    else:
+        test_exact()
+        test_cost_and_threads()

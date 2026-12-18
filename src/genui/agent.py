@@ -11,6 +11,7 @@ import re
 import time
 from datetime import date, timedelta
 from html.parser import HTMLParser
+from pathlib import Path
 
 from . import plan
 from .api import _core
@@ -40,16 +41,27 @@ Now: {now}. Dates: {days}. User: {user}, home {home}.
 User: {request}
 {error}Calls:"""
 
-UI_PROMPT = """Write one mobile screen that answers the user's request, in the language of the request.
-Use only these tags: section h1 h2 h3 p strong small ul ol li img table tr th td progress form label input select option textarea button.
-No styles, scripts or links. class may be: big, good, bad, muted. Start with <section> and end with </section>.
-Write the HTML on one line without indentation. Show only values from the data. A button does one next request; put the id it needs in it: <button name="restaurant_id" value="ct1">Book</button>.
-Put inputs that belong to a button in the same form, with a name. For a web or app link use <button name="open" value="URL">.
-{confirm}
+UI_PROMPT = """Write one mobile screen that answers the user's request. Keep it short: a title, at most one short sentence, then the content.
+Use only these tags: section h1 h2 p strong small ul li img form label input select option button.
+No styles, scripts or links. class may be: big, good, bad, muted. Start with <section> and end with </section>, all on one line.
+Show only the values from the data that answer the request: no ids, no tables, no fields the user did not ask for, at most 5 items.
+A button does one next request; put the id it needs in it. Put inputs that belong to a button in the same form, with a name. For a web or app link use <button name="open" value="URL">.
+
+Examples:
+Answer: <section><h1>Tomorrow in Seoul</h1><p class="big">3° / -4°</p><p>Snow, 60% chance</p><button name="day" value="2026-12-18">Hourly forecast</button></section>
+List: <section><h1>Korean restaurants</h1><ul><li><strong>Onggi</strong> <small>4.6 · 18,000 won</small><button name="restaurant_id" value="ct1">Book</button></li><li><strong>Hanok</strong> <small>4.3 · 22,000 won</small><button name="restaurant_id" value="ct4">Book</button></li></ul></section>
+Waiting for confirmation (the system adds the final button): <section><h1>Send money</h1><p>To <strong>Jaeseung</strong></p><p class="big">15,000 won</p><form><label>Memo <input name="memo" value="dinner"></label><button name="edit" value="t1">Edit</button></form></section>
+Done: <section><h1 class="good">Sent</h1><p>15,000 won to Jaeseung</p><button name="open" value="toss://history">See history</button></section>
+Nothing found: <section><h1>No posts found</h1><p class="muted">Try another word.</p></section>
+{app_examples}{confirm}
+Write in {lang}.
 User: {request}
 Data:
 {data}
 Screen:"""
+
+EXAMPLES_FILE = Path(__file__).resolve().parents[2] / "data" / "ui_examples.json"  # one teacher-written screen per app
+APP_EXAMPLES = {a: e["html"] for a, e in json.loads(EXAMPLES_FILE.read_text(encoding="utf-8")).items()} if EXAMPLES_FILE.exists() else {}
 
 CONFIRM_NOTE = ("The last item in the data is waiting for the user's confirmation and has NOT happened yet. Show what will happen "
                 "and let the user edit it. Do not add a final send, pay or confirm button: the system shows it below your screen.")
@@ -242,7 +254,9 @@ class Agent:
             p = run.pending
             data.append({"waiting_for_confirmation": f"{p['app']}.{p['function']}", "arguments": p["arguments"], "summary": p["preview"]["summary"]})
         text = "\n".join(_short(d, RESULT_CHARS) for d in data)
-        page = self._ask("ui", UI_PROMPT.format(request=s.request, data=text, confirm=CONFIRM_NOTE if run.pending else note), log, emit,
+        page = self._ask("ui", UI_PROMPT.format(request=s.request, data=text, confirm=CONFIRM_NOTE if run.pending else note,
+                                                lang="Korean" if re.search("[가-힣]", s.request) else "English",
+                                                app_examples="".join(f"Example for {a}: {APP_EXAMPLES[a]}\n" for a in dict.fromkeys(c["app"] for c in run.calls) if a in APP_EXAMPLES)), log, emit,
                          request=s.request, data=data)
         s.run = run
         if not run.pending:

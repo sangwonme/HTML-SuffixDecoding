@@ -258,3 +258,6 @@ GenerativeUI/
 - 변경: 4단계를 PC 대신 이 맥에서 MLX로 한다. SD 엔진과 캐시 생성 스크립트 준비됨. 디스크와 메모리를 확보하면 10개로 시험하고 전체 캐시를 만든다(`KSEF_REVISION.md` §14).
 - 변경: 이 맥에서는 SD 없는 Gemma로 계획과 화면 품질만 본다(첫 실행 완료, `KSEF_REVISION.md` §15). 캐시 생성과 속도 측정은 RTX 4070 PC에서 한다. 그 전에 정할 것: 앱 이름이 없는 요청의 처리, 프롬프트 확정.
 - 완료: 타이핑 데모(`KSEF_REVISION.md` §16). 예시 5개를 실제 Gemma로 확인했다. 남은 일: Gemma가 만든 화면의 버튼을 눌러 이어지는지 확인.
+- 2026-12-17 (RTX 4070 SUPER PC): PC용 SD 엔진(`gemma_model.py`: gemma/tree/ours, 정적 KV 캐시 + CUDA 그래프, C(1) 147→28 ms), 캐시 생성(`build_cache.py`: use case + 후속 탭 + 추가 요청 350개), 지연 측정(`bench_sd.py`, `sd_chain.sh`). 팀 51개 기록 완료. 캐시 673개 중 479개 완료 후 메모리 부족으로 중단(WSL 11 GB + GPU 메모리가 시스템 RAM으로 넘침). 남은 일: 캐시 나머지 194개, GPU 지연 측정 3회, 전체 캐시로 CPU 재생 분석 재실행. NOTES.md "2026-12-17".
+- 2026-12-18: 캐시 673/673 완성, GPU 실측 완료. ours는 gemma 대비 1.80배(요청당 15.1→8.4초, 유의), 캐시의 몫은 tree 대비 20%(유의). `runs/sd_bench/report.md`, `runs/study/cache_replay.md`, NOTES.md 2026-12-17 절. 다음 할 일: 품질(요구사항 충족) 비교, KSEF_REVISION §8의 수치 갱신.
+- 2026-12-18 v2 완료: 화면 호출 1회 12.2초(v1 gemma) → 1.85초(v2 ours). 프롬프트 효과 3.6배, SD 1.84배. 다음 할 일: v1과 v2 품질 비교(요구사항 충족률), 팀 코드나 프롬프트가 오면 같은 조건으로 재측정.

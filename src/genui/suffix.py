@@ -20,10 +20,10 @@ class Cache:
     def __init__(self, seqs):
         rows = []
         for s in seqs:
-            a = np.full(len(s) + DEPTH, -1, np.int32)
+            a = np.full(len(s) + DEPTH, -1, np.int64)  # int64: searchsorted on int32 casts the column every time (50x slower)
             a[:len(s)] = s
             rows.append(np.lib.stride_tricks.sliding_window_view(a, DEPTH)[:len(s)])
-        w = np.concatenate(rows) if rows else np.zeros((0, DEPTH), np.int32)
+        w = np.concatenate(rows) if rows else np.zeros((0, DEPTH), np.int64)
         self.w = w[np.lexsort(w.T[::-1])]
         self.best = {}
 

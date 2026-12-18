@@ -37,3 +37,6 @@ runs/usertest/
 
 # Editor caches
 .vscode/
+
+# Prompts of the cache build (large, rebuilt by scripts/build_cache.py)
+runs/cache*/prompts.jsonl

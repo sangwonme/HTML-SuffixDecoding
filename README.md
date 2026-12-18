@@ -42,6 +42,8 @@ GenerativeUI/
 Not in git: `models/` (Gemma weights, 47 GB), `data/raw/` (2.4 GB), `data/processed/train_pool.jsonl` (81 MB; shipped as `train_pool.jsonl.gz`, 7.7 MB), `data/processed/screenshots/`, `.venv/`, `.cache/`, `*.pkl`. See `runs/repo_audit.md`.
 
 ## Quick reproduction
+**Generative UI demo + suffix decoding cache (current work): see [SETUP.md](SETUP.md).** The steps below are for the earlier HTML-generation study.
+
 Reference environment: Windows 11, RTX 4070 12 GB, Python 3.11 managed by uv. All CPU-only analyses (study, retrieval) run without a GPU.
 
 ```bash

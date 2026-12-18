@@ -1,0 +1,55 @@
+W1217 15:05:21.014000 35948 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1217 15:05:21.684000 35948 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:   3%|2         | 57/2076 [00:00<00:03, 556.44it/s]Loading weights:   9%|9         | 187/2076 [00:00<00:01, 981.85it/s]Loading weights:  15%|#5        | 313/2076 [00:00<00:01, 1105.25it/s]Loading weights:  22%|##1       | 449/2076 [00:00<00:01, 1189.84it/s]Loading weights:  29%|##9       | 612/2076 [00:00<00:01, 1345.40it/s]Loading weights:  36%|###5      | 747/2076 [00:00<00:00, 1338.03it/s]Loading weights:  42%|####2     | 881/2076 [00:13<00:38, 30.88it/s]  Loading weights:  43%|####3     | 895/2076 [00:13<00:37, 31.90it/s]Loading weights:  48%|####7     | 989/2076 [00:15<00:27, 39.36it/s]Loading weights:  51%|#####     | 1056/2076 [00:15<00:22, 45.03it/s]Loading weights:  53%|#####3    | 1105/2076 [00:16<00:20, 48.14it/s]Loading weights:  55%|#####4    | 1141/2076 [00:17<00:18, 51.19it/s]Loading weights:  56%|#####6    | 1168/2076 [00:17<00:17, 51.40it/s]Loading weights:  57%|#####7    | 1189/2076 [00:17<00:16, 54.25it/s]Loading weights:  58%|#####8    | 1206/2076 [00:18<00:15, 55.61it/s]Loading weights:  59%|#####8    | 1220/2076 [00:18<00:15, 55.03it/s]Loading weights:  59%|#####9    | 1231/2076 [00:18<00:15, 52.92it/s]Loading weights:  60%|#####9    | 1240/2076 [00:18<00:16, 49.29it/s]Loading weights:  60%|######    | 1250/2076 [00:19<00:15, 51.89it/s]Loading weights:  61%|######    | 1258/2076 [00:19<00:15, 51.70it/s]Loading weights:  61%|######    | 1265/2076 [00:19<00:16, 48.17it/s]Loading weights:  61%|######1   | 1275/2076 [00:19<00:14, 54.48it/s]Loading weights:  62%|######1   | 1282/2076 [00:19<00:17, 46.36it/s]Loading weights:  62%|######2   | 1292/2076 [00:19<00:14, 53.21it/s]Loading weights:  63%|######2   | 1299/2076 [00:20<00:15, 50.91it/s]Loading weights:  63%|######2   | 1306/2076 [00:20<00:14, 52.54it/s]Loading weights:  63%|######3   | 1312/2076 [00:20<00:15, 48.67it/s]Loading weights:  64%|######3   | 1320/2076 [00:20<00:14, 52.71it/s]Loading weights:  64%|######3   | 1326/2076 [00:20<00:15, 47.92it/s]Loading weights:  64%|######4   | 1334/2076 [00:20<00:14, 49.91it/s]Loading weights:  65%|######4   | 1340/2076 [00:20<00:16, 45.87it/s]Loading weights:  65%|######4   | 1348/2076 [00:21<00:14, 51.88it/s]Loading weights:  65%|######5   | 1354/2076 [00:21<00:15, 47.34it/s]Loading weights:  66%|######5   | 1362/2076 [00:21<00:13, 53.35it/s]Loading weights:  66%|######5   | 1368/2076 [00:21<00:14, 48.96it/s]Loading weights:  66%|######6   | 1376/2076 [00:21<00:12, 54.69it/s]Loading weights:  67%|######6   | 1382/2076 [00:21<00:13, 50.12it/s]Loading weights:  67%|######7   | 1391/2076 [00:21<00:13, 52.17it/s]Loading weights:  67%|######7   | 1401/2076 [00:21<00:10, 62.59it/s]Loading weights:  68%|######7   | 1408/2076 [00:22<00:13, 50.58it/s]Loading weights:  68%|######8   | 1417/2076 [00:22<00:12, 53.83it/s]Loading weights:  73%|#######2  | 1514/2076 [00:22<00:02, 253.20it/s]Loading weights:  80%|#######9  | 1655/2076 [00:22<00:00, 526.87it/s]Loading weights:  85%|########5 | 1769/2076 [00:22<00:00, 678.99it/s]Loading weights:  91%|######### | 1888/2076 [00:22<00:00, 813.51it/s]Loading weights:  97%|#########6| 2006/2076 [00:22<00:00, 909.55it/s]Loading weights: 100%|##########| 2076/2076 [00:22<00:00, 90.58it/s] 
+forward pass, ms by tokens: {1: 28.3, 2: 29.2, 4: 33.2, 8: 39.7, 12: 39.6, 16: 40.3, 20: 40.9, 24: 40.9} | cached tokens: {'plan': 29464, 'ui': 0}
+11 ['apps'] 0.6 s
+12 ['apps', 'plan', 'ui', 'ui'] 8.9 s
+13 ['apps', 'plan', 'ui', 'ui'] 11.0 s
+14 ['apps'] 0.2 s
+15 ['apps', 'plan', 'ui'] 25.0 s
+16 ['apps', 'plan', 'ui'] 2.1 s
+31 ['apps', 'plan', 'ui', 'ui'] 17.8 s
+32 ['apps', 'plan', 'ui'] 5.9 s
+33 ['apps', 'plan', 'ui', 'ui'] 13.0 s
+34 ['apps', 'plan', 'plan', 'ui'] 18.7 s
+35 ['apps', 'plan', 'ui'] 8.6 s
+36 ['apps', 'plan', 'plan', 'ui'] 12.7 s
+42 ['apps', 'plan', 'ui'] 13.7 s
+43 ['apps', 'plan', 'ui', 'ui'] 16.2 s
+44 ['apps', 'plan', 'ui'] 22.7 s
+45 ['apps', 'plan', 'ui'] 6.7 s
+46 ['apps', 'plan', 'ui'] 13.6 s
+47 ['apps', 'plan', 'ui'] 12.8 s
+48 ['apps', 'plan', 'ui'] 13.3 s
+49 ['apps', 'plan', 'ui'] 19.8 s
+50 ['apps', 'plan', 'ui'] 5.3 s
+51 ['apps', 'plan', 'plan'] 3.4 s
+17 ['apps', 'plan', 'plan', 'ui'] 13.0 s
+18 ['apps', 'plan', 'ui'] 12.8 s
+19 ['apps', 'plan', 'ui'] 8.7 s
+20 ['apps', 'plan', 'plan', 'ui'] 18.3 s
+21 ['apps', 'plan', 'ui'] 17.0 s
+22 ['apps', 'plan', 'ui', 'ui'] 21.3 s
+23 ['apps', 'plan', 'ui'] 14.5 s
+5 ['apps', 'plan', 'ui'] 28.8 s
+6 ['apps', 'plan', 'ui'] 23.4 s
+7 ['apps'] 0.2 s
+8 ['apps', 'plan', 'ui'] 48.0 s
+9 ['apps', 'plan', 'ui'] 11.7 s
+10 ['apps', 'plan', 'ui'] 15.6 s
+24 ['apps', 'plan', 'ui'] 13.6 s
+25 ['apps', 'plan', 'ui'] 23.0 s
+26 ['apps', 'plan', 'ui'] 13.8 s
+27 ['apps', 'plan', 'ui'] 13.5 s
+28 ['apps', 'plan', 'ui'] 10.2 s
+29 ['apps', 'plan', 'ui'] 10.2 s
+30 ['apps', 'plan', 'ui', 'ui'] 21.1 s
+37 ['apps', 'plan', 'ui'] 15.9 s
+38 ['apps', 'plan', 'ui'] 13.2 s
+39 ['apps', 'plan', 'ui'] 22.6 s
+40 ['apps', 'plan', 'ui'] 19.6 s
+41 ['apps'] 0.2 s
+1 ['apps', 'plan', 'plan'] 5.4 s
+2 ['apps', 'plan', 'ui'] 26.3 s
+3 ['apps', 'plan', 'ui'] 8.9 s
+4 ['apps', 'plan', 'ui'] 9.7 s
